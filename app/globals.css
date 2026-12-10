@@ -2,6 +2,12 @@
    Palette, type and control looks. Layers on top of the recipe sheet and the
    layout primitives; every value is a design token or derived from one. */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 :root {
   --background: #12312f;
   --surface: #1b4441;

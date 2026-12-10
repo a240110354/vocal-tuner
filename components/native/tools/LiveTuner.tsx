@@ -1,11 +1,14 @@
 "use client";
 
 // The live tuner: microphone in, note name and cents deviation out, in real
-// time, entirely on the device. No audio leaves the page.
+// time, entirely on the device. No audio leaves the page. When no microphone
+// can be opened, the same engine runs on an example recording instead, and
+// says so beside the readout.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { centsToUnit, detectPitch, toNote } from "@/lib/pitch";
+import { playExampleThrough, stopExampleSource } from "./exampleAudio";
 
 type Status = "idle" | "starting" | "live" | "error";
 
@@ -17,17 +20,28 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
   const [note, setNote] = useState<string | null>(null);
   const [cents, setCents] = useState<number | null>(null);
   const [level, setLevel] = useState(0);
+  const [exampleMode, setExampleMode] = useState(false);
+  const [autoExample, setAutoExample] = useState(false);
   const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
 
   const streamRef = useRef<MediaStream | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
+  const exampleRef = useRef<AudioBufferSourceNode | null>(null);
   const rafRef = useRef<number>(0);
   const bufRef = useRef(new Float32Array(WINDOW));
   const smoothRef = useRef<{ freq: number; until: number }>({ freq: 0, until: 0 });
 
+  const stopExampleSourceOnly = useCallback(() => {
+    stopExampleSource(exampleRef.current);
+    exampleRef.current = null;
+    setExampleMode(false);
+    setAutoExample(false);
+  }, []);
+
   const stop = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
+    stopExampleSourceOnly();
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     ctxRef.current?.close().catch(() => {});
@@ -37,7 +51,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
     setNote(null);
     setCents(null);
     setLevel(0);
-  }, []);
+  }, [stopExampleSourceOnly]);
 
   useEffect(() => stop, [stop]);
 
@@ -72,6 +86,32 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
     rafRef.current = requestAnimationFrame(loop);
   }, []);
 
+  const startExample = useCallback(async (auto: boolean): Promise<boolean> => {
+    setStatus("starting");
+    setErrorReason(null);
+    try {
+      const ctx = new AudioContext();
+      await ctx.resume();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = WINDOW * 2;
+      const src = await playExampleThrough(ctx, analyser);
+      ctxRef.current = ctx;
+      analyserRef.current = analyser;
+      exampleRef.current = src;
+      setExampleMode(true);
+      setAutoExample(auto);
+      setStatus("live");
+      smoothRef.current = { freq: 0, until: 0 };
+      rafRef.current = requestAnimationFrame(loop);
+      return true;
+    } catch {
+      ctxRef.current?.close().catch(() => {});
+      ctxRef.current = null;
+      analyserRef.current = null;
+      return false;
+    }
+  }, [loop]);
+
   const start = useCallback(async () => {
     setStatus("starting");
     setErrorReason(null);
@@ -95,10 +135,25 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
       streamRef.current?.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
       const name = err instanceof DOMException ? err.name : "";
-      setErrorReason(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "failed");
-      setStatus("error");
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        // No usable microphone (denied or blocked): fall back to the example,
+        // and say so beside the readout instead of showing an error.
+        const ok = await startExample(true);
+        if (!ok) {
+          setErrorReason("denied");
+          setStatus("error");
+        }
+        return;
+      }
+      // No microphone could be opened: run the same engine on the example
+      // recording instead, and say so beside the readout.
+      const ok = await startExample(true);
+      if (!ok) {
+        setErrorReason("failed");
+        setStatus("error");
+      }
     }
-  }, [loop]);
+  }, [loop, startExample]);
 
   const busy = status === "starting";
   const dataState = status === "live" ? "success" : status === "error" ? "error" : busy ? "working" : "idle";
@@ -149,7 +204,22 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
           >
             {status === "live" ? t.stopMic : busy ? t.startingMic : t.startMic}
           </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-shipsite-example
+            aria-pressed={status === "live" && exampleMode ? true : undefined}
+            onClick={() => (status === "live" && exampleMode ? stop() : startExample(false))}
+          >
+            {status === "live" && exampleMode ? t.stopExample : t.tryExample}
+          </button>
         </div>
+
+        {exampleMode && status === "live" ? (
+          <p className="tool-hint example-note" data-shipsite-example-credit>
+            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
+          </p>
+        ) : null}
 
         {status === "error" ? (
           <p role="alert" className="tool-error" data-task-reason={errorReason === "denied" ? "microphone_denied" : "microphone_failed"}>

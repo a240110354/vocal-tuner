@@ -51,6 +51,11 @@ const primary = {
   rangeNone: "No sustained note long enough to name yet. Hold each note for about a second.",
   rangeNotes: "notes",
   rangeReset: "Start again",
+  // example recording
+  tryExample: "Hear the example",
+  stopExample: "Stop the example",
+  exampleFallback: "No microphone was available, so the tool is running on an example recording instead.",
+  exampleCredit: "Example recording: “Female vibrato 1” by Beetricks — CC0, via Wikimedia Commons.",
   // shared page chrome
   faqTitle: "Frequently asked questions",
   tuneNow: "Tune your voice now",

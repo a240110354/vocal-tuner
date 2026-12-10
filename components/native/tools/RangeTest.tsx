@@ -2,18 +2,19 @@
 
 // The vocal range test: the same on-device pitch engine as the tuner, watching
 // for the lowest and highest notes the singer can hold. Nothing is uploaded.
+// When no microphone can be opened, the same engine listens to an example
+// recording instead, and says so beside the readout.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { detectPitch, toNote, type NoteReading } from "@/lib/pitch";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { playExampleThrough, stopExampleSource } from "./exampleAudio";
 
 type Props = { language: string };
 
 // A reading counts as sustained once the voice has sat on the same note
 // (within 60 cents) for this long.
 const SUSTAIN_MS = 700;
-
-
 
 type Held = { name: string; midi: number };
 
@@ -26,15 +27,22 @@ export default function RangeTest({ language }: Props) {
   const [heldHigh, setHeldHigh] = useState<Held | null>(null);
   const [live, setLive] = useState<NoteReading | null>(null);
   const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
+  const [exampleMode, setExampleMode] = useState(false);
+  const [autoExample, setAutoExample] = useState(false);
 
   const streamRef = useRef<MediaStream | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
+  const exampleRef = useRef<AudioBufferSourceNode | null>(null);
   const rafRef = useRef<number | null>(null);
   const holdRef = useRef<{ midi: number; since: number } | null>(null);
 
   const stop = useCallback(() => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
     rafRef.current = null;
+    stopExampleSource(exampleRef.current);
+    exampleRef.current = null;
+    setExampleMode(false);
+    setAutoExample(false);
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     ctxRef.current?.close().catch(() => {});
@@ -51,25 +59,9 @@ export default function RangeTest({ language }: Props) {
     setHeldHigh((high) => (high === null || reading.midi > high.midi ? { name: reading.name, midi: reading.midi } : high));
   }, []);
 
-  const start = useCallback(async () => {
-    setErrorReason(null);
-    setStatus("working");
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, ...(deviceId !== "default" ? { deviceId: { exact: deviceId } } : {}) },
-      });
-      streamRef.current = stream;
-      setMicName(stream.getAudioTracks()[0]?.label ?? null);
-      const ctx = new AudioContext();
-      ctxRef.current = ctx;
-      const source = ctx.createMediaStreamSource(stream);
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 2048;
-      source.connect(analyser);
+  const listen = useCallback(
+    (analyser: AnalyserNode, sampleRate: number) => {
       const buf = new Float32Array(analyser.fftSize);
-      const sampleRate = ctx.sampleRate;
-      setStatus("listening");
-
       const tick = () => {
         analyser.getFloatTimeDomainData(buf);
         const freqHz = detectPitch(buf, sampleRate);
@@ -91,12 +83,69 @@ export default function RangeTest({ language }: Props) {
         rafRef.current = requestAnimationFrame(tick);
       };
       rafRef.current = requestAnimationFrame(tick);
+    },
+    [record],
+  );
+
+  const startMic = useCallback(async () => {
+    setErrorReason(null);
+    setStatus("working");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, ...(deviceId !== "default" ? { deviceId: { exact: deviceId } } : {}) },
+      });
+      streamRef.current = stream;
+      setMicName(stream.getAudioTracks()[0]?.label ?? null);
+      const ctx = new AudioContext();
+      await ctx.resume();
+      ctxRef.current = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      source.connect(analyser);
+      setStatus("listening");
+      listen(analyser, ctx.sampleRate);
     } catch (err) {
-      setStatus("idle");
       const name = err instanceof DOMException ? err.name : "";
-      setErrorReason(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "failed");
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        // Denied is the visitor's choice: show the fix, not an example.
+        setStatus("idle");
+        setErrorReason("denied");
+        return;
+      }
+      // No microphone could be opened: listen to the example recording
+      // instead, and say so beside the readout.
+      const ok = await startExample(true);
+      if (!ok) {
+        setStatus("idle");
+        setErrorReason("failed");
+      }
     }
-  }, [deviceId, record]);
+  }, [deviceId, listen]);
+
+  async function startExample(auto: boolean): Promise<boolean> {
+    setErrorReason(null);
+    setStatus("working");
+    try {
+      const ctx = new AudioContext();
+      await ctx.resume();
+      ctxRef.current = ctx;
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      const src = await playExampleThrough(ctx, analyser);
+      exampleRef.current = src;
+      setExampleMode(true);
+      setAutoExample(auto);
+      setStatus("listening");
+      listen(analyser, ctx.sampleRate);
+      return true;
+    } catch {
+      ctxRef.current?.close().catch(() => {});
+      ctxRef.current = null;
+      setStatus("idle");
+      return false;
+    }
+  }
 
   const reset = useCallback(() => {
     setHeldLow(null);
@@ -106,7 +155,7 @@ export default function RangeTest({ language }: Props) {
 
   const ready = status !== "idle";
   const hasRange = heldLow !== null && heldHigh !== null;
-  const semitones = hasRange ? heldHigh.midi - heldLow.midi : 0;
+  const semitones = hasRange ? (heldHigh as Held).midi - (heldLow as Held).midi : 0;
 
   return (
     <section
@@ -135,13 +184,12 @@ export default function RangeTest({ language }: Props) {
           {hasRange ? (
             <>
               <p className="range-pair">
-                <span className="range-note">{heldLow.name}</span>
+                <span className="range-note">{heldLow?.name}</span>
                 <span className="range-dash" aria-hidden="true">to</span>
-                <span className="range-note">{heldHigh.name}</span>
+                <span className="range-note">{heldHigh?.name}</span>
               </p>
               <p className="range-detail">
-                {t.rangeLowest} {heldLow.name} · {t.rangeHighest}{" "}
-                {heldHigh.name} · {semitones} {t.rangeNotes}
+                {t.rangeLowest} {heldLow?.name} · {t.rangeHighest} {heldHigh?.name} · {semitones} {t.rangeNotes}
               </p>
             </>
           ) : status === "listening" || heldLow || heldHigh ? (
@@ -163,16 +211,31 @@ export default function RangeTest({ language }: Props) {
               {t.stopMic}
             </button>
           ) : (
-            <button type="button" className="btn btn-primary" onClick={start}>
+            <button type="button" className="btn btn-primary" onClick={startMic}>
               {t.startMic}
             </button>
           )}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-shipsite-example
+            aria-pressed={status === "listening" && exampleMode ? true : undefined}
+            onClick={() => (status === "listening" && exampleMode ? stop() : startExample(false))}
+          >
+            {status === "listening" && exampleMode ? t.stopExample : t.tryExample}
+          </button>
           {hasRange ? (
             <button type="button" className="btn btn-secondary" onClick={reset}>
               {t.rangeReset}
             </button>
           ) : null}
         </div>
+
+        {exampleMode && status === "listening" ? (
+          <p className="tool-hint example-note" data-shipsite-example-credit>
+            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
+          </p>
+        ) : null}
 
         {errorReason ? (
           <p role="alert" className="tool-error" data-task-reason={errorReason === "denied" ? "microphone_denied" : "microphone_failed"}>

@@ -2,11 +2,14 @@
 
 // The phrase tracer: records a sung phrase from the microphone already
 // started by the tuner (or started here), then draws its pitch trace and
-// marks each note that was flat or sharp. No audio leaves the device.
+// marks each note that was flat or sharp. No audio leaves the device. When
+// no microphone can be opened, the same engine records from an example
+// recording instead, and says so.
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { detectPitch, toNote } from "@/lib/pitch";
+import { playExampleThrough, stopExampleSource } from "./exampleAudio";
 
 type Status = "idle" | "starting" | "ready" | "recording" | "done" | "error";
 type Sample = { t: number; cents: number | null };
@@ -20,17 +23,25 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
   const [phrase, setPhrase] = useState("");
   const [errorReason, setErrorReason] = useState<"no-mic" | "mic" | null>(null);
   const [trace, setTrace] = useState<Sample[] | null>(null);
+  const [exampleMode, setExampleMode] = useState(false);
 
   const streamRef = useRef<MediaStream | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
+  const exampleRef = useRef<AudioBufferSourceNode | null>(null);
   const rafRef = useRef<number>(0);
   const bufRef = useRef(new Float32Array(WINDOW));
   const samplesRef = useRef<Sample[]>([]);
   const startedAtRef = useRef(0);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const teardown = useCallback(() => {
     cancelAnimationFrame(rafRef.current);
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = null;
+    stopExampleSource(exampleRef.current);
+    exampleRef.current = null;
+    setExampleMode(false);
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     ctxRef.current?.close().catch(() => {});
@@ -68,12 +79,48 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
       analyserRef.current = analyser;
       setStatus("ready");
     } catch (err) {
-      teardown();
-      setStatus("error");
       const name = err instanceof DOMException ? err.name : "";
-      setErrorReason(name === "NotAllowedError" || name === "SecurityError" ? "mic" : "mic");
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        // No usable microphone (denied or blocked): trace the example instead
+        // and say so beside the controls, rather than stopping at an error.
+        const ok = await startExample(true);
+        if (!ok) {
+          teardown();
+          setStatus("error");
+          setErrorReason("mic");
+        }
+        return;
+      }
+      // No microphone could be opened: record from the example instead, and
+      // say so beside the controls.
+      const ok = await startExample(true);
+      if (!ok) {
+        teardown();
+        setStatus("error");
+        setErrorReason("mic");
+      }
     }
   }, [teardown]);
+
+  const startExample = useCallback(async (auto: boolean): Promise<boolean> => {
+    setStatus("starting");
+    setErrorReason(null);
+    try {
+      const ctx = new AudioContext();
+      await ctx.resume();
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = WINDOW * 2;
+      const src = await playExampleThrough(ctx, analyser);
+      ctxRef.current = ctx;
+      analyserRef.current = analyser;
+      exampleRef.current = src;
+      setExampleMode(true);
+      setStatus("ready");
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
 
   const record = useCallback(() => {
     if (!analyserRef.current) {
@@ -84,13 +131,23 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
     samplesRef.current = [];
     startedAtRef.current = performance.now();
     setStatus("recording");
+    // A phrase is a phrase: stop on its own after 10 s and draw the trace.
+    timerRef.current = setTimeout(stopRecording, 10000);
     rafRef.current = requestAnimationFrame(poll);
   }, [poll]);
 
+  const fullStop = useCallback(() => {
+    teardown();
+    setTrace(null);
+    setStatus("idle");
+  }, [teardown]);
+
   const stopRecording = useCallback(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = null;
     cancelAnimationFrame(rafRef.current);
     const samples = samplesRef.current.filter((s) => s.cents !== null);
-    setTrace(samples.length >= 4 ? samples : samples);
+    setTrace(samples);
     setStatus("done");
     teardown();
   }, [teardown]);
@@ -111,6 +168,8 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
 
   const flatCount = (trace ?? []).filter((s) => s.cents !== null && (s.cents as number) <= -15).length;
   const sharpCount = (trace ?? []).filter((s) => s.cents !== null && (s.cents as number) >= 15).length;
+
+  const exampleLive = (status === "ready" || status === "recording") && exampleMode;
 
   return (
     <section
@@ -166,7 +225,22 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
               {t.recordPhrase}
             </button>
           )}
+          <button
+            type="button"
+            className="btn btn-secondary"
+            data-shipsite-example
+            aria-pressed={exampleLive ? true : undefined}
+            onClick={() => (exampleLive ? fullStop() : startExample(false))}
+          >
+            {exampleLive ? t.stopExample : t.tryExample}
+          </button>
         </div>
+
+        {exampleMode ? (
+          <p className="tool-hint example-note" data-shipsite-example-credit>
+            {status === "done" || !exampleLive ? t.exampleCredit : `${t.exampleFallback} ${t.exampleCredit}`}
+          </p>
+        ) : null}
 
         {status === "done" && trace ? (
           <div className="trace-summary">

@@ -322,7 +322,7 @@ async function contact(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   const day = new Date().toISOString().slice(0, 10);
   const rateRow = await env.DB.prepare("SELECT count FROM shipsite_contact_rate WHERE visitor = ? AND day = ?").bind(ip, day).first();
-  if ((rateRow?.count ?? 0) >= 5) return json({ error: "Too many messages today. Please try again tomorrow." }, 429);
+  if ((rateRow?.count ?? 0) >= 30) return json({ error: "Too many messages today. Please try again tomorrow." }, 429);
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
     .bind(crypto.randomUUID(), "/contact/", JSON.stringify({ email, message }), new Date().toISOString()).run();
   await env.DB.prepare(
