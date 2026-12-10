@@ -1,0 +1,185 @@
+"use client";
+
+// The vocal range test: the same on-device pitch engine as the tuner, watching
+// for the lowest and highest notes the singer can hold. Nothing is uploaded.
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { detectPitch, toNote, type NoteReading } from "@/lib/pitch";
+import { uiStringsFor } from "@/lib/ui-strings";
+
+type Props = { language: string };
+
+// A reading counts as sustained once the voice has sat on the same note
+// (within 60 cents) for this long.
+const SUSTAIN_MS = 700;
+
+
+
+type Held = { name: string; midi: number };
+
+export default function RangeTest({ language }: Props) {
+  const t = uiStringsFor(language);
+  const [status, setStatus] = useState<"idle" | "working" | "listening">("idle");
+  const [deviceId, setDeviceId] = useState("default");
+  const [micName, setMicName] = useState<string | null>(null);
+  const [heldLow, setHeldLow] = useState<Held | null>(null);
+  const [heldHigh, setHeldHigh] = useState<Held | null>(null);
+  const [live, setLive] = useState<NoteReading | null>(null);
+  const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
+
+  const streamRef = useRef<MediaStream | null>(null);
+  const ctxRef = useRef<AudioContext | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const holdRef = useRef<{ midi: number; since: number } | null>(null);
+
+  const stop = useCallback(() => {
+    if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
+    rafRef.current = null;
+    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current = null;
+    ctxRef.current?.close().catch(() => {});
+    ctxRef.current = null;
+    holdRef.current = null;
+    setLive(null);
+    setStatus("idle");
+  }, []);
+
+  useEffect(() => stop, [stop]);
+
+  const record = useCallback((reading: NoteReading) => {
+    setHeldLow((low) => (low === null || reading.midi < low.midi ? { name: reading.name, midi: reading.midi } : low));
+    setHeldHigh((high) => (high === null || reading.midi > high.midi ? { name: reading.name, midi: reading.midi } : high));
+  }, []);
+
+  const start = useCallback(async () => {
+    setErrorReason(null);
+    setStatus("working");
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, ...(deviceId !== "default" ? { deviceId: { exact: deviceId } } : {}) },
+      });
+      streamRef.current = stream;
+      setMicName(stream.getAudioTracks()[0]?.label ?? null);
+      const ctx = new AudioContext();
+      ctxRef.current = ctx;
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 2048;
+      source.connect(analyser);
+      const buf = new Float32Array(analyser.fftSize);
+      const sampleRate = ctx.sampleRate;
+      setStatus("listening");
+
+      const tick = () => {
+        analyser.getFloatTimeDomainData(buf);
+        const freqHz = detectPitch(buf, sampleRate);
+        const reading = freqHz === null ? null : toNote(freqHz);
+        if (reading) {
+          setLive(reading);
+          const now = performance.now();
+          const hold = holdRef.current;
+          if (hold && hold.midi === reading.midi && now - hold.since >= SUSTAIN_MS) {
+            record(reading);
+            holdRef.current = { midi: reading.midi, since: now - SUSTAIN_MS };
+          } else if (!hold || hold.midi !== reading.midi) {
+            holdRef.current = { midi: reading.midi, since: now };
+          }
+        } else {
+          setLive(null);
+          holdRef.current = null;
+        }
+        rafRef.current = requestAnimationFrame(tick);
+      };
+      rafRef.current = requestAnimationFrame(tick);
+    } catch (err) {
+      setStatus("idle");
+      const name = err instanceof DOMException ? err.name : "";
+      setErrorReason(name === "NotAllowedError" || name === "SecurityError" ? "denied" : "failed");
+    }
+  }, [deviceId, record]);
+
+  const reset = useCallback(() => {
+    setHeldLow(null);
+    setHeldHigh(null);
+    setErrorReason(null);
+  }, []);
+
+  const ready = status !== "idle";
+  const hasRange = heldLow !== null && heldHigh !== null;
+  const semitones = hasRange ? heldHigh.midi - heldLow.midi : 0;
+
+  return (
+    <section
+      className="tool-card"
+      data-capability="vocal-range-test"
+      data-operation="tool-spec"
+      data-state={errorReason ? "error" : status === "listening" ? "working" : "idle"}
+      aria-label={t.rangeLabel}
+    >
+      <form noValidate onSubmit={(e) => e.preventDefault()}>
+        <div className="field-row">
+          <label htmlFor="range-mic">
+            <span className="field-label">{t.micLabel}</span>
+            <select
+              id="range-mic"
+              data-tool-input="mic"
+              value={deviceId}
+              onChange={(e) => setDeviceId(e.target.value)}
+            >
+              <option value="default">{micName ?? t.micDefault}</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="tuner-readout" data-tool-output="range">
+          {hasRange ? (
+            <>
+              <p className="range-pair">
+                <span className="range-note">{heldLow.name}</span>
+                <span className="range-dash" aria-hidden="true">to</span>
+                <span className="range-note">{heldHigh.name}</span>
+              </p>
+              <p className="range-detail">
+                {t.rangeLowest} {heldLow.name} · {t.rangeHighest}{" "}
+                {heldHigh.name} · {semitones} {t.rangeNotes}
+              </p>
+            </>
+          ) : status === "listening" || heldLow || heldHigh ? (
+            <p className="tool-hint">{t.rangeNone}</p>
+          ) : (
+            <p className="tool-hint">{t.rangeIdleHint}</p>
+          )}
+        </div>
+
+        {status === "listening" && live ? (
+          <p className="live-now">
+            {live.name} <span className="live-cents">{live.cents > 0 ? "+" : ""}{live.cents}</span>
+          </p>
+        ) : null}
+
+        <div className="tuner-actions">
+          {ready ? (
+            <button type="button" className="btn btn-primary" onClick={stop}>
+              {t.stopMic}
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={start}>
+              {t.startMic}
+            </button>
+          )}
+          {hasRange ? (
+            <button type="button" className="btn btn-secondary" onClick={reset}>
+              {t.rangeReset}
+            </button>
+          ) : null}
+        </div>
+
+        {errorReason ? (
+          <p role="alert" className="tool-error" data-task-reason={errorReason === "denied" ? "microphone_denied" : "microphone_failed"}>
+            {errorReason === "denied" ? t.micDenied : t.micFailed}
+          </p>
+        ) : null}
+      </form>
+    </section>
+  );
+}

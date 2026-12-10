@@ -8,16 +8,12 @@
       "label": "Start Practice monthly",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
-      "product": "practice",
       "provider": "stripe"
     },
     {
       "label": "Start Practice yearly",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
-      "product": "practice-yearly",
       "provider": "stripe"
     }
   ],

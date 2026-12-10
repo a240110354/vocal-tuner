@@ -21,6 +21,12 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8d2975a2-1d5-vocal-tuner.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8d2975a2-1d5"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vocal-tuner-prod"
+database_id = "fe22f1f4-c295-4233-8f60-0c0981df3427"
 
 [env.preview]
 name = "shipsite-site-prj-8d2975a2-1d5-vocal-tuner-preview"
@@ -41,6 +47,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8d2975a2-1d5-vocal-tuner.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_8d2975a2-1d5"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "vocal-tuner-preview"
+database_id = "849e1646-989b-49e5-bddb-72b7cf61b6bc"
 
 [env.production]
 name = "shipsite-site-prj-8d2975a2-1d5-vocal-tuner"
@@ -61,3 +73,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-8d2975a2-1d5-vocal-tuner.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_8d2975a2-1d5"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "vocal-tuner-prod"
+database_id = "fe22f1f4-c295-4233-8f60-0c0981df3427"

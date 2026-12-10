@@ -1,5 +1,5 @@
 {
-  "title": "Privacy Policy — Vocal Tuner",
+  "title": "Privacy Policy \u2014 Vocal Tuner",
   "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
   "h1": "Privacy Policy",
   "heroText": "",
@@ -24,6 +24,11 @@
       "id": "no-ads",
       "title": "No tracking, no advertising",
       "body": "The site carries no advertising and runs no third-party analytics or advertising trackers. See the cookie policy for the few cookies the site itself sets."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

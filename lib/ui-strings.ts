@@ -10,15 +10,53 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  menuLabel: "Menu",
+  homeLabel: "Vocal Tuner home",
+  // live tuner
+  tunerLabel: "Live tuner",
+  micLabel: "Microphone",
+  micDefault: "Default microphone",
+  startMic: "Start microphone",
+  startingMic: "Starting microphone…",
+  stopMic: "Stop microphone",
+  noteLabel: "Note",
+  centsLabel: "cents off the note",
+  levelLabel: "Mic level",
+  listeningHint: "Sing any steady note — the note name and how many cents you are off it appear here.",
+  micDenied: "The microphone was not granted. Allow microphone access in your browser for this site, then press Start microphone again.",
+  micFailed: "No microphone could be opened. Check that one is connected and not in use by another app, then try again.",
+  // phrase tracer
+  tracerLabel: "Phrase tracer",
+  phraseLabel: "What you sang",
+  phrasePlaceholder: "Sing after pressing Record phrase",
+  recordPhrase: "Record phrase",
+  stopRecording: "Stop recording",
+  recordingHint: "Recording — sing one phrase now, then press Stop recording.",
+  traceTitle: "Your phrase, note by note",
+  traceEmpty: "No sung pitch was picked up. Sing closer to the microphone and try again.",
+  traceFlat: "Flat",
+  traceSharp: "Sharp",
+  traceLegend: "Legend",
+  needMicFirst: "Start microphone first — the tracer records from the microphone you start there.",
+  // range test
+  rangeLabel: "Vocal range test",
+  rangeIdleHint: "Press Start microphone, sing your lowest comfortable note, then glide up to your highest and watch the range fill in.",
+  rangeOutputLabel: "Your range",
+  rangeLowest: "Lowest note",
+  rangeHighest: "Highest note",
+  rangeNone: "No sustained note long enough to name yet. Hold each note for about a second.",
+  rangeNotes: "notes",
+  rangeReset: "Start again",
+  // shared page chrome
+  faqTitle: "Frequently asked questions",
+  tuneNow: "Tune your voice now",
+  rangeTestNow: "Test your vocal range",
+  openFreeTuner: "Open the free tuner",
+  comingSoon: "Coming soon",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -21,6 +21,8 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { handleApi, applySecurityHeaders } from "./backend/api.mjs";
+
 function loadCspManifest(env, requestUrl) {
   let cached = cspManifestCache.get(env.ASSETS);
   if (!cached) {
@@ -111,12 +113,23 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/" || url.pathname.startsWith("/api/")) {
+      const secureUrl = httpsRedirectFor(request.url);
+      if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+      const apiResponse = await handleApi(request, env, ctx, url);
+      const apiHeaders = new Headers(apiResponse.headers);
+      applySecurityHeaders(apiHeaders, env, url);
+      const apiStatus = permanentRedirectStatus(apiResponse.status);
+      return apiStatus === apiResponse.status
+        ? apiResponse
+        : new Response(apiResponse.body, { status: apiStatus, headers: apiHeaders });
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const response = await env.ASSETS.fetch(request);
-    const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const headers = new Headers(response.headers);    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
