@@ -52,6 +52,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             ) : null}
             {s.table ? (
               <figure className="plan-table">
+                <div className="table-wrap">
                 <table>
                   {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                   <thead>
@@ -67,6 +68,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                     ))}
                   </tbody>
                 </table>
+                </div>
                 {s.table.lastCheckedAt ? (
                   <figcaption className="table-checked">
                     Checked <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>

@@ -23,7 +23,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main>
         <Section id="tool" level={1} title={c.h1} lead={c.heroText}>
-          <div className="tool-card">
+          <div className="tool-shell">
             <LiveTuner strings={t} />
             <PhraseTracer strings={t} />
           </div>

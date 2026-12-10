@@ -23,19 +23,19 @@
       "steps": [
         {
           "title": "Allow the microphone",
-          "body": "Your browser asks for permission the first time you tune. The audio is analysed on your device and is never recorded or sent anywhere."
+          "body": "Pick your microphone in the tuner's device list, press Start, and your browser asks for permission the first time. The audio is analysed on your device and is never recorded or sent anywhere."
         },
         {
           "title": "Sing a sustained note",
-          "body": "Hold one comfortable note for a few seconds. A sustained note gives the tuner a steady signal to read, so the reading settles on one value."
+          "body": "Hold one comfortable note for a few seconds. The level meter beside the readout shows how strong your signal is, and the tuner holds each reading for a fraction of a second so the note does not flicker between syllables."
         },
         {
           "title": "Watch the note and the cents deviation",
-          "body": "The tuner shows the note name you are closest to and the cents deviation from it, in the range -50 to +50. You are in tune when the number sits near 0; negative means flat, positive means sharp."
+          "body": "The readout shows the note name you are closest to and the cents deviation from it, from -50 to +50, with a marker on the cents strip. You are in tune when the marker sits near the centre; left of centre is flat, right of centre is sharp."
         },
         {
           "title": "Record a phrase for the pitch trace",
-          "body": "Sing a short line from a song, then look at the trace. Every note that came out flat or sharp is marked, so you can see exactly where a phrase drifts."
+          "body": "Type the line you want to sing into the phrase field, press Record, sing it, then press Stop. The tuner draws the pitch trace of the phrase and counts the samples that came out flat or sharp, so you can see exactly where a line drifts."
         }
       ]
     },
@@ -46,15 +46,15 @@
       "items": [
         {
           "title": "Pitch detection",
-          "body": "The browser reads your microphone signal and estimates its frequency with the same methods used in speech research, where the fundamental of a voice ranges from about 40 Hz to 600 Hz. [Pitch detection algorithms](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) estimate a signal's pitch this way."
+          "body": "The browser reads your microphone signal and estimates its frequency about sixty times a second, across the range where a voice sits, roughly 40 Hz to 600 Hz. [Pitch detection algorithms](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) estimate a signal's pitch this way."
         },
         {
           "title": "Cents deviation",
-          "body": "A cent is a fixed slice of a semitone: an octave holds 12 semitones and 1,200 cents, so 100 cents make one semitone. [Cents](https://en.wikipedia.org/wiki/Cent_(music)) are the standard way tuners report how far a note is off. Ten cents flat is barely audible; 30 is a clear miss."
+          "body": "A cent is a fixed slice of a semitone: an octave holds 12 semitones and 1,200 cents, so 100 cents make one semitone. [Cents](https://en.wikipedia.org/wiki/Cent_(music)) are the standard way tuners report how far a note is off. The tuner keeps echo cancellation, noise suppression and automatic gain off, so the reading is of your voice, not your phone's corrections. Ten cents flat is barely audible; 30 is a clear miss."
         },
         {
           "title": "The pitch trace",
-          "body": "The trace is a drawn line of every pitch estimate across your phrase. Flat spots dip below the line of the target note; sharp spots rise above it. It is the picture of a phrase, not a single number."
+          "body": "The trace is a drawn line of every pitch estimate across your phrase, plotted against the centre line of the target pitch. Flat spots dip below it, sharp spots rise above it, and the summary counts each. It is the picture of a phrase, not a single number."
         }
       ]
     },
@@ -73,7 +73,7 @@
         },
         {
           "title": "Your browser needs microphone access",
-          "body": "Any modern browser on a phone or computer works once you grant mic permission. Without it, the tuner cannot hear you."
+          "body": "Any modern browser on a phone or computer works once you grant mic permission. If you deny it, the tuner says so instead of showing a reading, and nothing is sent anywhere either way."
         },
         {
           "title": "Saving sessions is limited on free",

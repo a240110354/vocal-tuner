@@ -206,14 +206,23 @@ a:focus-visible {
 
 /* ---------- tool card ---------- */
 
+.tool-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-group);
+  width: 100%;
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
 .tool-card {
   background: var(--surface);
-  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(18px, 3vw, 28px);
   display: flex;
   flex-direction: column;
   gap: var(--space-group);
+  width: 100%;
 }
 
 .field-row {
@@ -239,10 +248,9 @@ a:focus-visible {
   background: var(--surface-2);
   color: var(--text);
   font: inherit;
-  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
-    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
-  background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
-  background-size: 6px 6px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A9C6BF' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: calc(100% - 14px) 50%;
+  background-size: 12px 8px;
   background-repeat: no-repeat;
 }
 
@@ -287,9 +295,8 @@ a:focus-visible {
 /* ---------- tuner readout ---------- */
 
 .tuner-readout {
-  background: var(--surface-2);
-  border-radius: var(--radius-lg);
-  padding: clamp(16px, 2.5vw, 24px);
+  background: transparent;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-related);
@@ -402,6 +409,12 @@ a:focus-visible {
   border-radius: 5px;
 }
 
+.ss-flow,
+.info-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- phrase trace ---------- */
 
 .trace-strip {
@@ -416,7 +429,6 @@ a:focus-visible {
   height: 150px;
   display: block;
   background: var(--surface-2);
-  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
@@ -528,7 +540,6 @@ a:focus-visible {
 /* ---------- Pricing ---------- */
 .plan-card {
   background: var(--surface, #1B4441);
-  border: 1px solid rgba(243, 239, 230, 0.14);
   border-radius: 14px;
   padding: 1.4rem 1.5rem;
   display: flex;
@@ -561,8 +572,9 @@ a:focus-visible {
 .table-wrap {
   overflow-x: auto;
 }
-table.plan-table {
+.plan-table table {
   width: 100%;
+  min-width: 34rem;
   border-collapse: collapse;
   margin-top: 1rem;
   font-size: 0.95rem;

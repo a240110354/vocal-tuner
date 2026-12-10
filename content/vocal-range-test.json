@@ -26,16 +26,16 @@
           "body": "Hum, lip-trill or sing an easy scale. The test should measure your warmed-up voice, not your morning voice."
         },
         {
-          "title": "Sing down to your lowest note",
-          "body": "Slide down from a comfortable note until your voice no longer stays steady, then hold the last sustained note you could control. The tuner names it."
+          "title": "Start listening and sing down",
+          "body": "Press Start: the tuner opens your microphone — pick a specific one from the device list first if you have more than one — and shows the note it hears right now. Slide down from a comfortable note until your voice no longer stays steady."
         },
         {
-          "title": "Sing up to your highest note",
-          "body": "Slide up in the same way and hold the highest sustained note that still sounds like singing, not a squeak. A pushed note you cannot repeat is not your range."
+          "title": "Hold your lowest, then your highest",
+          "body": "The test records a note once you have held it steady for about 700 milliseconds, so a passing slide never counts. Hold the lowest note you can control, then slide up and hold the highest that still sounds like singing, not a squeak."
         },
         {
-          "title": "Read your range",
-          "body": "The page reports your range as two note names, such as G3 to E5. Repeat the test on another day: the ends of your range move a semitone or two with warm-up and rest."
+          "title": "Read your range and reset",
+          "body": "The readout shows your range as two note names, such as G3 to E5, with the span in semitones. Press Reset between attempts: a pushed note you cannot repeat is not your range, so measure again rather than keep a lucky reading."
         }
       ]
     },
@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "The same on-device detection",
-          "body": "Every note you hold is measured by the same pitch detection the tuner uses, in your browser, with the audio analysed on your device."
+          "body": "Every note you hold is measured by the same pitch detection the tuner uses, in your browser, with the audio analysed on your device and nothing uploaded."
         },
         {
           "title": "Note names and octave numbers",
@@ -54,7 +54,7 @@
         },
         {
           "title": "Why sustained notes",
-          "body": "A pitch detection algorithm can only name a note it can hear clearly, so a short slide or a squeak gives no reading. [Pitch estimation](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) needs a steady signal, which is why the test asks you to hold each note."
+          "body": "A pitch detection algorithm can only name a note it can hear clearly, so a short slide or a squeak gives no reading. [Pitch estimation](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) needs a steady signal, which is why the test only counts a note you have held for most of a second."
         }
       ]
     },

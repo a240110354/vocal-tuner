@@ -5,6 +5,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import ContactForm from "./ContactForm";
 import { RichText } from "./RichText";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type ContactBody = {
   title: string; description: string; h1: string; heroText?: string;
@@ -13,11 +14,13 @@ type ContactBody = {
 
 export default function ContactPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as ContactBody;
+  const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <Container className="contact-page">
+          <article>
           <Section id="write" level={1} title={c.h1} lead={c.description}>
             <ContactForm />
           </Section>
@@ -35,6 +38,10 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               ) : null}
             </Section>
           ))}
+          <Section id="tune-now" title={t.tuneNow}>
+            <a className="btn btn-primary" href="/#tool">{t.openFreeTuner}</a>
+          </Section>
+          </article>
         </Container>
       </main>
       <SiteFooter config={config} />

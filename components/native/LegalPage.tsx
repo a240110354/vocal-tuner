@@ -18,6 +18,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <Container className="legal-page">
+          <article>
           <Section id="policy-top" level={1} title={c.h1} lead={c.heroText} />
           {c.sections.map((s, i) => (
             <Section
@@ -53,6 +54,7 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
               ) : null}
             </Section>
           ))}
+          </article>
         </Container>
       </main>
       <SiteFooter config={config} />

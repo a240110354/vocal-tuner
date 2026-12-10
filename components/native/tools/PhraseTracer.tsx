@@ -133,14 +133,16 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
           />
         </div>
 
-        <div className="trace-strip" role="img" data-tool-output aria-label={t.traceTitle}>
-          <span className="centre-line" aria-hidden="true" />
-          {trace ? (
+        {status === "recording" || trace ? (
+          <div className="trace-strip" role="img" data-tool-output aria-label={t.traceTitle}>
+            <span className="centre-line" aria-hidden="true" />
+            {trace ? (
             <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="trace-svg" aria-hidden="true">
               {points ? <polyline points={points} fill="none" stroke="var(--flat)" strokeWidth="2.5" /> : null}
             </svg>
           ) : null}
-        </div>
+          </div>
+        ) : null}
 
         {status === "recording" ? (
           <p className="tool-hint" role="status">{t.recordingHint}</p>
