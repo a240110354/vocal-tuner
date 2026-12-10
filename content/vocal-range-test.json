@@ -1,0 +1,142 @@
+{
+  "title": "Vocal Range Test — Find Your Lowest and Highest Notes",
+  "description": "Take a free vocal range test in your browser. Sing your lowest and highest sustained notes and get your range in note names, with nothing leaving your device.",
+  "h1": "Vocal range test",
+  "heroText": "This test uses the same on-device tuner to find the lowest and highest notes you can sing reliably. Sing a sustained note at each end of your voice, and the page reports your range as a pair of note names, from your bottom note to your top.",
+  "ctas": [
+    {
+      "label": "Find my range",
+      "href": "/vocal-range-test/",
+      "primary": true
+    },
+    {
+      "label": "Back to the tuner",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-use",
+      "title": "How to take the test",
+      "body": "Five quiet minutes, no account needed. Warm up first: a cold voice reads a range that is not yours.",
+      "steps": [
+        {
+          "title": "Warm up for a few minutes",
+          "body": "Hum, lip-trill or sing an easy scale. The test should measure your warmed-up voice, not your morning voice."
+        },
+        {
+          "title": "Sing down to your lowest note",
+          "body": "Slide down from a comfortable note until your voice no longer stays steady, then hold the last sustained note you could control. The tuner names it."
+        },
+        {
+          "title": "Sing up to your highest note",
+          "body": "Slide up in the same way and hold the highest sustained note that still sounds like singing, not a squeak. A pushed note you cannot repeat is not your range."
+        },
+        {
+          "title": "Read your range",
+          "body": "The page reports your range as two note names, such as G3 to E5. Repeat the test on another day: the ends of your range move a semitone or two with warm-up and rest."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How the test works",
+      "body": "The test is the tuner with one question: how far can this voice go while staying steady?",
+      "items": [
+        {
+          "title": "The same on-device detection",
+          "body": "Every note you hold is measured by the same pitch detection the tuner uses, in your browser, with the audio analysed on your device."
+        },
+        {
+          "title": "Note names and octave numbers",
+          "body": "Your range is reported in scientific pitch notation, where middle C is C4 and each octave starts a new number. If you are used to thinking in semitones and cents, the [cent scale](https://en.wikipedia.org/wiki/Cent_(music)) behind the tuner is the same one that places each note you hold."
+        },
+        {
+          "title": "Why sustained notes",
+          "body": "A pitch detection algorithm can only name a note it can hear clearly, so a short slide or a squeak gives no reading. [Pitch estimation](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) needs a steady signal, which is why the test asks you to hold each note."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Limits to keep in mind",
+      "body": "A range test measures one day's voice, not your potential.",
+      "items": [
+        {
+          "title": "Reliable notes, not lucky notes",
+          "body": "Count only notes you can hold and repeat. Your range on this test is the span you could use in a song today."
+        },
+        {
+          "title": "It does not label your voice type",
+          "body": "The test gives note names, not a verdict like soprano or baritone. Voice type depends on range plus timbre and where your break sits, and a single browser test cannot judge that."
+        },
+        {
+          "title": "It measures today's voice",
+          "body": "Illness, tiredness and warm-up move the ends of your range. Track your results over time to see your real trend — Practice keeps range-test results alongside your saved sessions ([pricing](/pricing/))."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a typical vocal range?",
+      "answer": "Most untrained singers cover about one and a half to two octaves, for example A3 to D5. Trained singers often reach more. Treat whatever the test shows today as a starting point, not a ceiling."
+    },
+    {
+      "question": "Is the vocal range test free?",
+      "answer": "Yes. The test runs in your browser with no sign-up for your first use, and your audio never leaves your device. Keeping a history of range results over time is part of the paid Practice plan."
+    },
+    {
+      "question": "Why is my range different each time I test?",
+      "answer": "Warm-up, rest, hydration and health all move the lowest and highest notes you can hold. A semitone or two of difference between days is normal; the trend across weeks is what matters."
+    },
+    {
+      "question": "Can I take the test on a phone?",
+      "answer": "Yes. Allow microphone access in your phone's browser, and take the test somewhere quiet. Phone microphones are sensitive, so room noise is the main thing that spoils a reading."
+    },
+    {
+      "question": "Does Vocal Tuner store my recordings?",
+      "answer": "The test does not keep audio. It reads the pitch of each note you hold on your device; only a session you explicitly save from the tuner goes to your account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vocal Tuner — Vocal Range Test",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a typical vocal range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most untrained singers cover about one and a half to two octaves, for example A3 to D5."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the vocal range test free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The test runs in your browser with no sign-up for your first use, and your audio never leaves your device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

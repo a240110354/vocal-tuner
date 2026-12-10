@@ -1,0 +1,28 @@
+{
+  "title": "Cookie Policy — Vocal Tuner",
+  "description": "The cookies Vocal Tuner sets: a session cookie for signed-in practice accounts and Stripe's checkout cookies. No advertising or cross-site tracking cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essential-cookies",
+      "title": "What the site sets",
+      "body": "The free tuner needs no cookies at all: it runs in your browser and stores nothing about you. Two kinds of cookie appear only when you use the paid parts of the site. A session cookie keeps you signed in to the Practice plan between visits. Stripe sets cookies during checkout so the payment completes securely and your card details never pass through this site."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking cookies",
+      "body": "There are no advertising cookies, no analytics cookies and no cross-site trackers. Your singing never leaves your device, so there is no behavioural data to follow you around with either."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}

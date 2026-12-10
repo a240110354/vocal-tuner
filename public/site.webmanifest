@@ -1,0 +1,16 @@
+{
+  "name": "Vocal Tuner",
+  "short_name": "Vocal Tuner",
+  "description": "Sing a note and see instantly whether you are in tune. A free vocal tuner in your browser: live pitch, cents deviation and a phrase trace. Nothing is uploaded.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#12312f",
+  "theme_color": "#12312f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
