@@ -108,6 +108,7 @@
         "name": "Vocal Tuner — Vocal Range Test",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
+        "dateModified": "2026-12-10",
         "offers": [
           {
             "@type": "Offer",
@@ -138,5 +139,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-10"
 }
