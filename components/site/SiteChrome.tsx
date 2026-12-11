@@ -11,6 +11,8 @@ import { usePathname } from "next/navigation";
 import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { SitePageView } from "@/components/site/SitePageView";
+import { SiteAnalytics } from "@/components/site/SiteAnalytics";
 
 function currentPathOf(currentPath: string | undefined, pathname: string | null): string {
   const raw = pathname ?? currentPath ?? "/";
@@ -45,6 +47,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
       <Header brand={brand} links={links} menuLabel={t.menuLabel} />
+      {/* The site's page_view reporter: once per route, when it settles. */}
+      <SitePageView />
+      {/* The owner's analytics tags (production build only). */}
+      <SiteAnalytics tags={config.analyticsTags} />
     </>
   );
 }
