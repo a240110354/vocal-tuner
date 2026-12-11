@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { detectPitch, toNote, type NoteReading } from "@/lib/pitch";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { playExampleThrough, stopExampleSource } from "./exampleAudio";
+import { track } from "@/lib/site-events";
 
 type Props = { language: string };
 
@@ -88,6 +89,7 @@ export default function RangeTest({ language }: Props) {
   );
 
   const startMic = useCallback(async () => {
+    track("task_start");
     setErrorReason(null);
     setStatus("working");
     try {
@@ -124,6 +126,7 @@ export default function RangeTest({ language }: Props) {
   }, [deviceId, listen]);
 
   async function startExample(auto: boolean): Promise<boolean> {
+    track("task_start");
     setErrorReason(null);
     setStatus("working");
     try {
@@ -156,6 +159,17 @@ export default function RangeTest({ language }: Props) {
   const ready = status !== "idle";
   const hasRange = heldLow !== null && heldHigh !== null;
   const semitones = hasRange ? (heldHigh as Held).midi - (heldLow as Held).midi : 0;
+
+  // The measurement contract (owner-accounts.md, Events): task_complete when
+  // the attempt's terminal state is success (a held low and high are known),
+  // task_error when it is an error — at the moment each happens, never on load.
+  useEffect(() => {
+    if (hasRange) track("task_complete", { semitones });
+  }, [hasRange]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (errorReason) track("task_error", { reason: errorReason === "denied" ? "microphone_denied" : "microphone_failed" });
+  }, [errorReason]);
 
   return (
     <section

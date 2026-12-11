@@ -9,6 +9,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { centsToUnit, detectPitch, toNote } from "@/lib/pitch";
 import { playExampleThrough, stopExampleSource } from "./exampleAudio";
+import { track } from "@/lib/site-events";
 
 type Status = "idle" | "starting" | "live" | "error";
 
@@ -87,6 +88,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
   }, []);
 
   const startExample = useCallback(async (auto: boolean): Promise<boolean> => {
+    track("task_start");
     setStatus("starting");
     setErrorReason(null);
     try {
@@ -101,6 +103,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
       setExampleMode(true);
       setAutoExample(auto);
       setStatus("live");
+      track("task_complete", { source: "example" });
       smoothRef.current = { freq: 0, until: 0 };
       rafRef.current = requestAnimationFrame(loop);
       return true;
@@ -113,6 +116,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
   }, [loop]);
 
   const start = useCallback(async () => {
+    track("task_start");
     setStatus("starting");
     setErrorReason(null);
     try {
@@ -129,6 +133,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
       ctxRef.current = ctx;
       analyserRef.current = analyser;
       setStatus("live");
+      track("task_complete", { source: "microphone" });
       smoothRef.current = { freq: 0, until: 0 };
       rafRef.current = requestAnimationFrame(loop);
     } catch (err) {
@@ -140,6 +145,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
         // and say so beside the readout instead of showing an error.
         const ok = await startExample(true);
         if (!ok) {
+          track("task_error", { reason: "microphone_denied" });
           setErrorReason("denied");
           setStatus("error");
         }
@@ -149,6 +155,7 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
       // recording instead, and say so beside the readout.
       const ok = await startExample(true);
       if (!ok) {
+        track("task_error", { reason: "microphone_failed" });
         setErrorReason("failed");
         setStatus("error");
       }

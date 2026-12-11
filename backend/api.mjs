@@ -195,7 +195,18 @@ async function stripeWebhook(request, env) {
   const sub = event.data?.object ?? {};
   const isSubscription = type === "customer.subscription.created" || type === "customer.subscription.updated" || type === "customer.subscription.deleted";
   const isCheckoutDone = type === "checkout.session.completed";
-  if (!isSubscription && !isCheckoutDone) return json({ received: true });
+  const isRefund = type === "charge.refunded";
+  if (!isSubscription && !isCheckoutDone && !isRefund) return json({ received: true });
+  // A test-mode payment's funnel rows carry test: true, read from the key the
+  // checkout charges with (preview = test keys, production = live keys).
+  const isTest = /_test_/.test(env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "");
+  if (isRefund) {
+    const amount = (typeof sub.amount_refunded === "number" ? sub.amount_refunded : sub.amount) / 100;
+    await writeWorkerEvent(env, "refund", "/api/pay/webhook", {
+      plan: "practice", amount_usd: amount, ...(isTest ? { test: true } : {}),
+    }, event.id);
+    return json({ received: true });
+  }
 
   let plan = null;
   let status = null;
@@ -221,6 +232,21 @@ async function stripeWebhook(request, env) {
   if (isCheckoutDone) {
     status = "active";
     plan = "practice";
+    // The funnel rows: checkout_completed and purchase, once per checkout,
+    // with the plan, the amount and the funnel tags the checkout carried.
+    const amount = typeof sub.amount_total === "number" ? sub.amount_total / 100 : null;
+    const meta = sub.metadata ?? {};
+    const props = {
+      plan: "practice",
+      ...(amount != null ? { amount_usd: amount } : {}),
+      ...(meta.shipsite_offer ? { offer: meta.shipsite_offer } : {}),
+      ...(meta.shipsite_variant ? { variant: meta.shipsite_variant } : {}),
+      ...(meta.shipsite_moment ? { moment: meta.shipsite_moment } : {}),
+      ...(meta.shipsite_ref ? { ref: meta.shipsite_ref } : {}),
+      ...(isTest ? { test: true } : {}),
+    };
+    await writeWorkerEvent(env, "checkout_completed", "/api/pay/webhook", props, event.id);
+    await writeWorkerEvent(env, "purchase", "/api/pay/webhook", props, event.id);
     // subject arrives via the checkout session's metadata; the subscription
     // update event that follows carries the rest.
   }
@@ -331,6 +357,81 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+// ------------------------------------------------------- site events (measure)
+
+// The measurement kit's one reporting route (owner-accounts.md, "Events"):
+// POST /api/_site/events { name, path, props }. The Worker owns the row's id
+// and its time — occurred_at is this Worker's clock at the moment of insert,
+// never the visitor's — and this site runs "aggregate" privacy, so no session
+// id is ever accepted or stored. A valid client event id is kept so the kit's
+// retries stay idempotent; anything else gets a fresh one.
+const EVENT_ID = /^evt_[0-9a-f]{16}$/;
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+// The Worker's own funnel rows (owner-accounts.md, Events): they are written
+// when a plan is granted, with the Worker's own "evs_" ids — a browser POST
+// can never write them, whatever its shape.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+
+// The Worker's own funnel rows: "evs_" + 16 lowercase hex (never "evt_"),
+// deterministic from the row's name and its provider seed, so a retried
+// webhook writes the row once, not twice.
+async function workerEventId(name, seed) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${name}:${seed}`));
+  return `evs_${[...new Uint8Array(digest).slice(0, 8)].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+async function writeWorkerEvent(env, name, path, props, seed) {
+  const now = new Date().toISOString();
+  const id = await workerEventId(name, seed ?? `${name}:${Date.now()}`);
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO shipsite_events (id, name, path, props_json, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, path, props == null ? null : JSON.stringify(props), now, now).run();
+}
+
+async function recordEvent(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const name = typeof body?.name === "string" ? body.name : "";
+  if (WORKER_ONLY_EVENTS.has(name)) return json({ error: "worker_only_event" }, 400);
+  if (!EVENT_NAME.test(name)) return json({ error: "invalid_name" }, 400);
+  const path = typeof body?.path === "string" ? body.path.slice(0, 512) : null;
+  let props = null;
+  if (body?.props != null) {
+    try {
+      props = JSON.stringify(body.props);
+    } catch {
+      return json({ error: "invalid_props" }, 400);
+    }
+    if (props.length > 2000) props = props.slice(0, 2000);
+  }
+  const id = EVENT_ID.test(body?.id) ? body.id : `evt_${[...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("")}`;
+  // Rate-limit per visitor (QA's x-shipsite-qa-visit header when present),
+  // reusing the contact rate table keyed apart from it.
+  const visitor = request.headers.get("x-shipsite-qa-visit") || request.headers.get("cf-connecting-ip") || "unknown";
+  const day = new Date().toISOString().slice(0, 10);
+  const rateRow = await env.DB.prepare("SELECT count FROM shipsite_contact_rate WHERE visitor = ? AND day = ?")
+    .bind(`events:${visitor}`, day).first();
+  if ((rateRow?.count ?? 0) >= 120) return json({ error: "rate_limited" }, 429);
+  await env.DB.prepare(
+    "INSERT INTO shipsite_contact_rate (visitor, day, count) VALUES (?, ?, 1) ON CONFLICT(visitor, day) DO UPDATE SET count = count + 1"
+  ).bind(`events:${visitor}`, day).run();
+  // Housekeeping, kept off the hot path: rows older than 90 days are deleted.
+  if (Math.random() < 0.01) {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?")
+      .bind(new Date(Date.now() - 90 * 86400000).toISOString()).run();
+  }
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT OR IGNORE INTO shipsite_events (id, name, path, props_json, created_at, occurred_at) VALUES (?, ?, ?, ?, ?, ?)"
+  ).bind(id, name, path, props, now, now).run();
+  return json({ ok: true });
+}
+
 // ---------------------------------------------------------------- router
 
 // Security headers for /api responses (worker.mjs applies them on top of the
@@ -345,7 +446,11 @@ export async function handleApi(request, env) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
 
+  if (path === "/api/health" && method === "GET") return json({ ok: true });
+
   if (path === "/api/contact" && method === "POST") return contact(request, env);
+
+  if (path === "/api/_site/events" && method === "POST") return recordEvent(request, env);
 
   if (path === "/api/auth/config" && method === "GET") {
     return json({ sign_in_ready: signInReady(env) });
@@ -392,6 +497,15 @@ export async function handleApi(request, env) {
     if (!paymentKeysBound(env)) return json({ error: "payments_not_connected" }, 503);
     const priceId = env.STRIPE_PRICE_PRACTICE_MONTHLY || env.PAYMENT_PRICE_PRACTICE_MONTHLY;
     if (!priceId) return json({ error: "payments_not_connected" }, 503);
+    // The selling funnel's tags (owner-accounts.md, "Events"): kept only when
+    // short and plain, into the provider's metadata and the funnel row.
+    const tag = (v) => (/^[a-z0-9][a-z0-9_.-]{0,39}$/.test(v || "") ? v : null);
+    const sfr = url.searchParams.get("sfr") || "";
+    const ref = /^[0-9a-f]{16}$/.test(sfr) ? sfr : null;
+    const offer = tag(url.searchParams.get("offer"));
+    const variant = tag(url.searchParams.get("variant"));
+    const wanted = url.searchParams.get("moment") || "";
+    const moment = ["wait", "limit", "result", "export", "return", "page"].includes(wanted) ? wanted : null;
     const origin = url.origin;
     const created = await stripeApi(env, "checkout/sessions", {
       mode: "subscription",
@@ -400,10 +514,24 @@ export async function handleApi(request, env) {
       client_reference_id: user.subject,
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
       "metadata[shipsite_tier_id]": "practice",
+      ...(offer ? { "metadata[shipsite_offer]": offer } : {}),
+      ...(variant ? { "metadata[shipsite_variant]": variant } : {}),
+      ...(moment ? { "metadata[shipsite_moment]": moment } : {}),
+      ...(ref ? { "metadata[shipsite_ref]": ref } : {}),
       success_url: `${origin}/api/pay/return?status=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
     });
     if (!created.ok) return json({ error: "checkout_failed", detail: created.data?.error?.message || "unknown" }, 502);
+    // checkout_started is the Worker's own row ("evs_"), written once the
+    // provider's checkout exists; Shipsite's probe gets probe: 1.
+    await writeWorkerEvent(env, "checkout_started", "/api/pay/checkout", {
+      plan_id: "practice",
+      ...(offer ? { offer_id: offer } : {}),
+      ...(variant ? { variant } : {}),
+      ...(moment ? { moment } : {}),
+      ...(ref ? { ref } : {}),
+      ...(request.headers.get("x-shipsite-probe") === "1" ? { probe: 1 } : {}),
+    }, created.data.id);
     return redirect(created.data.url, 303);
   }
 

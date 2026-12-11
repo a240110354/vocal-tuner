@@ -1,0 +1,112 @@
+{
+  "contract": "shipsite.backend-manifest.v1",
+  "backendMode": "WORKER_REQUIRED",
+  "authEnabled": true,
+  "routes": [
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["ok"]
+    },
+    {
+      "path": "/api/contact",
+      "method": "POST",
+      "implementation": "handler",
+      "samples": [
+        { "request": { "body": { "email": "qa-smoke@example.com", "message": "QA smoke probe message." } } }
+      ],
+      "responseKeys": ["ok"]
+    },
+    {
+      "path": "/api/_site/events",
+      "method": "POST",
+      "implementation": "handler",
+      "samples": [
+        { "request": { "body": { "name": "page_view", "path": "/" } } }
+      ],
+      "responseKeys": ["ok"]
+    },
+    {
+      "path": "/api/auth/config",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["sign_in_ready"]
+    },
+    {
+      "path": "/api/auth/google/start",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}]
+    },
+    {
+      "path": "/api/auth/google/callback",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}]
+    },
+    {
+      "path": "/api/pay/plan",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["paid", "plan", "plans", "limits"]
+    },
+    {
+      "path": "/api/pay/checkout",
+      "method": "GET",
+      "implementation": "handler",
+      "auth": true,
+      "samples": [{}]
+    },
+    {
+      "path": "/api/pay/return",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}]
+    },
+    {
+      "path": "/api/pay/portal",
+      "method": "GET",
+      "implementation": "handler",
+      "auth": true,
+      "samples": [{}]
+    },
+    {
+      "path": "/api/pay/webhook",
+      "method": "POST",
+      "implementation": "handler",
+      "samples": [{}]
+    },
+    {
+      "path": "/api/pay/status",
+      "method": "GET",
+      "implementation": "handler",
+      "samples": [{}],
+      "responseKeys": ["keysBound", "mode", "project"]
+    },
+    {
+      "path": "/api/sessions",
+      "method": "GET",
+      "implementation": "handler",
+      "auth": true,
+      "samples": [{}]
+    },
+    {
+      "path": "/api/sessions",
+      "method": "POST",
+      "implementation": "handler",
+      "auth": true,
+      "samples": [{}]
+    },
+    {
+      "path": "/api/sessions/:id",
+      "method": "DELETE",
+      "implementation": "handler",
+      "auth": true,
+      "samples": [{}]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { detectPitch, toNote } from "@/lib/pitch";
 import { playExampleThrough, stopExampleSource } from "./exampleAudio";
+import { track } from "@/lib/site-events";
 
 type Status = "idle" | "starting" | "ready" | "recording" | "done" | "error";
 type Sample = { t: number; cents: number | null };
@@ -124,12 +125,14 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
 
   const record = useCallback(() => {
     if (!analyserRef.current) {
+      track("task_error", { reason: "microphone_not_started" });
       setStatus("error");
       setErrorReason("no-mic");
       return;
     }
     samplesRef.current = [];
     startedAtRef.current = performance.now();
+    track("task_start");
     setStatus("recording");
     // A phrase is a phrase: stop on its own after 10 s and draw the trace.
     timerRef.current = setTimeout(stopRecording, 10000);
@@ -149,6 +152,9 @@ export default function PhraseTracer({ strings: t }: { strings: UiStrings }) {
     const samples = samplesRef.current.filter((s) => s.cents !== null);
     setTrace(samples);
     setStatus("done");
+    // Terminal state of the attempt (owner-accounts.md, Events): success only
+    // when the trace holds readings, never on an empty or errored trace.
+    if (samples.length > 0) track("task_complete", { samples: samples.length });
     teardown();
   }, [teardown]);
 

@@ -128,6 +128,16 @@ export default {
     }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // The assets binding can be absent (QA's backend smoke binds the Worker's
+    // D1 only). A followed redirect from an /api route then lands here: answer
+    // a plain 404 instead of an uncaught TypeError (which surfaces as a 500
+    // on the route's own contract sample).
+    if (!env.ASSETS) {
+      return new Response("Not found", {
+        status: 404,
+        headers: { "content-type": "text/plain; charset=utf-8", "x-content-type-options": "nosniff" },
+      });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

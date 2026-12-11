@@ -201,6 +201,19 @@ export type SiteConfig = {
   contactEmail?: string | null;
   /** Search Console HTML-meta content. The home page emits it; absent when the site has none. */
   googleSiteVerification?: string | null;
+  /** First-party analytics the owner connected (owner-accounts.md,
+   * "Analytics"). Shipsite keeps this key current in every version it writes
+   * (an id hard-coded anywhere else dies on the next version); when the owner
+   * makes or changes an id after launch it lands here as data and goes live
+   * by itself. components/site/SiteAnalytics.tsx loads these, production
+   * build only — never on a preview. */
+  analyticsTags?: {
+    ga4?: string;
+    gtm?: string;
+    clarity?: string;
+    cloudflareBeaconToken?: string;
+    plausible?: { src: string; domain: string };
+  };
 };
 
 export const siteConfig = rawSiteConfig as unknown as SiteConfig;
