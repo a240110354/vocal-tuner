@@ -331,6 +331,45 @@ async function contact(request, env) {
   return json({ ok: true });
 }
 
+// First-party analytics events: the measurement kit posts each step here
+// (sendBeacon or a keepalive fetch) and the site records it in D1. Best-effort
+// on both sides: the page never waits on the answer, a record that fails to
+// store must not turn into a 5xx the page's tool loop would show.
+async function recordEvents(request, env) {
+  let payload;
+  try {
+    payload = await request.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const events = Array.isArray(payload) ? payload : [payload];
+  const rows = [];
+  for (const event of events.slice(0, 25)) {
+    if (!event || typeof event !== "object") continue;
+    const name = typeof event.name === "string" ? event.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) continue;
+    const props = typeof event.props === "object" && event.props !== null ? { ...event.props } : {};
+    if (typeof event.sid === "string" && event.sid) props.sid = event.sid;
+    rows.push([
+      crypto.randomUUID(),
+      name,
+      typeof event.path === "string" ? event.path.slice(0, 512) : null,
+      JSON.stringify(props),
+      new Date().toISOString(),
+    ]);
+  }
+  if (rows.length) {
+    try {
+      await env.DB.batch(rows.map(([id, name, path, props_json, created_at]) =>
+        env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props_json, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(id, name, path, props_json, created_at)));
+    } catch {
+      // the record is best-effort; the visitor's page never depends on it
+    }
+  }
+  return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+}
+
 // ---------------------------------------------------------------- router
 
 // Security headers for /api responses (worker.mjs applies them on top of the
@@ -344,6 +383,11 @@ export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   const method = request.method;
+
+  if (path === "/api/_site/events") {
+    if (method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return recordEvents(request, env);
+  }
 
   if (path === "/api/contact" && method === "POST") return contact(request, env);
 
