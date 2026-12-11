@@ -25,7 +25,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <ContactForm />
           </Section>
           {c.sections.map((s, i) => (
-            <Section key={s.id ?? i} id={s.id ?? `section-${i}`} title={s.title} lead={s.body}>
+            <Section key={s.id ?? i} id={s.id ?? `section-${i}`} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
               {s.items ? (
                 <ul className="contact-kinds">
                   {s.items.map((item, j) => (

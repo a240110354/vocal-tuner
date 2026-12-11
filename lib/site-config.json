@@ -966,6 +966,7 @@
     }
   ],
   "footerNote": "An independent site run by its owner, not affiliated with any vocal-training software brand. Nothing you sing leaves your device; the tuner is not vocal or medical advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -973,6 +974,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }

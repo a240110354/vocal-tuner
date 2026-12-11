@@ -31,7 +31,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
       <main id="main">
         <Section id="pricing-top" level={1} title={c.h1} lead={c.heroText} />
         {c.sections.map((s, si) => (
-          <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body}>
+          <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
             {s.items ? (
               <Cards>
                 {s.items.map((item, i) => {

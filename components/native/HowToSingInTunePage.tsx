@@ -34,7 +34,7 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
           ) : null}
         </Section>
         {c.sections.map((s) => (
-          <Section key={s.id ?? s.title} id={s.id} title={s.title} lead={s.body}>
+          <Section key={s.id ?? s.title} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
             {s.items && s.items.length ? (
               <Cards>
                 {s.items.map((item, i) => (

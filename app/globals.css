@@ -606,6 +606,14 @@ a:focus-visible {
   color: var(--muted, #A9C6BF);
 }
 
+/* A page's own last-updated marker (home): same quiet register as the
+   table's checked note, one shared rule. */
+.page-updated {
+  margin-top: var(--space-related, 12px);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 /* ---------- Legal pages ---------- */
 .legal-page {
   max-width: 46rem;

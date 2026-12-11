@@ -53,8 +53,7 @@
               "$4.92/month, billed $59 yearly"
             ],
             "status": "working",
-            "recordKey": "price-row",
-            "observedAt": "2026-12-10"
+            "recordKey": "price-row"
           },
           {
             "cells": [
@@ -64,8 +63,7 @@
               "60"
             ],
             "status": "working",
-            "recordKey": "sessions-row",
-            "observedAt": "2026-12-10"
+            "recordKey": "sessions-row"
           },
           {
             "cells": [
@@ -75,11 +73,9 @@
               "100 uses"
             ],
             "status": "working",
-            "recordKey": "usage-row",
-            "observedAt": "2026-12-10"
+            "recordKey": "usage-row"
           }
-        ],
-        "lastCheckedAt": "2026-12-10"
+        ]
       }
     },
     {

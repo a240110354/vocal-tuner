@@ -15,13 +15,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     title: string; description: string; h1: string; heroText: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
     sections: CopyBody[]; faq?: Array<{ question: string; answer: string }>;
-    schema?: object;
+    schema?: object; lastUpdated?: string;
   };
   const t = uiStringsFor(config.language);
   return (
     <>
       <SiteHeader config={config} />
-      <main>
+      <main id="main">
         <Section id="tool" level={1} title={c.h1} lead={c.heroText}>
           <div className="tool-shell">
             <LiveTuner strings={t} />
@@ -29,7 +29,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </Section>
         {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
             {s.steps ? (
               <Cards>
                 {s.steps.map((item, i) => (
@@ -63,6 +63,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </dl>
           </Section>
+        ) : null}
+        {c.lastUpdated ? (
+          <p className="page-updated">
+            Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+          </p>
         ) : null}
         <Closing
           id="closing"

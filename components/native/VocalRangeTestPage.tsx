@@ -19,14 +19,14 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
   return (
     <>
       <SiteHeader config={config} />
-      <main>
+      <main id="main">
         <Section id="tool" level={1} title={c.h1} lead={c.heroText}>
           <div className="tool-shell">
             <RangeTest language={config.language} />
           </div>
         </Section>
         {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
             {s.steps ? (
               <Cards>
                 {s.steps.map((item, i) => (

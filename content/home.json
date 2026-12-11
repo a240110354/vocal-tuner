@@ -122,7 +122,8 @@
             "price": "0",
             "priceCurrency": "USD"
           }
-        ]
+        ],
+        "dateModified": "2026-12-10"
       },
       {
         "@type": "FAQPage",
@@ -146,5 +147,6 @@
         ]
       }
     ]
-  }
+  },
+  "lastUpdated": "2026-12-10"
 }
