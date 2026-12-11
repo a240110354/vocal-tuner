@@ -42,7 +42,7 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "The test is the tuner with one question: how far can this voice go while staying steady?",
+      "body": "The test is the tuner with one question: how far can this voice go while staying steady? Once you know your edges, the same engine runs as a [vocal pitch monitor](/) for whole phrases, so you can see how well your intonation holds inside your range.",
       "items": [
         {
           "title": "The same on-device detection",
