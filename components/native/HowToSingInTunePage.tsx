@@ -1,0 +1,72 @@
+// "How to sing in tune" guide: the site's content page in the same family as
+// /vocal-range-test/ — same header, footer, Section/Cards composition and
+// reading column, with the copy rendered as approved and links to the site's
+// own tools where the guide hands practice over to them.
+import { Section, Cards, Closing } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import { RichText } from "./RichText";
+
+export default function HowToSingInTunePage({ content, config }: NativeRouteProps) {
+  const c = content as unknown as {
+    h1: string;
+    description: string;
+    heroText: string;
+    ctas: Array<{ label: string; href: string; primary?: boolean }>;
+    sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }> }>;
+    faq?: Array<{ question: string; answer: string }>;
+  };
+  const t = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main id="main">
+        <Section id="guide-top" level={1} title={c.h1} lead={c.heroText}>
+          {c.ctas.length ? (
+            <div className="ss-closing-action">
+              {c.ctas.map((cta, i) => (
+                <a key={cta.href + cta.label} className={cta.primary ? "btn btn-primary" : "btn"} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </Section>
+        {c.sections.map((s) => (
+          <Section key={s.id ?? s.title} id={s.id} title={s.title} lead={s.body}>
+            {s.items && s.items.length ? (
+              <Cards>
+                {s.items.map((item, i) => (
+                  <article className="info-card" key={item.title ?? i}>
+                    {item.title ? <h3>{item.title}</h3> : null}
+                    {item.body ? <p><RichText text={item.body} /></p> : null}
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        ))}
+        {c.faq && c.faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <dl className="faq-list">
+              {c.faq.map((q) => (
+                <div className="faq-item" key={q.question}>
+                  <dt>{q.question}</dt>
+                  <dd><RichText text={q.answer} /></dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        ) : null}
+        <Closing
+          id="closing"
+          title={c.ctas[0]?.label}
+          line={c.description}
+          action={<a className="btn btn-primary" href={c.ctas[0]?.href ?? "/"}>{t.openFreeTuner}</a>}
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
