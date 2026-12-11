@@ -1,0 +1,122 @@
+{
+  "title": "Vocal Tuner Pricing — Free Tool and Practice Plan",
+  "description": "Use the tuner free in your browser, or take the Practice plan: $6 a month or $59 a year for 100 uses and 60 saved sessions each month. Cancel anytime.",
+  "h1": "Vocal Tuner pricing",
+  "heroText": "Vocal Tuner is free to use in your browser, no account needed. The Practice plan is for singers who practise regularly and want their sessions saved from one day to the next.",
+  "ctas": [
+    {
+      "label": "Start Practice monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "provider": "stripe"
+    },
+    {
+      "label": "Start Practice yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One paid plan, two ways to pay it.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "Use the tuner in your browser at no cost: live note names, cents deviation and recorded-phrase feedback, with microphone access asked only when you start. No account, no card."
+        },
+        {
+          "title": "Practice — $6/month",
+          "body": "For regular practice. 100 uses per month and 60 saved sessions per month, so a phrase you sang last Tuesday is still there on Friday."
+        },
+        {
+          "title": "Practice yearly — $59/year",
+          "body": "The same plan, billed once a year. Works out to $4.92 a month — about 18% less than paying monthly."
+        }
+      ],
+      "table": {
+        "caption": "What separates the plans",
+        "columns": [
+          "Plan",
+          "Free",
+          "Practice",
+          "Practice yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$6/month",
+              "$4.92/month, billed $59 yearly"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Saved sessions per month",
+              "None",
+              "60",
+              "60"
+            ],
+            "status": "working",
+            "recordKey": "sessions-row",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Usage per month",
+              "Free use in the browser",
+              "100 uses",
+              "100 uses"
+            ],
+            "status": "working",
+            "recordKey": "usage-row",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "billing-faq",
+      "title": "Billing questions",
+      "body": "The short answers sit below. The full rules live in the refund policy and the terms of service, both linked in the footer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account settings, or write through the contact page if you cannot find it. Your plan stays active until the end of the period you paid for, and nothing is charged after that."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "If a charge went wrong, or the plan is not what you expected, tell the owner through the contact form and it will be made right. The full rules are on the refund policy page."
+    },
+    {
+      "question": "Do saved sessions expire if I stop paying?",
+      "answer": "Saved sessions belong to the months of an active plan. When a plan ends, saved sessions stop being available — but your recordings never lived on a server in the first place, they always stayed in your browser."
+    },
+    {
+      "question": "Does the free tool run out?",
+      "answer": "No card and no account are needed for the free tool, and it keeps working in your browser without one. The usage and session allowances belong to the Practice plan."
+    },
+    {
+      "question": "Which payment methods work?",
+      "answer": "Checkout runs through Stripe, which takes the major cards and, in many countries, local wallets. The charge appears on your statement from Stripe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Vocal Tuner pricing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}

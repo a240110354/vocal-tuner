@@ -1,0 +1,51 @@
+{
+  "title": "Contact Vocal Tuner",
+  "description": "Write to Vocal Tuner about a pitch result that looks wrong, a missing feature, a billing question or a privacy request. A short form reaches the owner directly.",
+  "h1": "Contact Vocal Tuner",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages are about one of four things. Whatever yours is, include enough detail to act on it:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the note you sang, the note name and cents deviation the tuner showed, and what you expected. If it was a recorded phrase, say roughly where in the pitch trace the marking looked off."
+        },
+        {
+          "title": "A missing feature or an idea",
+          "body": "Say what you were trying to do when you wanted it."
+        },
+        {
+          "title": "A billing question",
+          "body": "Name the plan and the date of the charge. Questions about microphone access, browser support or how the tuner reads your vocal pitch are answered on the home page."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say which account or email address the request concerns."
+        }
+      ]
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Vocal Tuner is an independent site run by its owner. The owner reads every message and replies in the order they arrive, usually within a few days. Payments are handled by Stripe, so a billing question may be answered with a pointer to your Stripe receipt."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Vocal Tuner is a tuning and feedback tool, not a teacher. We cannot give singing lessons, diagnose your voice, judge whether your vocal range is typical, or fix pitch problems in a finished recording. For general technique, a vocal coach or a method book will serve you better than this inbox."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact Vocal Tuner",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}

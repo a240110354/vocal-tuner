@@ -1,0 +1,74 @@
+// Vocal range test page: the RangeTest recorder as the first screen's
+// subject, then the approved sections in their approved order.
+import { Section, Cards, Closing } from "@/components/Layout";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import RangeTest from "@/components/native/tools/RangeTest";
+import { uiStringsFor } from "@/lib/ui-strings";
+import type { NativeRouteProps } from "./registry";
+import { RichText } from "./RichText";
+
+export default function VocalRangeTestPage({ content, config }: NativeRouteProps) {
+  const c = content as unknown as {
+    title: string; description: string; h1: string; heroText: string;
+    ctas: Array<{ label: string; href: string; primary?: boolean }>;
+    sections: Array<{ id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }> }>;
+    faq?: Array<{ question: string; answer: string }>;
+    schema?: object;
+  };
+  const t = uiStringsFor(config.language);
+  return (
+    <>
+      <SiteHeader config={config} />
+      <main>
+        <Section id="tool" level={1} title={c.h1} lead={c.heroText}>
+          <div className="tool-shell">
+            <RangeTest language={config.language} />
+          </div>
+        </Section>
+        {c.sections.map((s) => (
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+            {s.steps ? (
+              <Cards>
+                {s.steps.map((item, i) => (
+                  <article className="info-card" key={item.title ?? i}>
+                    {item.title ? <h3>{item.title}</h3> : null}
+                    {item.body ? <p><RichText text={item.body} /></p> : null}
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+            {s.items ? (
+              <Cards>
+                {s.items.map((item, i) => (
+                  <article className="info-card" key={item.title ?? i}>
+                    {item.title ? <h3>{item.title}</h3> : null}
+                    {item.body ? <p><RichText text={item.body} /></p> : null}
+                  </article>
+                ))}
+              </Cards>
+            ) : null}
+          </Section>
+        ))}
+        {c.faq && c.faq.length ? (
+          <Section id="faq" title={t.faqTitle}>
+            <dl className="faq-list">
+              {c.faq.map((q) => (
+                <div className="faq-item" key={q.question}>
+                  <dt>{q.question}</dt>
+                  <dd><RichText text={q.answer} /></dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
+        ) : null}
+        <Closing
+          id="closing"
+          title={c.ctas[0]?.label}
+          line={c.description}
+          action={<a className="btn btn-primary" href="#tool">{t.rangeTestNow}</a>}
+        />
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

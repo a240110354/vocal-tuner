@@ -1,0 +1,43 @@
+{
+  "title": "Privacy Policy \u2014 Vocal Tuner",
+  "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "on-device",
+      "title": "Your singing stays on your device",
+      "body": "The tuner listens through your browser's microphone access and works as a chromatic tuner: it detects the vocal pitch of what you sing in real time on your device. A recorded phrase and its pitch trace are stored in your browser only. No audio, recording or pitch data is ever sent to a server, so there is nothing of yours to leak, sell or lose."
+    },
+    {
+      "id": "messages",
+      "title": "Contact messages",
+      "body": "If you write through the contact page, the site keeps your message so the owner can read and answer it. Messages are kept no longer than needed to handle your question; ask for deletion in the same form and it is done."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are sold through Stripe. Card details go to Stripe, not to this site. The site keeps only the records Stripe returns: your plan, its status and the last four digits of the card, so billing questions can be answered."
+    },
+    {
+      "id": "no-ads",
+      "title": "No tracking, no advertising",
+      "body": "The site carries no advertising and runs no third-party analytics or advertising trackers. See the cookie policy for the few cookies the site itself sets."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Refund and Cancellation Policy — Vocal Tuner",
+  "description": "How to cancel the Practice plan and what happens to a charge: cancel anytime, the plan runs to the end of the paid period, and a wrong charge is made right through the contact form.",
+  "h1": "Refund and Cancellation Policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel whenever you like, from your account settings or by a message through the contact page. Cancellation stops the next charge. The plan stays active until the end of the period you already paid for, so a monthly subscriber who cancels mid-month keeps the remaining weeks."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, if you were charged after cancelling, or if the plan plainly did not do what this site says it does, write to the owner through the contact form with the date and amount of the charge and it will be refunded. Refunds go back to the original card through Stripe and usually take a few days to appear on your statement."
+    },
+    {
+      "id": "what-is-not-refundable",
+      "title": "What this page does not promise",
+      "body": "A plan used normally for the period it covered is not refunded retroactively simply because it was later cancelled — cancelling is the way to stop future charges, and it always works. This policy covers the Practice plan only; the free tool takes no money, so there is nothing to refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Refund and Cancellation Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}

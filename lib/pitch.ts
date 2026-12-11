@@ -1,0 +1,77 @@
+// Pitch detection shared by the live tuner and the phrase tracer.
+// Autocorrelation (ACF2+ style) over a window of the microphone signal:
+// it runs on the device, in the page, and never sends audio anywhere.
+
+const NOTE_NAMES = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"] as const;
+
+/** The fundamental frequency of one frame, in Hz, or null when no clear pitch is present. */
+export function detectPitch(buffer: Float32Array, sampleRate: number): number | null {
+  const size = buffer.length;
+  // RMS gate: silence and breath carry no usable pitch.
+  let rms = 0;
+  for (let i = 0; i < size; i++) rms += buffer[i] * buffer[i];
+  rms = Math.sqrt(rms / size);
+  if (rms < 0.01) return null;
+
+  // Trim the edges where the frame is padded, then autocorrelate.
+  const start = Math.floor(size * 0.05);
+  const end = Math.floor(size * 0.95);
+  const c = new Float32Array(end - start);
+  for (let lag = start; lag < end; lag++) {
+    let sum = 0;
+    for (let i = 0; i < size - lag; i++) sum += buffer[i] * buffer[i + lag];
+    c[lag - start] = sum;
+  }
+
+  // Find the first dip (the zero crossing between the zero-lag peak and the period peak).
+  let d = 0;
+  while (d < c.length - 1 && c[d] > c[d + 1]) d++;
+  let maxPos = -1;
+  let maxVal = -1;
+  for (let i = d; i < c.length; i++) {
+    if (c[i] > maxVal) {
+      maxVal = c[i];
+      maxPos = i;
+    }
+  }
+  if (maxPos < 0) return null;
+
+  let T0 = maxPos + start;
+  // Parabolic interpolation around the peak for sub-sample precision.
+  const x1 = c[maxPos - 1] ?? maxVal;
+  const x3 = c[maxPos + 1] ?? maxVal;
+  const denom = x1 + maxVal + x3;
+  if (denom !== 0) T0 += (2 * (x1 - x3)) / (3 * denom);
+  if (T0 <= 0) return null;
+
+  const frequency = sampleRate / T0;
+  // The singing voice sits roughly between C2 and C7.
+  if (frequency < 60 || frequency > 2200) return null;
+  return frequency;
+}
+
+export type NoteReading = {
+  /** Note name with octave, e.g. "A4". */
+  name: string;
+  /** MIDI note number. */
+  midi: number;
+  /** Deviation from the nearest equal-tempered note, in cents (-50..50). */
+  cents: number;
+  frequency: number;
+};
+
+const midiFrequency = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
+
+/** Nearest note, octave and cents deviation for a frequency in Hz. */
+export function toNote(frequency: number): NoteReading {
+  const midiFloat = 12 * Math.log2(frequency / 440) + 69;
+  const midi = Math.round(midiFloat);
+  const cents = Math.round(1200 * (midiFloat - midi));
+  const name = `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+  return { name, midi, cents, frequency };
+}
+
+/** Cents position mapped onto a 0..1 strip where 0 is 50 cents flat and 1 is 50 cents sharp. */
+export function centsToUnit(cents: number): number {
+  return Math.min(1, Math.max(0, (cents + 50) / 100));
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service — Vocal Tuner",
+  "description": "The terms of use for Vocal Tuner: what the free tool and the Practice plan provide, subscription and cancellation rules, and acceptable use.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "Vocal Tuner is a browser tool that shows the note name of what you sing, the cents deviation from it, and whether a note was flat or sharp. The free tool runs entirely on your device with no account. The Practice plan adds saving of practice sessions and a monthly usage allowance, as the pricing page states."
+    },
+    {
+      "id": "subscriptions",
+      "title": "Subscriptions and cancellation",
+      "body": "Practice renews each month or year until cancelled. You can cancel at any time; the plan stays active until the end of the period already paid for, and no further charge is made. Cancellation and refunds follow the refund policy."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site as it is built: sing into it, read your vocal pitch, practise. Do not attempt to break the payment system, resell access, or scrape the site. What you sing is yours; the tool claims no rights over it."
+    },
+    {
+      "id": "independence",
+      "title": "Independence and liability",
+      "body": "The site is independent and not affiliated with any singing software publisher, vocal method or voice-training brand named anywhere on it. The service is provided as is, without warranty; nothing on it is vocal or medical advice. To the extent the law allows, the owner's liability is limited to what you paid in the current billing period."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    }
+  }
+}
