@@ -21,6 +21,7 @@
   --flat: #7fb3a8;
   --line: rgba(243, 239, 230, 0.16);
   --line-strong: rgba(243, 239, 230, 0.32);
+  --control-line: rgba(243, 239, 230, 0.5);
   --radius: 10px;
   --radius-lg: 16px;
   --container: 1200px;
@@ -250,7 +251,7 @@ a:focus-visible {
   min-height: 44px;
   padding: 8px 34px 8px 12px;
   border-radius: var(--radius);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control-line);
   background: var(--surface-2);
   color: var(--text);
   font: inherit;

@@ -14,6 +14,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
     sections: Array<{ id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }> }>;
     faq?: Array<{ question: string; answer: string }>;
     schema?: object;
+    lastUpdated?: string;
   };
   const t = uiStringsFor(config.language);
   return (
@@ -60,6 +61,11 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
               ))}
             </dl>
           </Section>
+        ) : null}
+        {c.lastUpdated ? (
+          <p className="page-updated">
+            Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+          </p>
         ) : null}
         <Closing
           id="closing"

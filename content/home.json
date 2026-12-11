@@ -61,12 +61,12 @@
     {
       "id": "use-tuner-as-monitor",
       "title": "Use the tuner as a pitch monitor",
-      "body": "Open the tuner, allow the microphone, and sing any line while watching the live readout — that is all it takes to use it as a real-time pitch monitor online. The note name and the cents deviation update as you sing, so you hear and see each drift at the same moment. No download and no sign-up: the monitor runs free in your browser, and nothing you sing leaves your device."
+      "body": "Open the tuner, allow the microphone, and sing any line while watching the live readout — that is all it takes to use it as a real-time pitch monitor online. The note name and the cents deviation update as you sing, so you hear and see each drift at the same moment."
     },
     {
       "id": "record-a-phrase",
       "title": "Record a whole phrase in three steps",
-      "body": "Type the line you are going to sing, press Record, and sing the phrase; press Stop when you finish. The tuner then draws the pitch curve of that whole phrase, from the first note to the last. Typing the line first gives you a fixed phrase to compare each run against, so one take after practice sits directly over the take before it."
+      "body": "Once you press Stop, the tuner draws the pitch curve of that whole phrase, from the first note to the last. Typing the line first gives you a fixed phrase to compare each run against, so one take after practice sits directly over the take before it."
     },
     {
       "id": "read-the-curve",
