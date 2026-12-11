@@ -6,570 +6,348 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Vocal Tuner — Free Online Vocal Tuner for Singers",
-    "description": "Sing into your mic and see the note, the cents deviation and a pitch trace of your phrase, right in your browser. Free, and nothing you sing leaves your device.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Vocal Tuner",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "8ddd65dccac7c6c8c87226235d155ea2c2726bf352fe0d75dceb8445066407d3",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:a37c4e2afae8f7ec0bef7901f10a9e161e8ab7408b83ebeaeb3777691aaa8cf4",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/vocal-range-test/",
-    "contentKey": "vocal-range-test",
-    "title": "Vocal Range Test — Find Your Lowest and Highest Notes",
-    "description": "Take a free vocal range test in your browser. Sing your lowest and highest sustained notes and get your range in note names, with nothing leaving your device.",
-    "index": true,
-    "canonical": "/vocal-range-test/",
-    "navLabel": "Vocal Range Test",
-    "role": "tool",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/vocal-range-test/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "be63bf12b444b23319a15e3c1528e723684595bb131e36ed2493abee791d232a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:bf0ac969dd497cbec2ad79bbe10e87509840f81bc0a5e5e52abbc88a445eb927",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Vocal Tuner",
-    "description": "Write to Vocal Tuner about a pitch result that looks wrong, a missing feature, a billing question or a privacy request. A short form reaches the owner directly.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "93483ff81967ad077ccad007cc3822ce1c11b7e35fcbd397ed629e7fc329490f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:bcd1049612e100a574daf9a096ac5a24221baa73aeeb86f7dbe05b7313981c10",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Vocal Tuner",
-    "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:a7fb837bcad1407c0c89a53781a30153df29aed55ac621321d016c08a9a7a3db",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Vocal Tuner",
-    "description": "The terms of use for Vocal Tuner: what the free tool and the Practice plan provide, subscription and cancellation rules, and acceptable use.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:eafe3135f95b1afa9db9721f2f286668d49549926aa965bb3f12337116922300",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Vocal Tuner Pricing — Free Tool and Practice Plan",
-    "description": "Use the tuner free in your browser, or take the Practice plan: $6 a month or $59 a year for 100 uses and 60 saved sessions each month. Cancel anytime.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Vocal Tuner Pricing — Free Tool and Practice Plan",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "851426d013f0da501519ae1ed24de0585920aead3df89d8b8b325120a313f0e6",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:604334e3c47b6b4eca7088969cce83d576660b4b76b5306066f0e3958186f151",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Vocal Tuner",
-    "description": "The cookies Vocal Tuner sets: a session cookie for signed-in practice accounts and Stripe's checkout cookies. No advertising or cross-site tracking cookies.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy — Vocal Tuner",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:3bb43455ce61671bc25835aa754323eccfe0839692e7f473633a5113f4064a14",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund and Cancellation Policy — Vocal Tuner",
-    "description": "How to cancel the Practice plan and what happens to a charge: cancel anytime, the plan runs to the end of the paid period, and a wrong charge is made right through the contact form.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund and Cancellation Policy — Vocal Tuner",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": null,
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": null,
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:33680cbb53084a70b8bb0b26fa5a3a04155023e8942e1a35e3ae8a9477def11d",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-10"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Vocal Tuner — Free Online Vocal Tuner for Singers",
+      "description": "Sing into your mic and see the note, the cents deviation and a pitch trace of your phrase, right in your browser. Free, and nothing you sing leaves your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Vocal Tuner",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8ddd65dccac7c6c8c87226235d155ea2c2726bf352fe0d75dceb8445066407d3",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:a37c4e2afae8f7ec0bef7901f10a9e161e8ab7408b83ebeaeb3777691aaa8cf4",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/vocal-range-test/",
+      "contentKey": "vocal-range-test",
+      "title": "Vocal Range Test — Find Your Lowest and Highest Notes",
+      "description": "Take a free vocal range test in your browser. Sing your lowest and highest sustained notes and get your range in note names, with nothing leaving your device.",
+      "index": true,
+      "canonical": "/vocal-range-test/",
+      "navLabel": "Vocal Range Test",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/vocal-range-test/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "be63bf12b444b23319a15e3c1528e723684595bb131e36ed2493abee791d232a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bf0ac969dd497cbec2ad79bbe10e87509840f81bc0a5e5e52abbc88a445eb927",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Vocal Tuner",
+      "description": "Write to Vocal Tuner about a pitch result that looks wrong, a missing feature, a billing question or a privacy request. A short form reaches the owner directly.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "93483ff81967ad077ccad007cc3822ce1c11b7e35fcbd397ed629e7fc329490f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:bcd1049612e100a574daf9a096ac5a24221baa73aeeb86f7dbe05b7313981c10",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Vocal Tuner",
+      "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:a7fb837bcad1407c0c89a53781a30153df29aed55ac621321d016c08a9a7a3db",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Vocal Tuner",
+      "description": "The terms of use for Vocal Tuner: what the free tool and the Practice plan provide, subscription and cancellation rules, and acceptable use.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:eafe3135f95b1afa9db9721f2f286668d49549926aa965bb3f12337116922300",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Vocal Tuner Pricing — Free Tool and Practice Plan",
+      "description": "Use the tuner free in your browser, or take the Practice plan: $6 a month or $59 a year for 100 uses and 60 saved sessions each month. Cancel anytime.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Vocal Tuner Pricing — Free Tool and Practice Plan",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "851426d013f0da501519ae1ed24de0585920aead3df89d8b8b325120a313f0e6",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:604334e3c47b6b4eca7088969cce83d576660b4b76b5306066f0e3958186f151",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Vocal Tuner",
+      "description": "The cookies Vocal Tuner sets: a session cookie for signed-in practice accounts and Stripe's checkout cookies. No advertising or cross-site tracking cookies.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy — Vocal Tuner",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:3bb43455ce61671bc25835aa754323eccfe0839692e7f473633a5113f4064a14",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund and Cancellation Policy — Vocal Tuner",
+      "description": "How to cancel the Practice plan and what happens to a charge: cancel anytime, the plan runs to the end of the paid period, and a wrong charge is made right through the contact form.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund and Cancellation Policy — Vocal Tuner",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": null,
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:33680cbb53084a70b8bb0b26fa5a3a04155023e8942e1a35e3ae8a9477def11d",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/how-to-sing-in-tune/",
+      "contentKey": "how-to-sing-in-tune",
+      "role": "guide",
+      "title": "How to Sing in Tune — A Practical Guide for Singers",
+      "description": "Learn how to sing in tune: why singers go flat or sharp, how to check your pitch with a free online tuner, and a daily practice routine that builds accuracy.",
+      "index": true,
+      "navLabel": "Sing in Tune",
+      "lastModified": "2026-12-11",
+      "canonical": "/how-to-sing-in-tune/"
+    }
+  ],
   "nav": [
-  {
-    "label": "Vocal Tuner",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  },
-  {
-    "label": "Vocal Range Test",
-    "href": "/vocal-range-test/"
-  }
-],
+    {
+      "label": "Vocal Tuner",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    },
+    {
+      "label": "Vocal Range Test",
+      "href": "/vocal-range-test/"
+    },
+    {
+      "label": "Sing in Tune",
+      "href": "/how-to-sing-in-tune/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#12312f",
-  "surface": "#1b4441",
-  "text": "#f3efe6",
-  "accent": "#f2b23e",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One container, tool-first: the first screen is a two-column",
-  "navigationModel": "Header with the wordmark left and three links plus one drawe",
-  "heroComposition": "Headline and one sentence on the left third; the tuner card",
-  "radiusFamily": "Soft 10px outer corners with 6px inner corners (nested: inne",
-  "buttonGeometry": "Filled rectangles, 44px minimum height, generous horizontal",
-  "surfaceTreatment": "Cards are one tone step up from the ground (surface fills, n",
-  "backgroundTexture": "None: the pine ground is flat; the trace strip's centre line",
-  "dataDisplay": "Every measurement sits on a drawn horizontal track with a ce",
-  "iconLanguage": "Small drawn marks from the tuner's world: tick scales, a nee",
-  "sectionSequence": [
-    "hero-tuner-card",
-    "how-to-use-it",
-    "how-it-works",
-    "what-it-does-not-do",
-    "closing-action-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "The cents needle eases to each new reading in 120ms and rest",
-    "Trace markings appear in place as the phrase is drawn, no pa",
-    "Nothing loops; a live meter breathes only while the mic is o"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 78,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#12312f",
     "surface": "#1b4441",
     "text": "#f3efe6",
     "accent": "#f2b23e",
-    "secondary": "#a9c6bf",
-    "gradient": {
-      "angle": 165,
-      "from": "#2d4031",
-      "to": "#555834"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One container, tool-first: the first screen is a two-column",
+    "navigationModel": "Header with the wordmark left and three links plus one drawe",
+    "heroComposition": "Headline and one sentence on the left third; the tuner card",
+    "radiusFamily": "Soft 10px outer corners with 6px inner corners (nested: inne",
+    "buttonGeometry": "Filled rectangles, 44px minimum height, generous horizontal",
+    "surfaceTreatment": "Cards are one tone step up from the ground (surface fills, n",
+    "backgroundTexture": "None: the pine ground is flat; the trace strip's centre line",
+    "dataDisplay": "Every measurement sits on a drawn horizontal track with a ce",
+    "iconLanguage": "Small drawn marks from the tuner's world: tick scales, a nee",
+    "sectionSequence": [
+      "hero-tuner-card",
+      "how-to-use-it",
+      "how-it-works",
+      "what-it-does-not-do",
+      "closing-action-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The cents needle eases to each new reading in 120ms and rest",
+      "Trace markings appear in place as the phrase is drawn, no pa",
+      "Nothing loops; a live meter breathes only while the mic is o"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 78,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#12312f",
+      "surface": "#1b4441",
+      "text": "#f3efe6",
+      "accent": "#f2b23e",
+      "secondary": "#a9c6bf",
+      "gradient": {
+        "angle": 165,
+        "from": "#2d4031",
+        "to": "#555834"
+      },
+      "font": "'Karla', 'Segoe UI', sans-serif",
+      "headingFont": "'Outfit', 'Karla', sans-serif"
     },
-    "font": "'Karla', 'Segoe UI', sans-serif",
-    "headingFont": "'Outfit', 'Karla', sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "Headline plus one lead sentence, no badge row, no second par"
-  },
-  "aestheticDirection": "practice-room dusk",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "Headline plus one lead sentence, no badge row, no second par"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.05,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.6,
-      "distance": 0.8,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Was that note flat or sharp?",
-    "lede": "Sing into your mic and see the note, the cents you are off, and a trace of the whole phrase — nothing leaves your device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "practice-room dusk",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.15
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "headline and one sentence only; no badge row, no second para",
-                "emphasis": "lead"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "the tuner card: mic level bar, large note readout with an ho",
-                "capability": "live-tuner",
-                "motion": "the needle and trace update continuously while the mic is li"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "sticky": true,
-            "collapse": "stack",
-            "children": [
-              {
-                "type": "tool",
-                "variant": "the phrase loop: Record phrase / Stop controls and the marke",
-                "label": "Record a phrase",
-                "capability": "phrase-tracer"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "the copy's four steps as a numbered walk, one column of quie",
-        "source": "how-to-use"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "three facts as surface-tone panels, each with its own small",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "the honest-limits list, quiet emphasis",
-                "source": "limits"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "the one closing action, the tool's own verb, linking back to"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.05,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.6,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/vocal-range-test/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "the same tuner card preset for the range test: the readout a",
-                  "label": "Find my range",
-                  "capability": "live-tuner"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "variant": "the test's four steps, same step treatment as the home",
-          "source": "how-to-use"
-        },
-        {
-          "type": "cards",
-          "variant": "three surface-tone panels, same treatment as the home's",
-          "source": "how-it-works"
-        },
-        {
-          "type": "prose",
-          "variant": "limits list, quiet emphasis, closing link back to the test a",
-          "source": "limits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Was that note flat or sharp?",
+      "lede": "Sing into your mic and see the note, the cents you are off, and a trace of the whole phrase — nothing leaves your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "hero",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "variant": "the four message kinds as a short list",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "variant": "quiet, honest close",
-                  "source": "cannot-help"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "sticky": true,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "reply-time note under the form",
-                  "source": "what-to-expect"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one-line headline with the billing toggle beside it, no pros",
-          "emphasis": "lead"
-        },
-        {
-          "type": "cards",
-          "variant": "Free, Practice monthly and Practice yearly side by side; Pra",
-          "source": "plans"
-        },
-        {
-          "type": "table",
-          "variant": "the copy's comparison table, the Practice yearly column tint",
-          "source": "plans",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed billing questions",
-          "source": "billing-faq"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -664,273 +442,536 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [],
-  "toolSpecs": [
-  {
-    "id": "live-tuner",
-    "title": "Live vocal tuner",
-    "jtbd": "Detect the pitch of the visitor's live singing from the microphone in real time and show the note name, the cents deviation from it and a mic level indicator, entirely on the device.",
-    "inputs": [
-      {
-        "id": "mic",
-        "kind": "select",
-        "label": "Microphone",
-        "help": "Chosen once when the browser asks; the tuner reads the voice only while Start microphone is live.",
-        "required": true,
-        "options": [
+  },
+  "routeCompositions": {
+    "/vocal-range-test/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "value": "default",
-            "label": "Default microphone"
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "the same tuner card preset for the range test: the readout a",
+                    "label": "Find my range",
+                    "capability": "live-tuner"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "the test's four steps, same step treatment as the home",
+            "source": "how-to-use"
+          },
+          {
+            "type": "cards",
+            "variant": "three surface-tone panels, same treatment as the home's",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "variant": "limits list, quiet emphasis, closing link back to the test a",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
           }
         ]
       }
-    ],
-    "output": {
-      "label": "Live readout",
-      "description": "A large note name (e.g. A4), the cents deviation from -50 to +50 beside a track with a centre line, and a mic level bar; the readout sits at a quiet dash until the microphone is granted."
     },
-    "acceptance": [
-      {
-        "id": "live-reading",
-        "given": {
-          "mic": "default"
-        },
-        "expect": [
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
           {
-            "kind": "contains",
-            "value": "cents"
+            "type": "nav"
           },
           {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "the four message kinds as a short list",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "variant": "quiet, honest close",
+                    "source": "cannot-help"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "reply-time note under the form",
+                    "source": "what-to-expect"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "do": "wait",
-            "ms": 3000
+            "type": "footer"
           }
-        ],
-        "expectedState": "success"
+        ]
       }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Pitch detection runs on the visitor's device with the Web Audio API; no audio or pitch data is uploaded."
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one-line headline with the billing toggle beside it, no pros",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "Free, Practice monthly and Practice yearly side by side; Pra",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "the copy's comparison table, the Practice yearly column tint",
+            "source": "plans",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed billing questions",
+            "source": "billing-faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "headline and one sentence only; no badge row, no second para",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "the tuner card: mic level bar, large note readout with an ho",
+                    "capability": "live-tuner",
+                    "motion": "the needle and trace update continuously while the mic is li"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "sticky": true,
+                "collapse": "stack",
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "the phrase loop: Record phrase / Stop controls and the marke",
+                    "label": "Record a phrase",
+                    "capability": "phrase-tracer"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "the copy's four steps as a numbered walk, one column of quie",
+            "source": "how-to-use"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "three facts as surface-tone panels, each with its own small",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "the honest-limits list, quiet emphasis",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "the one closing action, the tool's own verb, linking back to"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
   },
-  {
-    "id": "phrase-tracer",
-    "title": "Phrase trace",
-    "jtbd": "Record a sung phrase on the device and draw its pitch trace afterwards, marking each note that was flat or sharp, with no audio or trace leaving the device.",
-    "inputs": [
-      {
-        "id": "phrase",
-        "kind": "text",
-        "label": "Recording",
-        "placeholder": "Sing after pressing Record phrase",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Pitch trace",
-      "description": "A drawn line of the phrase's pitch estimates across the strip, with each note that came out flat or sharp marked below or above the centre line; a legend row labels Flat and Sharp marks, and a silent"
-    },
-    "acceptance": [
-      {
-        "id": "record-before-mic",
-        "given": {
-          "phrase": ""
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Start microphone"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Record phrase"
-          },
-          {
-            "do": "wait",
-            "ms": 600
-          }
-        ],
-        "expectedState": "error"
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "live-tuner",
+      "title": "Live vocal tuner",
+      "jtbd": "Detect the pitch of the visitor's live singing from the microphone in real time and show the note name, the cents deviation from it and a mic level indicator, entirely on the device.",
+      "inputs": [
+        {
+          "id": "mic",
+          "kind": "select",
+          "label": "Microphone",
+          "help": "Chosen once when the browser asks; the tuner reads the voice only while Start microphone is live.",
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": "Default microphone"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "Live readout",
+        "description": "A large note name (e.g. A4), the cents deviation from -50 to +50 beside a track with a centre line, and a mic level bar; the readout sits at a quiet dash until the microphone is granted."
       },
-      {
-        "id": "trace-drawn",
-        "given": {
-          "phrase": "a sung phrase recorded live from the microphone"
+      "acceptance": [
+        {
+          "id": "live-reading",
+          "given": {
+            "mic": "default"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "cents"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 3000
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Pitch detection runs on the visitor's device with the Web Audio API; no audio or pitch data is uploaded."
+    },
+    {
+      "id": "phrase-tracer",
+      "title": "Phrase trace",
+      "jtbd": "Record a sung phrase on the device and draw its pitch trace afterwards, marking each note that was flat or sharp, with no audio or trace leaving the device.",
+      "inputs": [
+        {
+          "id": "phrase",
+          "kind": "text",
+          "label": "Recording",
+          "placeholder": "Sing after pressing Record phrase",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Pitch trace",
+        "description": "A drawn line of the phrase's pitch estimates across the strip, with each note that came out flat or sharp marked below or above the centre line; a legend row labels Flat and Sharp marks, and a silent"
+      },
+      "acceptance": [
+        {
+          "id": "record-before-mic",
+          "given": {
+            "phrase": ""
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Start microphone"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Record phrase"
+            },
+            {
+              "do": "wait",
+              "ms": 600
+            }
+          ],
+          "expectedState": "error"
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Flat"
+        {
+          "id": "trace-drawn",
+          "given": {
+            "phrase": "a sung phrase recorded live from the microphone"
           },
-          {
-            "kind": "contains",
-            "value": "Sharp"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "@primary"
-          },
-          {
-            "do": "wait",
-            "ms": 800
-          },
-          {
-            "do": "click",
-            "target": "Record phrase"
-          },
-          {
-            "do": "wait",
-            "ms": 2000
-          },
-          {
-            "do": "click",
-            "target": "Stop"
-          },
-          {
-            "do": "wait",
-            "ms": 800
-          }
-        ],
-        "expectedState": "success"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Flat"
+            },
+            {
+              "kind": "contains",
+              "value": "Sharp"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "Record phrase"
+            },
+            {
+              "do": "wait",
+              "ms": 2000
+            },
+            {
+              "do": "click",
+              "target": "Stop"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The recording and its trace stay in the visitor's browser; nothing is uploaded unless the visitor saves a session to their account."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Detect the pitch of the visitor's live singing from the microphone in real time and show the note name, the cents deviation from it and a mic level indicator, entirely on the device.",
+      "Record a sung phrase on the device and draw its pitch trace afterwards, marking each note that was flat or sharp, with no audio or trace leaving the device."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The recording and its trace stay in the visitor's browser; nothing is uploaded unless the visitor saves a session to their account."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Detect the pitch of the visitor's live singing from the microphone in real time and show the note name, the cents deviation from it and a mic level indicator, entirely on the device.","Record a sung phrase on the device and draw its pitch trace afterwards, marking each note that was flat or sharp, with no audio or trace leaving the device."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "acda984371ae41c425194b9bd75a02ce495cdbf2ca1727d227311ec13f8f23b3",
   "assetPlan": [
-  {
-    "path": "/images/entities/price-row.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "price-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/sessions-row.svg",
-    "subject": "Saved sessions per month",
-    "purpose": "",
-    "alt": "Saved sessions per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "sessions-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/usage-row.svg",
-    "subject": "Usage per month",
-    "purpose": "",
-    "alt": "Usage per month",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "usage-row",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/price-row.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "price-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/sessions-row.svg",
+      "subject": "Saved sessions per month",
+      "purpose": "",
+      "alt": "Saved sessions per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "sessions-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/usage-row.svg",
+      "subject": "Usage per month",
+      "purpose": "",
+      "alt": "Usage per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "usage-row",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#12312F;--surface:#1B4441;--surface-2:#245550;--text:#F3EFE6;--text-quiet:#A9C6BF;--accent:#F2B23E;--accent-ink:#12312F;--flat:#7FB3A8;--sharp:#F2B23E;--radius:10px;--radius-inner:6px;--container:1180px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px}html{background:var(--background);color:var(--text);font-family:Karla,'Segoe UI',sans-serif;font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:Outfit,Karla,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance}h1{font-size:clamp(2.2rem,4vw,3.4rem)}h2{font-size:1.8rem}h3{font-size:1.2rem}.lead{font-size:1.15rem;color:var(--text-quiet);text-wrap:pretty}p,li,figcaption{text-wrap:pretty}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-4)}section+section{margin-top:var(--space-6)}::selection{background:var(--accent);color:var(--accent-ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:var(--radius);font-family:Outfit,sans-serif;font-weight:600;font-size:1rem;cursor:pointer}.btn-primary{background:var(--accent);color:var(--accent-ink);border:none}.btn-primary:hover{background:#F6C06A}.btn-primary:active{background:#E0A22E}.btn-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border:2px solid var(--surface-2)}.btn-secondary:hover{border-color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{background:var(--surface-2);color:var(--text);border:1px solid #3A6B64;border-radius:var(--radius-inner);padding:12px;font:inherit}input:hover,select:hover,textarea:hover{border-color:var(--accent)}.trace-strip{position:relative;background:var(--surface-2);border-radius:var(--radius-inner);min-height:120px}.trace-strip .centre-line{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--flat)}.needle{transition:left .12s linear}@media(prefers-reduced-motion:reduce){.needle,.trace-strip *{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "live-tuner",
-    "phrase-tracer"
+    "executableCapabilityIds": [
+      "live-tuner",
+      "phrase-tracer"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Vocal Tuner",
-        "href": "/"
-      },
-      {
-        "label": "Vocal Range Test",
-        "href": "/vocal-range-test/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Refunds",
-        "href": "/refund/"
-      }
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Vocal Tuner",
+          "href": "/"
+        },
+        {
+          "label": "Vocal Range Test",
+          "href": "/vocal-range-test/"
+        },
+        {
+          "label": "Sing in Tune",
+          "href": "/how-to-sing-in-tune/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Refunds",
+          "href": "/refund/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "An independent site run by its owner, not affiliated with any vocal-training software brand. Nothing you sing leaves your device; the tuner is not vocal or medical advice.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
     ]
   }
-],
-  "footerNote": "An independent site run by its owner, not affiliated with any vocal-training software brand. Nothing you sing leaves your device; the tuner is not vocal or medical advice."
 }
