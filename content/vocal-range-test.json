@@ -68,14 +68,42 @@
           "body": "Count only notes you can hold and repeat. Your range on this test is the span you could use in a song today."
         },
         {
-          "title": "It does not label your voice type",
-          "body": "The test gives note names, not a verdict like soprano or baritone. Voice type depends on range plus timbre and where your break sits, and a single browser test cannot judge that."
+          "title": "Note names, not a voice-type label",
+          "body": "The test reports the notes your voice reaches today — say C3 to G5 — not a verdict like soprano or baritone. Two singers can hold the same pair of notes and still sing different voice types, because type also depends on timbre and on where your break sits inside the span. Read the result as a map of your own extremes instead: how many semitones you cover, where the top notes start to thin, where the bottom notes stop carrying. Those are range facts you can practise with; the label is a judgement a single browser test cannot make."
         },
         {
           "title": "It measures today's voice",
-          "body": "Illness, tiredness and warm-up move the ends of your range. Track your results over time to see your real trend — Practice keeps range-test results alongside your saved sessions ([pricing](/pricing/))."
+          "body": "Illness, tiredness, hydration and warm-up all move the ends of your range by a semitone or two. Retest every week or two and compare the pairs of note names over time — the trend is your real range, not any single day's reading."
         }
       ]
+    },
+    {
+      "id": "after-the-test",
+      "title": "After the test: check intonation inside your range",
+      "body": "Finding your range answers where your voice goes. The next question is how well it behaves on the way — and for that, the same on-device pitch detection runs on the home page as a [whole-phrase pitch monitor](/#use-tuner-as-monitor). Type the line you want to check, record a phrase you sing often, and the tuner draws the pitch curve of every note in it, with per-phrase counts of where you sang flat or sharp.",
+      "items": [
+        {
+          "title": "Record a phrase, not a note",
+          "body": "The range test holds one note at a time; the monitor listens to a whole line. Press record, sing the phrase once, and press stop. You get the curve of the phrase from first note to last, plotted against the in-tune centre line — a picture the range test cannot give you, because a sustained note has no melody to drift through."
+        },
+        {
+          "title": "Read the curve at the edges of your range",
+          "body": "Look first at where the curve dips or climbs. Notes you found near the bottom of your range will usually sag flat as breath support runs out, and notes near the top will push sharp as tension arrives. The curve shows which of your two edges is actually costing you intonation, so you can practise the phrase a step lower while those edges strengthen."
+        },
+        {
+          "title": "Let the per-phrase stats point at the cause",
+          "body": "Under the curve, the summary counts how many samples of the phrase sang flat and how many sang sharp, and shows where in the phrase they cluster. A phrase that goes flat only in the last bar is a breath problem; one that drifts sharp on every high note is tension. Compare the clusters with where your tested range places each note, and the fix usually names itself."
+        },
+        {
+          "title": "Re-test the range after the practice",
+          "body": "Phrase work tends to push your edges outward. After a couple of weeks of monitoring, run the range test again: if your held low and high notes have moved, re-read the curve against the new span. Range and intonation improve on the same detection, each one feeding the other."
+        }
+      ]
+    },
+    {
+      "id": "try-the-monitor",
+      "title": "Take the result to the pitch monitor",
+      "body": "Your range is measured; now hear how it sounds in motion. The home page's [pitch monitor section](/#use-tuner-as-monitor) shows how to turn the same tuner into a whole-phrase monitor: record a line, watch the curve, and read the per-phrase stats to check intonation inside the exact range you just found. It takes about the same two minutes the test took, needs nothing installed, and works on the notes the test measured."
     }
   ],
   "faq": [
@@ -85,7 +113,7 @@
     },
     {
       "question": "Is the vocal range test free?",
-      "answer": "Yes. The test runs in your browser with no sign-up for your first use, and your audio never leaves your device. Keeping a history of range results over time is part of the paid Practice plan."
+      "answer": "Yes. The test runs in your browser with no sign-up and no account, and your audio never leaves your device — the note names are computed on your phone or computer and shown on the page. Every part of the test, including repeated attempts and retests, is free."
     },
     {
       "question": "Why is my range different each time I test?",
@@ -97,7 +125,19 @@
     },
     {
       "question": "Does Vocal Tuner store my recordings?",
-      "answer": "The test does not keep audio. It reads the pitch of each note you hold on your device; only a session you explicitly save from the tuner goes to your account."
+      "answer": "The range test stores nothing. It reads the pitch of each note you hold while you sing and shows the result on the page; when you close or refresh the tab, the reading is gone. Nothing is uploaded and there is no history to review, so write the note names down yourself if you want to track the trend."
+    },
+    {
+      "question": "My low notes won't come out — what should I do?",
+      "answer": "Start higher and walk down in small steps instead of reaching for the bottom note first. Low notes need relaxed, low breath pressure — pushing makes the tone collapse into air before the pitch arrives. If a note below your tested low will not speak at all, it is probably outside today's range rather than a fault: mark the lowest note that still carries, sing there, and retest in a week or two, because the low end often extends as the muscles learn the posture. You can check that the notes you do reach stay centred rather than sagging flat with the phrase monitor on the home page."
+    },
+    {
+      "question": "My voice cracks or breaks on high notes — what does that mean?",
+      "answer": "A crack is usually the passaggio — the zone where the voice flips between its registers — not the edge of your range. The test will often record a note above the crack if you approach it slowly and quietly, because the flip happens when you push. Slide up gently, lighten the volume as you rise, and hold whatever top note still sounds like singing; that is the honest top of today's range. Notes through the crack improve with practice, not force. Afterwards, watch the curve in the home page's phrase monitor: notes pushed sharp by tension rise above the centre line, while a well-placed top note sits centred."
+    },
+    {
+      "question": "What is the difference between range and tessitura?",
+      "answer": "Range is the span between the lowest and highest notes you can hold; tessitura is the slice of that span your voice is comfortable living in for a whole song. A singer might reach F5 but sing best between C4 and C5. Use the test to find the extremes, then keep your practice material in the middle band where intonation succeeds — and if you are unsure where that band sits, sing a few phrases in the phrase monitor and see which notes sit centred without effort."
     }
   ],
   "schema": {
@@ -140,5 +180,5 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-10"
+  "lastUpdated": "2026-12-12"
 }

@@ -75,23 +75,58 @@
     {
       "id": "practice-routine",
       "title": "A step-by-step practice routine",
-      "body": "Run these four steps in order, each one building on the last. They need a quiet room, a few minutes, and the tuner open on any screen. Do them daily rather than for long once a week — pitch accuracy is a habit, not a project.",
+      "body": "Run these four steps in order, each one building on the last. They need a quiet room, a few minutes, and the tuner open on any screen. Do them daily rather than for long once a week — pitch accuracy is a habit, not a project. Each step ends with a self-check: record that step's phrase in the [whole-phrase monitor](/) on the home page and read the curve and the per-phrase stats, so verification comes from the recording, not from how it felt.",
       "items": [
         {
           "title": "Step 1 — Match a sustained note",
-          "body": "Play or imagine a comfortable note, sing it, and hold it while watching the tuner. Your job is to get the cents deviation to sit still near zero and stay there for several seconds. If the needle starts centred and slides left, you are drifting flat — take a breath and try again. Work on holding, not just hitting."
+          "body": "Play or imagine a comfortable note, sing it, and hold it while watching the tuner. Your job is to get the cents deviation to sit still near zero and stay there for several seconds. If the needle starts centred and slides left, you are drifting flat — take a breath and try again. Work on holding, not just hitting. Self-check: record the hold as a one-note phrase in the monitor and read the curve afterwards — a line that slides below centre partway through shows the drift your eyes on the live readout missed."
         },
         {
           "title": "Step 2 — Siren slides",
-          "body": "Start on a comfortable note and slide smoothly up and down through your range, like a gentle siren, while watching the trace. This teaches your voice to follow a moving pitch target on purpose — the same skill, in reverse, that lets it stop drifting when you did not mean to move."
+          "body": "Start on a comfortable note and slide smoothly up and down through your range, like a gentle siren, while watching the trace. This teaches your voice to follow a moving pitch target on purpose — the same skill, in reverse, that lets it stop drifting when you did not mean to move. Self-check: record the slide as a phrase and look for where the curve dips or bulges away from the centre line on the way up and down — those spots are where the slide loses the target."
         },
         {
           "title": "Step 3 — Scale intervals",
-          "body": "Sing a simple scale note by note, checking that each step lands cleanly before moving on. Then skip notes: sing the first and third, the first and fifth. Intervals are where most intonation errors live, because your voice has to measure the distance, not just copy a sound."
+          "body": "Sing a simple scale note by note, checking that each step lands cleanly before moving on. Then skip notes: sing the first and third, the first and fifth. Intervals are where most intonation errors live, because your voice has to measure the distance, not just copy a sound. Self-check: sing the scale as one recorded phrase and use the per-phrase stats to see which steps clustered flat or sharp — the two worst notes are your practice, not the whole scale."
         },
         {
           "title": "Step 4 — Sing with a reference track",
-          "body": "Put on a song you know well and sing along quietly enough that you can hear your own voice inside the track. This is the real test: hitting notes in isolation is easier than holding pitch inside music. Watch the tuner for a phrase or two afterwards to confirm what you felt."
+          "body": "Put on a song you know well and sing along quietly enough that you can hear your own voice inside the track. This is the real test: hitting notes in isolation is easier than holding pitch inside music. Watch the tuner for a phrase or two afterwards to confirm what you felt. Self-check: sing one phrase of the song alone into the monitor right after singing it with the track — with the backing gone, the curve shows whether the pitch you felt was the pitch you produced."
+        }
+      ]
+    },
+    {
+      "id": "one-week-checklist",
+      "title": "A one-week practice checklist",
+      "body": "One week is enough to see the trend the tuner makes visible. Plan on roughly ten focused minutes a day, and verify each day's work in the [whole-phrase monitor](/): record the day's phrase, then let the curve and the per-phrase counts — not memory — decide what improved.",
+      "items": [
+        {
+          "title": "Day 1 — Find your baseline",
+          "body": "Run Step 1 and record one comfortable held note in the monitor. No fixing today — the curve and counts you get now are the starting point the week is judged against."
+        },
+        {
+          "title": "Day 2 — Slides",
+          "body": "Ten minutes of siren slides (Step 2), finishing with one slide recorded as a phrase. Mark where the curve leaves the centre line; that spot is your first known trouble point."
+        },
+        {
+          "title": "Day 3 — Scales, slowly",
+          "body": "Work Step 3 at half speed, letting each step land before moving on. Record the scale once as a phrase and keep the per-phrase counts for comparison."
+        },
+        {
+          "title": "Day 4 — Intervals and skips",
+          "body": "First-and-third, first-and-fifth, back and forth until each skip lands clean. Record a run of skips and check whether the misses cluster on the same note as Day 3's."
+        },
+        {
+          "title": "Day 5 — A phrase from a real song",
+          "body": "Choose two bars you know well, type the lyric into the monitor and record it. Compare today's curve with Day 2's trouble spot — has the drift moved, shrunk or gone?"
+        },
+        {
+          "title": "Day 6 — Ears down, no screen",
+          "body": "Sing the same phrase away from the tuner, record it, then read the curve back. This checks the skill rather than the watching: the goal is accuracy you can feel."
+        },
+        {
+          "title": "Day 7 — Re-measure",
+          "body": "Repeat Day 1's recorded note and Day 5's recorded phrase. Compare the curves and counts against the earlier takes, then pick the most persistent trouble spot as next week's focus."
         }
       ]
     },
@@ -121,7 +156,7 @@
       "items": [
         {
           "title": "Cents deviation, read plainly",
-          "body": "The tuner names the note it hears and shows your deviation from it in cents. A small deviation on every note is normal and human; the value of the readout is the direction and the pattern — always flat at phrase ends, or sharp on high notes — because patterns point at causes."
+          "body": "When the tuner says you are 12 cents flat, that number is a direction, not a grade. Read it the way you would read a diagnosis: how big is it, and where does it happen? A small deviation on every note is normal and human; the same few cents, always in the same place, is a cause you can work on. So watch whole phrases instead of single notes, and ask one question at a time — does the drift grow toward the ends of phrases (breath), arrive with the high notes (tension), or scatter with no pattern (ear)? The size in cents tells you how far off you are; the pattern in the phrase tells you why."
         },
         {
           "title": "How the browser hears your pitch",
@@ -152,7 +187,7 @@
         },
         {
           "title": "Keep the feedback honest",
-          "body": "Sing quietly enough to hear yourself over any backing track, and record yourself occasionally with your eyes off the tuner. If a paid Practice plan ever stops earning its keep, the site's [refund policy](/refund/) is there — but the free tuner alone covers everything in this guide."
+          "body": "Sing quietly enough to hear yourself over any backing track, and record yourself occasionally with your eyes off the tuner — the free tuner alone covers everything in this guide."
         }
       ]
     }
