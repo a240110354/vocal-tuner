@@ -25,6 +25,8 @@ const primary = {
   stopMic: "Stop microphone",
   noteLabel: "Note",
   centsLabel: "cents off the note",
+  gaugeLabel: "Chromatic scale, live pitch",
+  keysLabel: "Piano reference, C3 to C5 — the key you sing is highlighted",
   levelLabel: "Mic level",
   listeningHint: "Sing any steady note — the note name and how many cents you are off it appear here.",
   micDenied: "The microphone was not granted. Allow microphone access in your browser for this site, then press Start microphone again.",

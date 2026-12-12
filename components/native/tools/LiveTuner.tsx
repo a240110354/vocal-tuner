@@ -5,14 +5,33 @@
 // can be opened, the same engine runs on an example recording instead, and
 // says so beside the readout.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
-import { centsToUnit, detectPitch, toNote } from "@/lib/pitch";
+import { detectPitch, midiName, midiToNumber, toNote } from "@/lib/pitch";
 import { playExampleThrough, stopExampleSource } from "./exampleAudio";
 
 type Status = "idle" | "starting" | "live" | "error";
 
 const WINDOW = 2048;
+
+// The chromatic gauge spans two octaves around the detected note; the piano
+// reference stays fixed at C3–C5 (MIDI 48–72).
+const GAUGE_SPAN = 24;
+const PIANO_LOW = 48;
+const PIANO_HIGH = 72;
+const BLACK_PCS = new Set([1, 3, 6, 8, 10]);
+
+const PIANO_WHITES: number[] = [];
+const PIANO_BLACKS: { midi: number; left: number }[] = [];
+for (let m = PIANO_LOW; m <= PIANO_HIGH; m++) {
+  if (BLACK_PCS.has(m % 12)) {
+    // Blacks are placed between the whites they sit on: left is the fraction
+    // of white keys before them, and CSS narrows them to ~62% of one white.
+    PIANO_BLACKS.push({ midi: m, left: (PIANO_WHITES.length * 100) / 15 });
+  } else {
+    PIANO_WHITES.push(m);
+  }
+}
 
 export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
   const [status, setStatus] = useState<Status>("idle");
@@ -158,6 +177,13 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
   const busy = status === "starting";
   const dataState = status === "live" ? "success" : status === "error" ? "error" : busy ? "working" : "idle";
 
+  // Gauge geometry: the ruler holds two octaves with the detected note in the
+  // middle; when idle it parks on C4. inTune matches the ±10-cent zone.
+  const midi = note ? midiToNumber(note) : null;
+  const gaugeLow = (midi ?? 60) - 12;
+  const inTune = cents !== null && Math.abs(cents) <= 10;
+  const needleLeft = midi === null ? 50 : ((midi + (cents ?? 0) / 100 - gaugeLow) / GAUGE_SPAN) * 100;
+
   return (
     <section
       data-capability="live-tuner"
@@ -182,10 +208,49 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
         <div className="tuner-readout" data-tool-output aria-live="polite">
           <div className="note-block">
             <span className="note-name">{note ?? "—"}</span>
-            <span className="note-sub">{cents === null ? t.listeningHint : `${cents > 0 ? "+" : ""}${cents} ${t.centsLabel}`}</span>
+            <span className={inTune ? "note-sub in-tune" : "note-sub"}>{cents === null ? t.listeningHint : `${cents > 0 ? "+" : ""}${cents} ${t.centsLabel}`}</span>
           </div>
-          <div className="cents-strip" role="img" aria-label={`${t.centsLabel}: ${cents ?? 0}`}>
-            <span className="cents-mark" style={{ left: `${centsToUnit(cents ?? -50) * 100}%` }} />
+          <div className="tuner-gauge" role="img" aria-label={`${t.gaugeLabel}: ${note ?? "—"}`}>
+            <div className="gauge-lane">
+              {Array.from({ length: GAUGE_SPAN + 1 }, (_, i) => {
+                const m = gaugeLow + i;
+                const pc = ((m % 12) + 12) % 12;
+                const name = midiName(m);
+                const accidental = BLACK_PCS.has(pc);
+                const mod = accidental ? " gauge-accidental" : "";
+                const left = `${(i / GAUGE_SPAN) * 100}%`;
+                return (
+                  <Fragment key={m}>
+                    <span className={`gauge-zone${mod}`} style={{ left, width: `${(0.2 / GAUGE_SPAN) * 100}%` }} />
+                    <span className={`gauge-tick${mod}`} style={{ left }} />
+                    <span className={`gauge-label${mod}`} style={{ left }}>
+                      {pc === 0 ? name : name.slice(0, -1)}
+                    </span>
+                  </Fragment>
+                );
+              })}
+              <span
+                className={`gauge-needle${midi === null ? " gauge-needle-idle" : inTune ? " needle-in-tune" : ""}`}
+                style={{ left: `${needleLeft}%` }}
+              />
+            </div>
+          </div>
+          <div className="tuner-keys" role="img" aria-label={t.keysLabel}>
+            <div className="keys-white">
+              {PIANO_WHITES.map((m) => (
+                <span key={m} className="key-white" data-active={midi === m ? (inTune ? "in" : "off") : undefined}>
+                  <span className="key-label">{midiName(m)}</span>
+                </span>
+              ))}
+            </div>
+            {PIANO_BLACKS.map((b) => (
+              <span
+                key={b.midi}
+                className="key-black"
+                data-active={midi === b.midi ? (inTune ? "in" : "off") : undefined}
+                style={{ left: `${b.left}%`, width: `${((100 / 15) * 0.62).toFixed(3)}%` }}
+              />
+            ))}
           </div>
           <div className="level-row">
             <span className="level-label">{t.levelLabel}</span>
