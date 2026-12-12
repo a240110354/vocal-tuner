@@ -301,6 +301,15 @@ a:focus-visible {
   gap: var(--space-related);
 }
 
+/* The tool's primary action is the strongest thing in the tool: bigger than
+   every readout element around it, so nothing in the readout out-weighs it. */
+.capability-actions .btn-primary {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  min-height: 70px;
+  padding: 21px 46px;
+}
+
 /* ---------- tuner readout ---------- */
 
 .tuner-readout {
