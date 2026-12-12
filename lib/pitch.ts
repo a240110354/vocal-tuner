@@ -62,12 +62,26 @@ export type NoteReading = {
 
 const midiFrequency = (midi: number) => 440 * Math.pow(2, (midi - 69) / 12);
 
+/** The note name of a MIDI note number, e.g. 69 → "A4". */
+export function midiName(midi: number): string {
+  return `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+}
+
+/** The MIDI note number of a note name like "A4" or "A♯4", or null when unparseable. */
+export function midiToNumber(name: string): number | null {
+  const match = /^([A-G])(♯?)(\d)$/.exec(name);
+  if (!match) return null;
+  const pitch = NOTE_NAMES.indexOf(`${match[1]}${match[2]}` as (typeof NOTE_NAMES)[number]);
+  if (pitch < 0) return null;
+  return (Number(match[3]) + 1) * 12 + pitch;
+}
+
 /** Nearest note, octave and cents deviation for a frequency in Hz. */
 export function toNote(frequency: number): NoteReading {
   const midiFloat = 12 * Math.log2(frequency / 440) + 69;
   const midi = Math.round(midiFloat);
   const cents = Math.round(1200 * (midiFloat - midi));
-  const name = `${NOTE_NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+  const name = midiName(midi);
   return { name, midi, cents, frequency };
 }
 

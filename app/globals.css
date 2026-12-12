@@ -18,6 +18,8 @@
   --accent: #f2b23e;
   --accent-deep: #d99a25;
   --on-accent: #2a1c05;
+  --tune-ok: #3fd47e;
+  --tune-off: #f2b23e;
   --flat: #7fb3a8;
   --line: rgba(243, 239, 230, 0.16);
   --line-strong: rgba(243, 239, 230, 0.32);
@@ -319,7 +321,7 @@ a:focus-visible {
 
 .note-name {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-size: clamp(3.4rem, 9vw, 5rem);
   font-weight: 700;
   line-height: 1;
   color: var(--text);
@@ -327,7 +329,13 @@ a:focus-visible {
 
 .note-sub {
   color: var(--text-muted);
-  font-size: 0.9375rem;
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-sub.in-tune {
+  color: var(--tune-ok);
+  font-weight: 700;
 }
 
 .live-cents {
@@ -343,47 +351,141 @@ a:focus-visible {
   font-size: 0.875rem;
 }
 
-/* cents strip: -50 .. +50 with a needle */
+/* chromatic gauge: two octaves around the detected note, ±10-cent zones,
+   animated needle — plus the fixed C3–C5 piano reference below it */
 
-.cents-strip {
+.tuner-gauge {
+  width: 100%;
+}
+
+.gauge-lane {
   position: relative;
   width: 100%;
-  max-width: 420px;
-  height: 34px;
+  height: clamp(96px, 12vw, 128px);
 }
 
-.cents-strip::before {
-  content: "";
+.gauge-zone {
   position: absolute;
-  inset: 14px 0 auto 0;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  top: 0;
+  height: 44%;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--tune-ok) 24%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--tune-ok) 50%, transparent);
+  border-radius: 4px;
 }
 
-.cents-mark {
+.gauge-tick {
   position: absolute;
-  top: 4px;
+  top: 0;
+  height: 44%;
   width: 2px;
-  height: 26px;
-  background: var(--line-strong);
   transform: translateX(-1px);
+  background: var(--line-strong);
 }
 
-.cents-mark[data-role="centre"] {
-  background: var(--flat);
+.gauge-label {
+  position: absolute;
+  top: 52%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.72rem, 1.4vw, 0.95rem);
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
-.cents-needle {
+.gauge-label:not(.gauge-accidental) {
+  color: var(--text);
+}
+
+.gauge-needle {
   position: absolute;
   top: 1px;
-  width: 8px;
-  height: 32px;
-  border-radius: 4px;
+  height: 41%;
+  width: clamp(10px, 1.4vw, 14px);
+  border-radius: 7px;
   background: var(--accent);
-  transform: translateX(-4px);
+  transform: translateX(-50%);
   transition: left 90ms linear;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 75%, transparent);
+  z-index: 2;
+}
+
+.gauge-needle-idle {
+  background: var(--line-strong);
+  box-shadow: none;
+}
+
+.needle-in-tune {
+  background: var(--tune-ok);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--tune-ok) 85%, transparent);
+}
+
+/* piano reference strip: C3–C5, highlighted key shows where you sing */
+
+.tuner-keys {
+  position: relative;
+  width: 100%;
+  height: clamp(84px, 10vw, 116px);
+}
+
+.keys-white {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+
+.key-white {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background: var(--text);
+  border-right: 1px solid var(--line);
+  transition: background 120ms linear;
+}
+
+.key-white:last-child {
+  border-right: none;
+}
+
+.key-label {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(0.6rem, 1.1vw, 0.8rem);
+  font-weight: 700;
+  color: var(--surface-alt);
+}
+
+.key-black {
+  position: absolute;
+  top: 0;
+  height: 62%;
+  border-radius: 0 0 4px 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line-strong);
+  border-top: none;
+  z-index: 2;
+  transition: background 120ms linear;
+}
+
+.key-white[data-active="in"],
+.key-black[data-active="in"] {
+  background: var(--tune-ok);
+}
+
+.key-white[data-active="off"],
+.key-black[data-active="off"] {
+  background: var(--tune-off);
+}
+
+.key-white[data-active="in"] .key-label,
+.key-white[data-active="off"] .key-label {
+  color: var(--on-accent);
 }
 
 .level-row {
