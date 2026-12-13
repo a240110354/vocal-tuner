@@ -208,6 +208,14 @@
     {
       "question": "Can a tuner replace a teacher's feedback?",
       "answer": "Not entirely. A tuner gives you objective, instant answers about what your pitch did — which is exactly what you are missing between lessons — but it cannot diagnose why or watch your breath, posture and tension. Use it for the daily feedback loop; bring the patterns you notice to your teacher."
+    },
+    {
+      "question": "How is this different from a guitar tuner app?",
+      "answer": "Guitar tuners read a plucked string; they keep no history and are built around instruments. Vocal Tuner is built around the voice: it reads a sustained or sung note continuously, marks flat and sharp notes in a phrase trace, and can track your practice over time."
+    },
+    {
+      "question": "What does 'singing in tune' actually mean?",
+      "answer": "It means your note sits on the pitch you intended. The tuner measures that distance in cents: within about 10 cents of the target is in tune for most listeners, 20 to 30 cents off is noticeably flat or sharp."
     }
   ]
 }
