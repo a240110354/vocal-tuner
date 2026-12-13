@@ -46,7 +46,7 @@
       "items": [
         {
           "title": "The same on-device detection",
-          "body": "Every note you hold is measured by the same pitch detection the tuner uses, in your browser, with the audio analysed on your device and nothing uploaded."
+          "body": "Every note you hold is measured by the same pitch detection the [vocal tuner app](/) uses, in your browser, with the audio analysed on your device and nothing uploaded."
         },
         {
           "title": "Note names and octave numbers",
