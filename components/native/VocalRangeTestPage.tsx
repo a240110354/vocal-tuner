@@ -11,7 +11,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
   const c = content as unknown as {
     title: string; description: string; h1: string; heroText: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
-    sections: Array<{ id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }> }>;
+    sections: Array<{ id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> }>;
     faq?: Array<{ question: string; answer: string }>;
     schema?: object;
     lastUpdated?: string;
@@ -47,6 +47,15 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
                   </article>
                 ))}
               </Cards>
+            ) : null}
+            {s.ctas?.length ? (
+              <div className="section-ctas">
+                {s.ctas.map((cta) => (
+                  <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
             ) : null}
           </Section>
         ))}

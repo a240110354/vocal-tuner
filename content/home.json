@@ -89,6 +89,25 @@
       "body": "Holding one sustained note against the tuner checks whether your voice can sit on a pitch at all — the classic single-note check. Whole-phrase monitoring answers a harder question: whether you stay in tune while the pitch moves through a melody with words, breath and dynamics attached. Singers who pass the single-note check still find surprises in the phrase view, which is where the curve and the per-phrase counts earn their keep."
     },
     {
+      "id": "vocal-tuner-app",
+      "title": "Vocal Tuner App — no download needed",
+      "body": "Vocal Tuner is a web app, not an app-store download: the tuner for singers runs in the browser you already have, on a phone, tablet or desktop, and weighs nothing on your device.",
+      "items": [
+        {
+          "title": "Add it to your home screen",
+          "body": "On a phone, open the site in your browser and pick \"Add to Home Screen\" from the share or browser menu. The vocal tuner app then launches from its own icon straight to the tuner — app-like, but with no store, no download and no updates to install."
+        },
+        {
+          "title": "Allow the microphone once",
+          "body": "Your first Start asks the browser for microphone permission; grant it once and every later session opens straight to the readout. The audio is analysed on your device and never recorded or uploaded."
+        },
+        {
+          "title": "Works in any modern browser",
+          "body": "Safari, Chrome, Firefox or Edge, on iOS, Android, macOS or Windows: open the page, pick your microphone and press Start. On a desktop the whole tuning loop fits one screen, so it doubles as a practice-room display."
+        }
+      ]
+    },
+    {
       "id": "limits",
       "title": "What it does not do",
       "body": "Vocal Tuner gives honest feedback, not magic. Its limits are simple.",
@@ -153,7 +172,7 @@
             "priceCurrency": "USD"
           }
         ],
-        "dateModified": "2026-12-10"
+        "dateModified": "2026-12-13"
       },
       {
         "@type": "FAQPage",
@@ -178,5 +197,5 @@
       }
     ]
   },
-  "lastUpdated": "2026-12-10"
+  "lastUpdated": "2026-12-13"
 }

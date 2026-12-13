@@ -8,7 +8,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
 
-type CopyBody = { id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }> };
+type CopyBody = { id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> };
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -49,6 +49,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </article>
                 ))}
               </Cards>
+            ) : null}
+            {s.ctas?.length ? (
+              <div className="section-ctas">
+                {s.ctas.map((cta) => (
+                  <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={cta.href}>
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
             ) : null}
           </Section>
         ))}
