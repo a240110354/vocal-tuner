@@ -78,38 +78,66 @@
       ]
     },
     {
-      "id": "after-the-test",
-      "title": "After the test: check intonation inside your range",
-      "body": "Finding your range answers where your voice goes. The next question is how well it behaves on the way — and for that, the same on-device pitch detection runs on the home page as a [whole-phrase pitch monitor](/#use-tuner-as-monitor). Type the line you want to check, record a phrase you sing often, and the tuner draws the pitch curve of every note in it, with per-phrase counts of where you sang flat or sharp.",
+      "id": "read-your-result",
+      "title": "How to read your range result",
+      "body": "The test reports two note names, such as G3–E5, in scientific pitch notation: middle C is C4, so an octave number of 3 or lower sits below middle C and a 5 or higher sits above it. The distance between your two notes is your span in semitones, and twelve semitones make one octave — G3 to E5 is 21 semitones, one octave and three quarters.",
       "items": [
         {
-          "title": "Record a phrase, not a note",
-          "body": "The range test holds one note at a time; the monitor listens to a whole line. Press record, sing the phrase once, and press stop. You get the curve of the phrase from first note to last, plotted against the in-tune centre line — a picture the range test cannot give you, because a sustained note has no melody to drift through."
+          "title": "Count your octaves",
+          "body": "Divide the semitone span by twelve to get your octaves. A range of one and a half to two octaves is typical for an untrained singer; two to three is common after training. The octave number in each note name tells you where the span sits on the piano: a C3-to-C5 voice and an F3-to-F5 voice cover a similar width, but live in different places."
         },
         {
-          "title": "Read the curve at the edges of your range",
-          "body": "Look first at where the curve dips or climbs. Notes you found near the bottom of your range will usually sag flat as breath support runs out, and notes near the top will push sharp as tension arrives. The curve shows which of your two edges is actually costing you intonation, so you can practise the phrase a step lower while those edges strengthen."
+          "title": "Bass: E2 to E4",
+          "body": "The lowest common voice band. A bass reads notes in the 2nd octave comfortably — if your low note carries down near E2 and your top lands around E4, this is where your voice sits."
         },
         {
-          "title": "Let the per-phrase stats point at the cause",
-          "body": "Under the curve, the summary counts how many samples of the phrase sang flat and how many sang sharp, and shows where in the phrase they cluster. A phrase that goes flat only in the last bar is a breath problem; one that drifts sharp on every high note is tension. Compare the clusters with where your tested range places each note, and the fix usually names itself."
+          "title": "Baritone: A2 to A4",
+          "body": "The most common male band, centred on the 3rd octave. A result such as G2 to G4 sits squarely here, reaching below middle C for most of its span."
         },
         {
-          "title": "Re-test the range after the practice",
-          "body": "Phrase work tends to push your edges outward. After a couple of weeks of monitoring, run the range test again: if your held low and high notes have moved, re-read the curve against the new span. Range and intonation improve on the same detection, each one feeding the other."
+          "title": "Tenor: C3 to C5",
+          "body": "A tenor straddles middle C: a 3 at the bottom, a 5 at the top. If your result crosses C4 near its middle rather than sitting below it, you are in tenor territory."
+        },
+        {
+          "title": "Alto (contralto): F3 to F5",
+          "body": "The lowest common female band. An alto's result starts in the 3rd octave and tops out around the 5th, with the comfortable middle below C5."
+        },
+        {
+          "title": "Soprano: A3 to A6",
+          "body": "The highest band. A soprano result climbs well past C5 — notes in the 5th and 6th octaves that other voices reach only as a stretch. Bands overlap, so read yours as where your voice is strongest, not a fence: timbre and where your break sits decide the label as much as the notes do."
         }
       ]
     },
     {
-      "id": "try-the-monitor",
-      "title": "Take the result to the pitch monitor",
-      "body": "Your range is measured; now hear how it sounds in motion. The home page's [pitch monitor section](/#use-tuner-as-monitor) shows how to turn the same tuner into a whole-phrase monitor: record a line, watch the curve, and read the per-phrase stats to check intonation inside the exact range you just found. It takes about the same two minutes the test took, needs nothing installed, and works on the notes the test measured."
+      "id": "check-your-pitch",
+      "title": "Use the free vocal tuner to check pitch",
+      "body": "A range tells you where your voice goes; the [free vocal tuner](/#use-tuner-as-monitor) tells you how well it lands on each note inside that span. Sing a sustained note and the tuner shows the note name and how many cents you are off it; record a whole phrase and it draws the pitch curve with counts of where you sang flat or sharp. It is the same on-device engine as this test, free in your browser, with no download and nothing leaving your device.",
+      "ctas": [
+        {
+          "label": "Use the free vocal tuner to check pitch",
+          "href": "/#use-tuner-as-monitor",
+          "primary": true
+        },
+        {
+          "label": "Open the tuner — no download needed",
+          "href": "#tool",
+          "primary": false
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "What is a typical vocal range?",
       "answer": "Most untrained singers cover about one and a half to two octaves, for example A3 to D5. Trained singers often reach more. Treat whatever the test shows today as a starting point, not a ceiling."
+    },
+    {
+      "question": "What is a good vocal range?",
+      "answer": "A good range is one that covers the songs you actually want to sing: most pop, folk and worship melodies stay inside a single octave, so a comfortable span of one and a half octaves already puts hundreds of songs within reach. Two octaves is solid, and three is exceptional — the breadth of the span matters less than how well you control the middle of it."
+    },
+    {
+      "question": "Can I extend my vocal range?",
+      "answer": "Usually yes, at both ends. The low edge extends as your breath support and larynx posture settle, and the top edge extends as you learn to lighten the tone through the passaggio instead of pushing through it. Practise gentle slides towards the edges a few minutes at a time, never at full volume, and retest every few weeks — a semitone here and there adds up. Warm up first, and treat strain as a stop sign, not a milestone."
     },
     {
       "question": "Is the vocal range test free?",
@@ -148,7 +176,7 @@
         "name": "Vocal Tuner — Vocal Range Test",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web browser",
-        "dateModified": "2026-12-10",
+        "dateModified": "2026-12-13",
         "offers": [
           {
             "@type": "Offer",
@@ -175,10 +203,18 @@
               "@type": "Answer",
               "text": "Yes. The test runs in your browser with no sign-up for your first use, and your audio never leaves your device."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good vocal range?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A good range is one that covers the songs you actually want to sing: most melodies stay inside a single octave, so a comfortable span of one and a half octaves already puts hundreds of songs within reach."
+            }
           }
         ]
       }
     ]
   },
-  "lastUpdated": "2026-12-12"
+  "lastUpdated": "2026-12-13"
 }

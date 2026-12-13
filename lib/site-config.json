@@ -42,7 +42,7 @@
       "copyContractRef": "copy:a37c4e2afae8f7ec0bef7901f10a9e161e8ab7408b83ebeaeb3777691aaa8cf4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-11"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/vocal-range-test/",
@@ -70,7 +70,7 @@
       "copyContractRef": "copy:bf0ac969dd497cbec2ad79bbe10e87509840f81bc0a5e5e52abbc88a445eb927",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/contact/",
