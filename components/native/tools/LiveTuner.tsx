@@ -206,11 +206,15 @@ export default function LiveTuner({ strings: t }: { strings: UiStrings }) {
         </div>
 
         <div className="tuner-readout" data-tool-output aria-live="polite">
+          {/* The readout holds its height while idle so the gauge and keys do
+              not jump; the note text itself appears only once there is one. */}
           <div className="note-block">
-            <span className="note-name">{note ?? "—"}</span>
-            <span className={inTune ? "note-sub in-tune" : "note-sub"}>{cents === null ? t.listeningHint : `${cents > 0 ? "+" : ""}${cents} ${t.centsLabel}`}</span>
+            {note !== null && <span className="note-name">{note}</span>}
+            {note !== null && cents !== null && (
+              <span className={inTune ? "note-sub in-tune" : "note-sub"}>{`${cents > 0 ? "+" : ""}${cents} ${t.centsLabel}`}</span>
+            )}
           </div>
-          <div className="tuner-gauge" role="img" aria-label={`${t.gaugeLabel}: ${note ?? "—"}`}>
+          <div className="tuner-gauge" role="img" aria-label={note ? `${t.gaugeLabel}: ${note}` : t.gaugeLabel}>
             <div className="gauge-lane">
               {Array.from({ length: GAUGE_SPAN + 1 }, (_, i) => {
                 const m = gaugeLow + i;

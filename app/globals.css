@@ -326,6 +326,9 @@ a:focus-visible {
   align-items: baseline;
   gap: var(--space-related);
   flex-wrap: wrap;
+  /* Idle the block keeps the note name's own height, so the gauge below it
+     never jumps when the first note is detected. */
+  min-height: clamp(3.4rem, 9vw, 5rem);
 }
 
 .note-name {

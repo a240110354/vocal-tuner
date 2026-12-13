@@ -82,7 +82,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           id="closing"
           title={c.ctas[0]?.label}
           line={c.description}
-          action={<a className="btn btn-primary" href="#tool">{t.tuneNow}</a>}
+          action={<a className="btn btn-primary" href="#tool">{t.startMic}</a>}
         />
       </main>
       <SiteFooter config={config} />
