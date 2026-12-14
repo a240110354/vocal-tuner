@@ -8,7 +8,7 @@ import { RichText } from "./RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type ContactBody = {
-  title: string; description: string; h1: string; heroText?: string;
+  title: string; description: string; h1: string; heroText?: string; lastUpdated?: string;
   sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }> }>;
 };
 
@@ -38,6 +38,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
               ) : null}
             </Section>
           ))}
+          {c.lastUpdated ? (
+            <p className="page-updated">
+              Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </p>
+          ) : null}
           <Section id="tune-now" title={t.tuneNow}>
             <a className="btn btn-primary" href="/#tool">{t.openFreeTuner}</a>
           </Section>
