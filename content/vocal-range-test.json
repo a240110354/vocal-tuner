@@ -50,7 +50,7 @@
         },
         {
           "title": "Note names and octave numbers",
-          "body": "Your range is reported in scientific pitch notation, where middle C is C4 and each octave starts a new number. If you are used to thinking in semitones and cents, the [cent scale](https://en.wikipedia.org/wiki/Cent_(music)) behind the tuner is the same one that places each note you hold."
+          "body": "Your range is reported in scientific pitch notation, where middle C is C4 and each octave starts a new number. If you are used to thinking in semitones and cents, the [cent scale](https://en.wikipedia.org/wiki/Cent_%28music%29) behind the tuner is the same one that places each note you hold."
         },
         {
           "title": "Why sustained notes",
