@@ -2,7 +2,7 @@
   "title": "Vocal Tuner Pricing — Free Tool and Practice Plan",
   "description": "Use the tuner free in your browser, or take the Practice plan: $6 a month or $59 a year for 100 uses and 60 saved sessions each month. Cancel anytime.",
   "h1": "Vocal Tuner pricing",
-  "heroText": "Vocal Tuner is free to use in your browser, no account needed. The Practice plan is for singers who practise regularly and want their sessions saved from one day to the next.",
+  "heroText": "Vocal Tuner is free to use in your browser, no account needed. The Practice plan is for singers who practise regularly and want their practice history saved to their account, there on any device, with guided drills that build on what they sang.",
   "ctas": [
     {
       "label": "Start Practice monthly",
@@ -29,7 +29,7 @@
         },
         {
           "title": "Practice — $6/month",
-          "body": "For regular practice. 100 uses per month and 60 saved sessions per month, so a phrase you sang last Tuesday is still there on Friday."
+          "body": "For regular practice. Your sessions save to your account, so a phrase you sang last Tuesday is still there on Friday — on any device you sign in on — and guided practice drills build on what you sang. 100 uses and 60 saved sessions a month."
         },
         {
           "title": "Practice yearly — $59/year",
@@ -57,13 +57,23 @@
           },
           {
             "cells": [
-              "Saved sessions per month",
-              "None",
-              "60",
-              "60"
+              "Saved practice history",
+              "Last saved session, in this browser",
+              "60 sessions, saved to your account and there on any device",
+              "60 sessions, saved to your account and there on any device"
             ],
             "status": "working",
             "recordKey": "sessions-row"
+          },
+          {
+            "cells": [
+              "Guided practice drills",
+              "None",
+              "Included",
+              "Included"
+            ],
+            "status": "working",
+            "recordKey": "drills-row"
           },
           {
             "cells": [
@@ -95,7 +105,7 @@
     },
     {
       "question": "Do saved sessions expire if I stop paying?",
-      "answer": "Saved sessions belong to the months of an active plan. When a plan ends, saved sessions stop being available — but your recordings never lived on a server in the first place, they always stayed in your browser."
+      "answer": "Saved sessions belong to the months of an active plan. When a plan ends, saved sessions stop being available — but your recordings never lived on a server in the first place, they always stayed in your browser, and the audio you sing is never uploaded."
     },
     {
       "question": "Does the free tool run out?",
