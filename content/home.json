@@ -57,7 +57,7 @@
         },
         {
           "title": "Cents deviation",
-          "body": "A cent is a fixed slice of a semitone: an octave holds 12 semitones and 1,200 cents, so 100 cents make one semitone. [Cents](https://en.wikipedia.org/wiki/Cent_(music)) are the standard way tuners report how far a note is off. Ten cents flat is barely audible; 30 is a clear miss."
+          "body": "A cent is a fixed slice of a semitone: an octave holds 12 semitones and 1,200 cents, so 100 cents make one semitone. [Cents](https://en.wikipedia.org/wiki/Cent_%28music%29) are the standard way tuners report how far a note is off. Ten cents flat is barely audible; 30 is a clear miss."
         },
         {
           "title": "The pitch trace",
