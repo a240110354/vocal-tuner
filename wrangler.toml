@@ -71,7 +71,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-8d2975a2-1d5-vocal-tuner.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://vocaltuner.website"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8d2975a2-1d5"
 

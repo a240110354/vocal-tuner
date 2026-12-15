@@ -13,7 +13,7 @@
     {
       "id": "messages",
       "title": "Contact messages",
-      "body": "If you write through the contact page, the site keeps your message so the owner can read and answer it. Messages are kept no longer than needed to handle your question; ask for deletion in the same form and it is done."
+      "body": "If you write through the contact page, the site keeps your message so the owner can read and answer it. Messages are kept no longer than needed to handle your question; ask for deletion in the same form and it is done. The site's own mailbox is [hello@vocaltuner.website](mailto:hello@vocaltuner.website), and a message sent there is handled the same way."
     },
     {
       "id": "payments",
@@ -37,7 +37,8 @@
     "headline": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner"
+      "name": "Vocal Tuner",
+      "email": "hello@vocaltuner.website"
     }
   }
 }

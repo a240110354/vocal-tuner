@@ -61,6 +61,12 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           ))}
         </div>
       ))}
+      {config.contactEmail ? (
+        <div>
+          <h2>Contact</h2>
+          <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+        </div>
+      ) : null}
     </Footer>
   );
 }
