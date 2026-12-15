@@ -59,17 +59,32 @@
       ]
     },
     {
+      "id": "why-held-notes",
+      "title": "Why the test holds each note",
+      "body": "The test records a note only after you have held it steady for most of a second, and that hold is also how to read vocal range results: the pair of note names on the readout is exactly the pair you held longest and steadiest, not the highest squeak you slid past.",
+      "items": [
+        {
+          "title": "The hold filters lucky notes",
+          "body": "A note you touch for an instant and lose is not a note you can sing on purpose. Holding each candidate for the full moment keeps lucky readings out of your result, so what the page reports is a span you can use in a song."
+        },
+        {
+          "title": "Steady beats loud",
+          "body": "You never need volume to pass the hold. A quiet, even note measures more cleanly than a shouted one, because the engine is tracking the pitch of your voice, not the power behind it."
+        },
+        {
+          "title": "Each edge is measured on its own",
+          "body": "Hold your bottom note until its name appears, rest for a breath, then work up and hold the top. Two separately held notes make the pair, which is why a rushed run from bottom to top never produces a range."
+        }
+      ]
+    },
+    {
       "id": "limits",
       "title": "Limits to keep in mind",
-      "body": "A range test measures one day's voice, not your potential. Once you know it, the [guide to singing in tune](/how-to-sing-in-tune/) shows you what to practise with those notes.",
+      "body": "A range test measures one day's voice, not your potential. Once you know it, the [how to sing in tune](/how-to-sing-in-tune/) guide shows you what to practise with those notes.",
       "items": [
         {
           "title": "Reliable notes, not lucky notes",
           "body": "Count only notes you can hold and repeat. Your range on this test is the span you could use in a song today."
-        },
-        {
-          "title": "Note names, not a voice-type label",
-          "body": "The test reports the notes your voice reaches today — say C3 to G5 — not a verdict like soprano or baritone. Two singers can hold the same pair of notes and still sing different voice types, because type also depends on timbre and on where your break sits inside the span. Read the result as a map of your own extremes instead: how many semitones you cover, where the top notes start to thin, where the bottom notes stop carrying. Those are range facts you can practise with; the label is a judgement a single browser test cannot make."
         },
         {
           "title": "It measures today's voice",
@@ -109,17 +124,41 @@
       ]
     },
     {
-      "id": "check-your-pitch",
-      "title": "Use the free vocal tuner to check pitch",
-      "body": "A range tells you where your voice goes; the [free vocal tuner](/#use-tuner-as-monitor) tells you how well it lands on each note inside that span. Sing a sustained note and the tuner shows the note name and how many cents you are off it; record a whole phrase and it draws the pitch curve with counts of where you sang flat or sharp. It is the same on-device engine as this test, free in your browser, with no download and nothing leaving your device.",
-      "ctas": [
+      "id": "voice-types",
+      "title": "Where your range sits among the voice types",
+      "body": "Lay your two note names against the vocal range chart in the section above and the octave numbers do most of the placing: the number on your bottom note says which row of the chart your voice lives in, and your top note confirms it.",
+      "items": [
         {
-          "label": "Use the free vocal tuner to check pitch",
-          "href": "/#use-tuner-as-monitor",
-          "primary": true
+          "title": "The bottom note places you",
+          "body": "A low note carrying a 2 points to the bass or baritone rows of the chart; a 3 at the bottom puts you among the tenor, alto or soprano rows, and the number on your top note settles which. Read the chart as a map of where your voice sits today, never as a fence around it."
         },
         {
-          "label": "Open the tuner — no download needed",
+          "title": "A good vocal range is a usable one",
+          "body": "A good vocal range is judged by how much of the chart you can actually use: when the middle of your span carries whole melodies without strain, the range is doing its job, whatever band label sits next to your notes."
+        }
+      ]
+    },
+    {
+      "id": "check-edge-notes",
+      "title": "Check each edge note on the tuner",
+      "body": "After the test reports your pair, sing each edge note once more with the tuner on this page listening. It shows the note name it hears and how many cents you sit from the centre of that note, in real time, with the audio analysed in your browser and nothing leaving your device — so the range you write down rests on two readings you have double-checked yourself.",
+      "items": [
+        {
+          "title": "Confirm the low edge",
+          "body": "Sing your low note again and watch the needle settle near the centre of the same note name the test reported. If it parks steadily on the note a semitone lower instead, that neighbour is today's honest bottom."
+        },
+        {
+          "title": "Confirm the high edge",
+          "body": "Repeat at the top. A top note that drifts sharp as you hold it is being pushed, and the cents reading shows the drift before your ear picks it up — a centred hold is the top you can keep."
+        },
+        {
+          "title": "Extend the edges a little at a time",
+          "body": "To extend vocal range, take quiet slides a semitone past each confirmed edge in short sessions, keep the volume down, then retest here and watch the pair of note names creep outward over the weeks."
+        }
+      ],
+      "ctas": [
+        {
+          "label": "Check the edge notes on the tuner",
           "href": "#tool",
           "primary": false
         }
