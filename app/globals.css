@@ -715,6 +715,11 @@ a:focus-visible {
 .plan-table td:first-child {
   color: var(--text, #F3EFE6);
 }
+/* The label column carries the longest words ("Saved practice history"):
+   give it room even when the table scrolls on a phone. */
+.plan-table tbody th {
+  min-width: 11rem;
+}
 .table-checked {
   margin-top: 0.6rem;
   font-size: 0.85rem;

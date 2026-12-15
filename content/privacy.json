@@ -2,6 +2,7 @@
   "title": "Privacy Policy \u2014 Vocal Tuner",
   "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
   "h1": "Privacy Policy",
+  "lastUpdated": "2026-12-14",
   "heroText": "",
   "ctas": [],
   "sections": [
@@ -35,6 +36,7 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy",
+    "dateModified": "2026-12-14",
     "publisher": {
       "@type": "Organization",
       "name": "Vocal Tuner",

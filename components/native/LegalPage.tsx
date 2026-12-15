@@ -9,6 +9,7 @@ import { RichText } from "./RichText";
 type LegalBody = {
   title: string; description: string; h1: string; heroText?: string;
   sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }> }>;
+  lastUpdated?: string;
 };
 
 export default function LegalPage({ content, config }: NativeRouteProps) {
@@ -54,6 +55,13 @@ export default function LegalPage({ content, config }: NativeRouteProps) {
               ) : null}
             </Section>
           ))}
+          {c.lastUpdated ? (
+            <Container>
+              <p className="page-updated">
+                Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+              </p>
+            </Container>
+          ) : null}
           </article>
         </Container>
       </main>
