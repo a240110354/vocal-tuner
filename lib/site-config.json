@@ -977,6 +977,8 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-N3ND5LTK3Z",
+    "clarity": "zt9edbib6o",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "vocaltuner.website"
