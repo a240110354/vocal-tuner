@@ -115,6 +115,25 @@ export function cacheControlFor(pathname, status) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // Production only: the workers.dev host is not the site's address, so it
+    // 301s to the same path and query on the owner's domain (NEXT_PUBLIC_SITE_URL).
+    // The preview and the domain itself never take this branch, so no loop.
+    if (env.SHIPSITE_ENVIRONMENT === "production" && /\.workers\.dev$/.test(url.hostname) && env.NEXT_PUBLIC_SITE_URL) {
+    try {
+      const site = new URL(env.NEXT_PUBLIC_SITE_URL);
+      if (site.protocol === "https:" && site.hostname !== url.hostname) {
+        return new Response(null, {
+          status: 301,
+          headers: {
+            Location: site.origin + url.pathname + url.search,
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
+      }
+    } catch {
+      // NEXT_PUBLIC_SITE_URL is not a usable URL: fall through and serve.
+    }
+  }
     if (url.pathname === "/api/" || url.pathname.startsWith("/api/")) {
       const secureUrl = httpsRedirectFor(request.url);
       if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });

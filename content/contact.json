@@ -32,7 +32,7 @@
     {
       "id": "what-to-expect",
       "title": "What to expect",
-      "body": "Vocal Tuner is an independent site run by its owner. The owner reads every message and replies in the order they arrive, usually within a few days. Payments are handled by Stripe, so a billing question may be answered with a pointer to your Stripe receipt."
+      "body": "Vocal Tuner is an independent site run by its owner. The owner reads every message and replies in the order they arrive, usually within a few days. If the form does not suit you, write to [hello@vocaltuner.website](mailto:hello@vocaltuner.website); that inbox is read the same way. Payments are handled by Stripe, so a billing question may be answered with a pointer to your Stripe receipt."
     },
     {
       "id": "cannot-help",
@@ -46,7 +46,8 @@
     "headline": "Contact Vocal Tuner",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner"
+      "name": "Vocal Tuner",
+      "email": "hello@vocaltuner.website"
     }
   }
 }

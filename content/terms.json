@@ -32,7 +32,8 @@
     "headline": "Terms of Service",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner"
+      "name": "Vocal Tuner",
+      "email": "hello@vocaltuner.website"
     }
   }
 }

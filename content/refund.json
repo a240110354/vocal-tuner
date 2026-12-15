@@ -13,7 +13,7 @@
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "If a charge was made in error, if you were charged after cancelling, or if the plan plainly did not do what this site says it does, write to the owner through the contact form with the date and amount of the charge and it will be refunded. Refunds go back to the original card through Stripe and usually take a few days to appear on your statement."
+      "body": "If a charge was made in error, if you were charged after cancelling, or if the plan plainly did not do what this site says it does, write to the owner through the contact form (or to [hello@vocaltuner.website](mailto:hello@vocaltuner.website)) with the date and amount of the charge and it will be refunded. Refunds go back to the original card through Stripe and usually take a few days to appear on your statement."
     },
     {
       "id": "what-is-not-refundable",
@@ -27,7 +27,8 @@
     "headline": "Refund and Cancellation Policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner"
+      "name": "Vocal Tuner",
+      "email": "hello@vocaltuner.website"
     }
   }
 }
