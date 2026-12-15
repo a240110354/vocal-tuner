@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import siteConfig from "@/lib/site-config.json";
+import Analytics from "@/components/Analytics";
 
 export const metadata = {
   title: siteConfig.title,
@@ -12,5 +13,10 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <>
+      <Analytics />
+      {children}
+    </>
+  );
 }
