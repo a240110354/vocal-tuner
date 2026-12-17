@@ -56,7 +56,7 @@
         },
         {
           "title": "Stop and see the curve",
-          "body": "Press Stop: the tuner draws the pitch curve of the whole phrase, from the first note to the last."
+          "body": "Press Stop, and the finished curve appears under the line you typed."
         }
       ],
       "items": [

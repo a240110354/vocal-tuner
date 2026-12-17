@@ -558,6 +558,21 @@ a:focus-visible {
   color: var(--text-muted);
 }
 
+/* A short media-figure aside beside a tall set of cards leaves its aside
+   column mostly empty (an accident of the aside grid, not breathing room):
+   the figure leads its own full-width row and the cards follow across both. */
+@media (min-width: 56rem) {
+  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure):has(> .ss-flow .ss-cards) > aside.ss-flow {
+    order: -1;
+    flex-basis: 100%;
+    flex-grow: 0;
+  }
+  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure):has(> .ss-flow .ss-cards) > aside.ss-flow > .media-figure {
+    max-inline-size: 26rem;
+    margin-inline: auto;
+  }
+}
+
 /* ---------- phrase trace ---------- */
 
 .trace-strip {
@@ -594,6 +609,31 @@ a:focus-visible {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
+}
+
+/* Reading measure (reading-rhythm floor: about 45-90 characters a line): the
+   points' prose reads in two wider columns — a set of three spreads over the
+   two and its last card takes the row, its prose keeping the shared measure.
+   (frame.css puts sets of three in three ~330px columns, about 33 characters.) */
+@container (min-width: 36rem) {
+  .ss-set .ss-cards[data-columns="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ss-set .ss-cards[data-columns="3"][data-odd] > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* In a set narrower than a two-column row of readable prose — beside an aside
+   column, or at mid-width viewports — the cards take the full set one by one. */
+@container (min-width: 36rem) and (max-width: 68rem) {
+  .ss-set .ss-cards:not([data-columns="1"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.info-card p {
+  max-inline-size: var(--ss-measure);
 }
 
 .dot-flat {
