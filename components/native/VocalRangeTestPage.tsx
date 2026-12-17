@@ -1,6 +1,6 @@
 // Vocal range test page: the RangeTest recorder as the first screen's
 // subject, then the approved sections in their approved order.
-import { Section, Cards, Closing } from "@/components/Layout";
+import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import RangeTest from "@/components/native/tools/RangeTest";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -21,11 +21,11 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Section id="tool" level={1} title={c.h1} lead={c.heroText}>
+        <HeroTool id="tool" title={c.h1} intro={c.heroText}>
           <div className="tool-shell">
             <RangeTest language={config.language} />
           </div>
-        </Section>
+        </HeroTool>
         {c.sections.map((s) => (
           <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
             {s.steps ? (

@@ -40,6 +40,19 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 ))}
               </Cards>
             ) : null}
+            {s.id === "record-a-phrase" ? (
+              <figure className="trace-figure">
+                <svg className="trace-svg" viewBox="0 0 720 150" role="img" aria-label="A drawn pitch curve: the centre line is the target note, dips below it are sung flat, rises above it are pushed sharp.">
+                  <line className="trace-centre" x1="16" x2="704" y1="75" y2="75" />
+                  <path className="trace-line" d="M16 62 L120 62 C142 62 150 96 172 96 L258 96 C284 96 300 48 322 48 L428 48 C452 48 460 88 482 88 L560 88 C588 88 600 70 622 72 L704 72" />
+                  <circle className="trace-dot" cx="215" cy="96" r="5" />
+                  <circle className="trace-dot" cx="375" cy="48" r="5" />
+                  <text className="trace-note trace-flat" x="215" y="126" textAnchor="middle">flat</text>
+                  <text className="trace-note trace-sharp" x="375" y="32" textAnchor="middle">sharp</text>
+                </svg>
+                <figcaption>One sung phrase, traced: the centre line is the target note; dips below it are places you sang flat, rises above it are places you pushed sharp.</figcaption>
+              </figure>
+            ) : null}
             {s.items ? (
               <Cards>
                 {s.items.map((item, i) => (
@@ -49,6 +62,36 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </article>
                 ))}
               </Cards>
+            ) : null}
+            {s.id === "how-it-works" ? (
+              <figure className="cents-figure">
+                <table>
+                  <caption>The cents readout, read plainly</caption>
+                  <thead>
+                    <tr><th scope="col">Reading</th><th scope="col">What it means</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Near 0, within about 10 cents</th><td>In tune — ten cents off is barely audible</td></tr>
+                    <tr><th scope="row">20 to 30 cents off</th><td>Noticeably flat or sharp — 30 is a clear miss</td></tr>
+                    <tr><th scope="row">−50 to +50</th><td>The readout's whole range: negative is flat, positive is sharp</td></tr>
+                  </tbody>
+                </table>
+              </figure>
+            ) : null}
+            {s.id === "limits" ? (
+              <figure className="limits-figure">
+                <table>
+                  <caption>Free and Practice, side by side</caption>
+                  <thead>
+                    <tr><th scope="col"><span className="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col">Practice</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Tuner, phrase trace, vocal range test</th><td>Included</td><td>Included</td></tr>
+                    <tr><th scope="row">Saved session history</th><td>Your last saved session</td><td>Up to 60 saved sessions a month</td></tr>
+                    <tr><th scope="row">Guided drills</th><td>Not included</td><td>Included</td></tr>
+                  </tbody>
+                </table>
+              </figure>
             ) : null}
             {s.ctas?.length ? (
               <div className="section-ctas">

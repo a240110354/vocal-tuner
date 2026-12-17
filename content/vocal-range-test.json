@@ -50,7 +50,7 @@
         },
         {
           "title": "Note names and octave numbers",
-          "body": "Your range is reported in scientific pitch notation, where middle C is C4 and each octave starts a new number. If you are used to thinking in semitones and cents, the [cent scale](https://en.wikipedia.org/wiki/Cent_%28music%29) behind the tuner is the same one that places each note you hold."
+          "body": "The readout gives each note a letter name and an octave number, and the section below on reading your range result decodes what that pair means. If you are used to thinking in semitones and cents, the [cent scale](https://en.wikipedia.org/wiki/Cent_%28music%29) behind the tuner is the same one that places each note you hold."
         },
         {
           "title": "Why sustained notes",
@@ -99,7 +99,11 @@
       "items": [
         {
           "title": "Count your octaves",
-          "body": "Divide the semitone span by twelve to get your octaves. A range of one and a half to two octaves is typical for an untrained singer; two to three is common after training. The octave number in each note name tells you where the span sits on the piano: a C3-to-C5 voice and an F3-to-F5 voice cover a similar width, but live in different places."
+          "body": "Divide the semitone span by twelve to get your octaves. A range of one and a half to two octaves is typical for an untrained singer; two to three is common after training."
+        },
+        {
+          "title": "The octave number places you on the piano",
+          "body": "The octave number in each note name tells you where the span sits on the piano: a C3-to-C5 voice and an F3-to-F5 voice cover a similar width, but live in different places."
         },
         {
           "title": "Bass: E2 to E4",

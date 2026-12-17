@@ -44,7 +44,21 @@
     {
       "id": "record-a-phrase",
       "title": "Record a whole phrase in three steps",
-      "body": "Type the line you want to sing into the phrase field, press Record, sing it, then press Stop: the tuner draws the pitch curve of the whole phrase, from the first note to the last.",
+      "body": "Type, record, stop — and the tuner draws the pitch curve of the whole phrase, from the first note to the last.",
+      "steps": [
+        {
+          "title": "Type the line",
+          "body": "Type the line you want to sing into the phrase field."
+        },
+        {
+          "title": "Record and sing it",
+          "body": "Press Record and sing the line you typed."
+        },
+        {
+          "title": "Stop and see the curve",
+          "body": "Press Stop: the tuner draws the pitch curve of the whole phrase, from the first note to the last."
+        }
+      ],
       "items": [
         {
           "title": "Compare takes",
