@@ -42,7 +42,7 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "The test is the tuner with one question: how far can this voice go while staying steady? Once you know your edges, the same engine runs as a [vocal pitch monitor](/) for whole phrases, so you can see how well your intonation holds inside your range.",
+      "body": "The test is the tuner with one question: how far can this voice go while staying steady? Once you know your edges, the same engine runs as a [vocal pitch monitor](/) for whole phrases, so you can see how well your intonation holds inside your range. A vocal range test maps the edges of your voice; the pitch monitor checks how well you hold the middle, which is where most songs actually live.",
       "items": [
         {
           "title": "The same on-device detection",
@@ -130,7 +130,7 @@
     {
       "id": "voice-types",
       "title": "Where your range sits among the voice types",
-      "body": "Lay your two note names against the vocal range chart in the section above and the octave numbers do most of the placing: the number on your bottom note says which row of the chart your voice lives in, and your top note confirms it.",
+      "body": "Lay your two note names against the vocal range chart in the section above and the octave numbers do most of the placing: the number on your bottom note says which row of the chart your voice lives in, and your top note confirms it. A vocal range test alone cannot hand you a voice type, though: where your passaggio sits and how the tone carries between the two notes matter as much as the pair itself.",
       "items": [
         {
           "title": "The bottom note places you",
