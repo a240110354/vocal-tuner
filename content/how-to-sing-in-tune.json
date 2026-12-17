@@ -18,7 +18,7 @@
     {
       "id": "pitch-matching",
       "title": "What singing in tune actually means",
-      "body": "Singing in tune means the pitch you produce matches the pitch you hear or intend, note by note. Not approximately, not in the neighbourhood — close enough that a listener hears one clear note instead of a note fighting its way into place. Two skills sit inside that definition, and it helps to know which one you are practising at any moment.",
+      "body": "Singing in tune means the pitch you produce matches the pitch you hear or intend, note by note. Not approximately, not in the neighbourhood — close enough that a listener hears one clear note instead of a note fighting its way into place. Two skills sit inside that definition, and it helps to know which one you are practising at any moment. Learning how to sing in tune starts with that separation, because the fix for a missed note is not the fix for a drifting one.",
       "items": [
         {
           "title": "Hitting the note",
@@ -33,7 +33,7 @@
     {
       "id": "common-causes",
       "title": "Why singers go off pitch",
-      "body": "Going flat or sharp is almost never a broken voice. It is one of a handful of ordinary causes, and each one has a different fix — so it pays to work out which is yours.",
+      "body": "Going flat or sharp is almost never a broken voice. It is one of a handful of ordinary causes, and each one has a different fix — so it pays to work out which of them is yours. Naming your own cause is the real first step in how to sing in tune, because weeks spent practising the wrong fix are the most common way singers stall.",
       "items": [
         {
           "title": "A weak ear–pitch connection",
@@ -56,7 +56,7 @@
     {
       "id": "checking-your-pitch",
       "title": "How to check whether you sing in tune",
-      "body": "You cannot judge your own pitch from inside your head — bone conduction and habit flatter every singer's self-assessment. You need something outside yourself. Three checks, from the simplest to the most precise. The quickest is the free [vocal pitch monitor](/) on the home page, which shows every note's cents deviation the moment you sing it.",
+      "body": "You cannot judge your own pitch from inside your head — [bone conduction](https://en.wikipedia.org/wiki/Bone_conduction) and habit flatter every singer's self-assessment. You need something outside yourself. Three checks, from the simplest to the most precise. The quickest is the free [vocal pitch monitor](/) on the home page, which shows every note's cents deviation the moment you sing it. Run whichever check you choose the same way each time: a fixed routine is what turns these readings into a method for how to sing in tune, rather than a verdict on a random afternoon.",
       "items": [
         {
           "title": "Record yourself",
@@ -64,7 +64,7 @@
         },
         {
           "title": "Watch a vocal pitch monitor",
-          "body": "A pitch monitor turns the mystery into a picture: it names the note it hears and shows the deviation in cents, where 100 cents is one semitone. Sing a sustained note and watch the needle or the trace — sitting a little left of centre means flat, right of centre means sharp, and you will see exactly where in a phrase you drift rather than guessing."
+          "body": "A pitch monitor turns the mystery into a picture: it names the note it hears and shows the deviation in [cents](https://en.wikipedia.org/wiki/Cent_%28music%29), where 100 cents is one semitone. Sing a sustained note and watch the needle or the trace — sitting a little left of centre means flat, right of centre means sharp, and you will see exactly where in a phrase you drift rather than guessing."
         },
         {
           "title": "Place notes inside your range",
@@ -106,7 +106,7 @@
         },
         {
           "title": "Day 2 — Slides",
-          "body": "Ten minutes of siren slides (Step 2), finishing with one slide recorded as a phrase. Mark where the curve leaves the centre line; that spot is your first known trouble point."
+          "body": "Run the siren slides (Step 2), finishing with one slide recorded as a phrase. Mark where the curve leaves the centre line; that spot is your first known trouble point."
         },
         {
           "title": "Day 3 — Scales, slowly",
@@ -160,7 +160,7 @@
         },
         {
           "title": "How the browser hears your pitch",
-          "body": "When you press start, the page asks your browser for microphone access. The sound is analysed by a pitch detection algorithm right on your device — your audio is never uploaded or stored. Because there is nothing to install, you can run a check at the start of every practice session rather than treating it as a special occasion."
+          "body": "When you press start, the page asks your browser for microphone access. The sound is analysed by a [pitch detection algorithm](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) right on your device — your audio is never uploaded or stored. Because there is nothing to install, you can run a check at the start of every practice session rather than treating it as a special occasion."
         },
         {
           "title": "Where a tuner stops",
@@ -171,7 +171,7 @@
     {
       "id": "daily-habits",
       "title": "Daily habits that build pitch accuracy",
-      "body": "Accuracy comes from frequency of feedback, not length of sessions. A short routine every day moves pitch faster than a long session once a week, and most singers hear a real difference within weeks of steady daily practice — the trend across sessions matters far more than any single reading.",
+      "body": "Accuracy comes from frequency of feedback, not length of sessions. A short routine every day moves pitch faster than a long session once a week, and most singers hear a real difference within weeks of steady daily practice — the trend across sessions matters far more than any single reading. Treat the question of how to sing in tune as one the trend answers, not any one reading: a single good session proves less than four steady weeks.",
       "items": [
         {
           "title": "Warm up before you judge yourself",

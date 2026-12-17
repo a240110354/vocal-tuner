@@ -7,8 +7,41 @@ import PhraseTracer from "@/components/native/tools/PhraseTracer";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
+import { MediaFigure } from "./MediaFigure";
 
 type CopyBody = { id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> };
+
+// The asset plan's page media, keyed to the section each entry binds to.
+const PAGE_MEDIA: Record<string, React.ReactElement> = {
+  "how-to-use": (
+    <MediaFigure
+      src="/images/phone-practice-corner.png"
+      alt="A phone propped on books on a quiet desk, ready for a practice session"
+      caption="A quiet corner and a propped phone are the whole setup."
+      width={1200}
+      height={800}
+    />
+  ),
+  "how-it-works": (
+    <MediaFigure
+      src="/images/quiet-room-warmup.png"
+      alt="A close-up of a relaxed singer humming a warm-up"
+      caption="A steady, relaxed voice is the clean signal pitch detection reads."
+      width={900}
+      height={900}
+    />
+  ),
+  "vocal-tuner-app": (
+    <MediaFigure
+      src="/images/singer-practicing-hero.png"
+      alt="A singer holding a sustained note at home in the evening beside an open laptop"
+      caption="A sustained note, held steady — the signal the tuner reads best."
+      width={900}
+      height={1200}
+    />
+  ),
+};
+
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -29,7 +62,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </div>
         </HeroTool>
         {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} aside={s.id === undefined ? undefined : PAGE_MEDIA[s.id]}>
             {s.steps ? (
               <Cards>
                 {s.steps.map((item, i) => (

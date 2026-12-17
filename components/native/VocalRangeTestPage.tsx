@@ -6,6 +6,21 @@ import RangeTest from "@/components/native/tools/RangeTest";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
+import { MediaFigure } from "./MediaFigure";
+
+// The asset plan's media for this route, placed in its planned sections.
+type PageMedia = React.ReactElement;
+const PAGE_MEDIA: Record<string, PageMedia> = {
+  "how-to-use": (
+    <MediaFigure
+      src="/images/singer-low-note.png"
+      alt="A singer finding their lowest note at a piano"
+      caption="Sliding down until the note no longer stays steady — the bottom of the range."
+      width={1200}
+      height={800}
+    />
+  ),
+};
 
 export default function VocalRangeTestPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -27,7 +42,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
           </div>
         </HeroTool>
         {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} aside={s.id === undefined ? undefined : PAGE_MEDIA[s.id]}>
             {s.steps ? (
               <Cards>
                 {s.steps.map((item, i) => (

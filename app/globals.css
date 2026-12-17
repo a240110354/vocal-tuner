@@ -536,6 +536,28 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
+/* Page media: the asset plan's section figures, rendered in a section's aside
+   column (frame's .ss-body[data-aside]) and shrinking with it. */
+.media-figure {
+  margin: 0;
+  max-inline-size: 100%;
+}
+
+.media-figure img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-alt);
+}
+
+.media-figure figcaption {
+  margin-block-start: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 /* ---------- phrase trace ---------- */
 
 .trace-strip {
