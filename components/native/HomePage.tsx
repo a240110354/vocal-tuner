@@ -35,7 +35,7 @@ const PAGE_MEDIA: Record<string, React.ReactElement> = {
     <MediaFigure
       src="/images/singer-practicing-hero.png"
       alt="A singer holding a sustained note at home in the evening beside an open laptop"
-      caption="A sustained note, held steady — the signal the tuner reads best."
+      caption="The browser you already have is the whole app — no download, no sign-up."
       width={900}
       height={1200}
     />
@@ -75,7 +75,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             ) : null}
             {s.id === "record-a-phrase" ? (
               <figure className="trace-figure">
-                <svg className="trace-svg" viewBox="0 0 720 150" role="img" aria-label="A drawn pitch curve: the centre line is the target note, dips below it are sung flat, rises above it are pushed sharp.">
+                <svg className="trace-svg" viewBox="0 0 720 150" role="img" aria-label="A drawn pitch curve around a centre line, with flat and sharp spots marked.">
                   <line className="trace-centre" x1="16" x2="704" y1="75" y2="75" />
                   <path className="trace-line" d="M16 62 L120 62 C142 62 150 96 172 96 L258 96 C284 96 300 48 322 48 L428 48 C452 48 460 88 482 88 L560 88 C588 88 600 70 622 72 L704 72" />
                   <circle className="trace-dot" cx="215" cy="96" r="5" />
@@ -83,7 +83,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   <text className="trace-note trace-flat" x="215" y="126" textAnchor="middle">flat</text>
                   <text className="trace-note trace-sharp" x="375" y="32" textAnchor="middle">sharp</text>
                 </svg>
-                <figcaption>One sung phrase, traced: the centre line is the target note; dips below it are places you sang flat, rises above it are places you pushed sharp.</figcaption>
+                <figcaption>One sung phrase, traced: the centre line is the target note.</figcaption>
               </figure>
             ) : null}
             {s.items ? (
