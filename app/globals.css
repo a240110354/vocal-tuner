@@ -558,16 +558,17 @@ a:focus-visible {
   color: var(--text-muted);
 }
 
-/* A short media-figure aside beside a tall set of cards leaves its aside
-   column mostly empty (an accident of the aside grid, not breathing room):
-   the figure leads its own full-width row and the cards follow across both. */
+/* A media-figure aside beside the body's flow (a set of cards, or a section
+   whose prose reads as the lead above) leaves a mostly empty aside column
+   beside it — an accident of the aside grid, not breathing room: the figure
+   leads its own full-width row and the flow content follows across both. */
 @media (min-width: 56rem) {
-  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure):has(> .ss-flow .ss-cards) > aside.ss-flow {
+  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure) > aside.ss-flow {
     order: -1;
     flex-basis: 100%;
     flex-grow: 0;
   }
-  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure):has(> .ss-flow .ss-cards) > aside.ss-flow > .media-figure {
+  .ss-body[data-aside]:has(> aside.ss-flow > .media-figure) > aside.ss-flow > .media-figure {
     max-inline-size: 26rem;
     margin-inline: auto;
   }
