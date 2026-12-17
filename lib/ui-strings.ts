@@ -52,6 +52,7 @@ const primary = {
   rangeNone: "No sustained note long enough to name yet. Hold each note for about a second.",
   rangeNotes: "notes",
   rangeReset: "Start again",
+  rangeDownload: "Download result",
   // example recording
   tryExample: "Hear the example",
   stopExample: "Stop the example",
