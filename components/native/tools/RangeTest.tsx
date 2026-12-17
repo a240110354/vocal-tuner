@@ -153,6 +153,24 @@ export default function RangeTest({ language }: Props) {
     setErrorReason(null);
   }, []);
 
+  // The finished range as a small text file the visitor keeps (PRD: export
+  // fires on a download of the range result; the file never touches a server).
+  const [rangeHref, setRangeHref] = useState<string | null>(null);
+  useEffect(() => {
+    if (!heldLow || !heldHigh) return;
+    const text = [
+      "Vocal range test — Vocal Tuner",
+      `${t.rangeLowest}: ${heldLow.name}`,
+      `${t.rangeHighest}: ${heldHigh.name}`,
+      `${heldHigh.midi - heldLow.midi} ${t.rangeNotes}`,
+      `Measured ${new Date().toISOString()}`,
+    ].join("\n");
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    setRangeHref(url);
+    return () => URL.revokeObjectURL(url);
+  }, [heldLow, heldHigh, t]);
+
+
   const ready = status !== "idle";
   const hasRange = heldLow !== null && heldHigh !== null;
   const semitones = hasRange ? (heldHigh as Held).midi - (heldLow as Held).midi : 0;
@@ -162,7 +180,7 @@ export default function RangeTest({ language }: Props) {
       className="tool-card"
       data-capability="vocal-range-test"
       data-operation="tool-spec"
-      data-state={errorReason ? "error" : status === "listening" ? "working" : "idle"}
+      data-state={errorReason ? "error" : hasRange ? "success" : ready ? "working" : "idle"}
       aria-label={t.rangeLabel}
     >
       <form noValidate onSubmit={(e) => e.preventDefault()}>
@@ -228,6 +246,16 @@ export default function RangeTest({ language }: Props) {
             <button type="button" className="btn btn-secondary" onClick={reset}>
               {t.rangeReset}
             </button>
+          ) : null}
+          {rangeHref ? (
+            <a
+              className="btn btn-secondary"
+              href={rangeHref}
+              download="vocal-range.txt"
+              data-shipsite-export="range_result"
+            >
+              {t.rangeDownload}
+            </a>
           ) : null}
         </div>
 
