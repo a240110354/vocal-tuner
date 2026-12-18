@@ -71,6 +71,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
+SHIPSITE_MAIL_FORWARD_SHA256 = "66b101fda5e7a2018102225000cad6184e81f2b26c69f7ecbeb8edc6b10c0cc8"
 NEXT_PUBLIC_SITE_URL = "https://vocaltuner.website"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_8d2975a2-1d5"
