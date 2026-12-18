@@ -79,7 +79,7 @@ export async function planFor(env, subject) {
     "SELECT plan, status, period_end FROM shipsite_subscriptions WHERE user_subject = ? AND (status = 'active' OR status = 'trialing') ORDER BY updated_at DESC LIMIT 1"
   ).bind(subject).first();
   if (!row) return "free";
-  if (row.period_end && new Date(row.period_end).getTime() < Date.now()) return "free";
+  if (!(Date.parse(row.period_end) > Date.now())) return "free";
   return row.plan === "premium" || row.plan === "premium-annual" ? row.plan : "free";
 }
 
@@ -100,9 +100,10 @@ function paymentMode(env) {
 // Tier id for a subscription event's price id; checkout writes the tier into
 // the session metadata, subscription events only carry the price.
 function tierFromPrice(env, priceId) {
-  if (!priceId) return "premium";
+  if (!priceId) return null;
   const annual = env.PAYMENT_PRICE_PREMIUM_ANNUAL || env.STRIPE_PRICE_PREMIUM_ANNUAL;
-  return priceId === annual ? "premium-annual" : "premium";
+  const monthly = env.PAYMENT_PRICE_PREMIUM_MONTHLY || env.STRIPE_PRICE_PREMIUM_MONTHLY;
+  return priceId === annual ? "premium-annual" : priceId === monthly ? "premium" : null;
 }
 
 // ---------------------------------------------------------------- Google sign-in
@@ -224,15 +225,11 @@ async function stripeWebhook(request, env) {
     status = sub.status || null;
     periodEnd = sub.items?.data?.[0]?.current_period_end
       ? new Date(sub.items.data[0].current_period_end * 1000).toISOString()
-      : null;
+      : sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : null;
     plan = status === "active" || status === "trialing" ? tierFromPrice(env, priceId) : null;
   }
-  if (isCheckoutDone) {
-    status = "active";
-    plan = tierFromPrice(env, priceId);
-    // subject arrives via the checkout session's metadata; the subscription
-    // update event that follows carries the rest.
-  }
+  // Checkout completion is not a subscription entitlement.
+  if (isCheckoutDone) return json({ received: true });
   if (!subscriptionId) return json({ received: true });
   if (subject) {
     await env.DB.prepare(
@@ -425,6 +422,19 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/google/callback" && method === "GET") {
     if (!signInReady(env)) return json({ error: "sign_in_not_configured" }, 409);
     return googleCallback(request, env);
+  }
+
+  if (path === "/api/recordings/download" && method === "POST") {
+    if (request.headers.get("origin") !== url.origin) return json({ error: "origin" }, 403);
+    const user = await getUser(request, env);
+    if (!user) return json({ error: "sign_in_required" }, 401);
+    const plan = await planFor(env, user.subject);
+    const limit = PLANS.find(p => p.id === plan)?.downloadable_recordings_per_month;
+    if (!limit) return json({ error: "premium_required" }, 403);
+    const usage = await env.DB.prepare(`INSERT INTO recording_downloads (subject, month, used) VALUES (?, ?, 1)
+      ON CONFLICT(subject, month) DO UPDATE SET used = used + 1 WHERE used < ? RETURNING used`)
+      .bind(user.subject, currentPeriod(), limit).first();
+    return usage ? json({ allowed: true, remaining: limit - usage.used }) : json({ error: "monthly_limit" }, 429);
   }
 
   if (path === "/api/pay/plan" && method === "GET") {
