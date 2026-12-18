@@ -9,6 +9,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { RichText } from "./RichText";
 
 type PricingCopy = {
+  lastUpdated: string;
   title: string; description: string; h1: string; heroText: string;
   ctas: Array<{ label: string; href: string }>;
   sections: Array<{
@@ -90,6 +91,9 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             </dl>
           </Section>
         ) : null}
+        <p className="page-updated">
+          Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+        </p>
         <Closing
           id="closing"
           title={t.openFreeTuner}
