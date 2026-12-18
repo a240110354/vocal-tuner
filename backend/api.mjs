@@ -79,7 +79,7 @@ export async function planFor(env, subject) {
     "SELECT plan, status, period_end FROM shipsite_subscriptions WHERE user_subject = ? AND (status = 'active' OR status = 'trialing') ORDER BY updated_at DESC LIMIT 1"
   ).bind(subject).first();
   if (!row) return "free";
-  if (row.period_end && new Date(row.period_end).getTime() < Date.now()) return "free";
+  if (!(Date.parse(row.period_end) > Date.now())) return "free";
   return row.plan === "premium" || row.plan === "premium-annual" ? row.plan : "free";
 }
 
@@ -425,6 +425,19 @@ export async function handleApi(request, env) {
   if (path === "/api/auth/google/callback" && method === "GET") {
     if (!signInReady(env)) return json({ error: "sign_in_not_configured" }, 409);
     return googleCallback(request, env);
+  }
+
+  if (path === "/api/takes/download" && method === "POST") {
+    if (request.headers.get("origin") !== url.origin) return json({ allowed: false }, 403);
+    const user = await getUser(request, env);
+    if (!user?.subject) return json({ allowed: false }, 401);
+    const plan = await planFor(env, user.subject);
+    const limit = PLANS.find(p => p.id === plan)?.downloadable_recordings_per_month;
+    if (plan === "free" || !(limit > 0)) return json({ allowed: false }, 403);
+    const used = await env.DB.prepare(`INSERT INTO take_downloads(user_subject, month, uses)
+      VALUES (?, ?, 1) ON CONFLICT(user_subject, month) DO UPDATE SET uses = uses + 1
+      WHERE uses < ? RETURNING uses`).bind(user.subject, currentPeriod(), limit).first();
+    return json({ allowed: !!used }, used ? 200 : 429);
   }
 
   if (path === "/api/pay/plan" && method === "GET") {

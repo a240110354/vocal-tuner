@@ -25,7 +25,7 @@
       "steps": [
         {
           "title": "Allow the microphone",
-          "body": "Your browser asks for permission the first time you tune. The audio is analysed on your device and is never recorded or sent anywhere."
+          "body": "Your browser asks for permission the first time you tune. Pitch analysis runs on your device. Recording starts only when you choose Record take, and you can play back and compare two takes locally."
         },
         {
           "title": "Sing a sustained note",

@@ -13,6 +13,7 @@
 // download control; while payments are still being connected the card says
 // so instead and no checkout is offered.
 
+import { takeWav } from "@/lib/take-wav";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
@@ -50,7 +51,7 @@ const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 6
 export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { strings: UiStrings; variant?: "tuner" | "range" }) {
   const account = useAccount();
   const signedIn = account.status === "signed-in";
-  const premium = signedIn && account.plan !== "free";
+  const premium = signedIn && (account.plan === "premium" || account.plan === "premium-annual");
   const signInReady = account.status === "signed-out" ? account.signInReady : false;
 
   const [phase, setPhase] = useState<"off" | "listening" | "error">("off");
@@ -602,18 +603,35 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       ? formatMessage(t.rerecordTake, { slot })
       : formatMessage(t.recordTake, { slot });
 
-  const downloadTake = (take: Take) => {
-    if (premium) {
+  const [exportStatus, setExportStatus] = useState("");
+  const downloadTake = async (take: Take) => {
+    if (!premium) {
+      setGate(true);
+      track("download_intent");
+      return;
+    }
+    if (exportStatus.startsWith("Preparing")) return;
+    setExportStatus(`Preparing take ${take.slot}…`);
+    try {
+      const wav = await takeWav(take.blob);
+      const response = await fetch("/api/takes/download", { method: "POST", signal: AbortSignal.timeout(12000) });
+      if (response.status === 429) {
+        setExportStatus("Monthly download limit reached. You can still replay your takes.");
+        return;
+      }
+      if (!response.ok || (await response.json()).allowed !== true) throw new Error();
       const a = document.createElement("a");
-      a.href = take.url;
-      a.download = `vocaltuner-take-${take.slot.toLowerCase()}.${take.ext}`;
+      const url = URL.createObjectURL(wav);
+      a.href = url;
+      a.download = `vocaltuner-take-${take.slot.toLowerCase()}.wav`;
       document.body.appendChild(a);
       a.click();
       a.remove();
-      setGate(false);
-    } else {
-      setGate(true);
-      track("download_intent");
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setExportStatus("");
+      track("export");
+    } catch {
+      setExportStatus("Could not download this recording. Check your Premium access and try again.");
     }
   };
 
@@ -900,6 +918,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                   ) : null}
                   {activeTake.points.length === 0 ? <p className="tool-hint">{t.traceEmpty}</p> : null}
                   {restored ? <p className="tool-hint">{t.restoredNote}</p> : null}
+                  {exportStatus && <p role="status">{exportStatus}</p>}
                   {gate && !premium ? (
                     salesReady ? (
                       <OfferCard moment="export" offer={offer} title={t.gateTitle} bullets={[t.gateBullet1, t.gateBullet2, t.gateBullet3]} />
