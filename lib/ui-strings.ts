@@ -63,7 +63,7 @@ const primary = {
   // shared page chrome
   faqTitle: "Frequently asked questions",
   tuneNow: "Tune your voice now",
-  rangeTestNow: "Test your vocal range",
+  rangeTestNow: "Open the tuner and start your microphone",
   openFreeTuner: "Open the free tuner",
   comingSoon: "Coming soon",
   // recording deck: the tuner and the phrase trace share one instrument
