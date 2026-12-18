@@ -38,6 +38,8 @@ const primary = {
   stopRecording: "Stop recording",
   recordingHint: "Recording — sing one phrase now, then press Stop recording.",
   traceTitle: "Your phrase, note by note",
+  liveTraceTitle: "Your pitch line, live",
+  liveTraceHint: "Live — sing and watch your pitch line draw itself.",
   traceEmpty: "No sung pitch was picked up. Sing closer to the microphone and try again.",
   traceFlat: "Flat",
   traceSharp: "Sharp",

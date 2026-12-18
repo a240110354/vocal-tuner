@@ -137,6 +137,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
 
   // ---- engine ----
 
+  // Live pitch line: while the mic listens without recording, the trace shows
+  // a rolling window of the newest seconds, so the visitor sees their pitch
+  // curve as they sing, before any take exists.
+  const LIVE_WINDOW_S = 10;
+  const liveWinRef = useRef<Point[]>([]);
+  const liveStartRef = useRef(0);
+
   const drawTrace = useCallback(() => {
     const cv = canvasRef.current;
     if (!cv) return;
@@ -158,18 +165,31 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     const sharpC = col("--accent", "#b0145f");
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, w, h);
-    const live = recordingMirror.current ? pointsRef.current : [];
+    const listening = !recordingMirror.current && phaseRef.current === "listening";
+    const liveWin = liveWinRef.current;
     const take = takesRef.current[activeRef.current];
     const under = takesRef.current[other(activeRef.current)];
-    const shown = recordingMirror.current ? live : take?.points ?? [];
-    const dur = recordingMirror.current ? Math.max((performance.now() - recStartRef.current) / 1000, 0.5) : take?.duration || durRef.current || 1;
+    const liveNow = recordingMirror.current
+      ? Math.max((performance.now() - recStartRef.current) / 1000, 0.5)
+      : (performance.now() - liveStartRef.current) / 1000;
+    const shown = recordingMirror.current ? pointsRef.current : listening ? liveWin : take?.points ?? [];
+    const dur = recordingMirror.current
+      ? liveNow
+      : listening
+        ? Math.max(liveNow, LIVE_WINDOW_S)
+        : take?.duration || durRef.current || 1;
     const mfs = [...shown.map((p) => p.mf), ...(under ? under.points.map((p) => p.mf) : [])];
     let lo = mfs.length ? Math.floor(Math.min(...mfs)) - 1 : 55;
     let hi = mfs.length ? Math.ceil(Math.max(...mfs)) + 1 : 67;
     if (hi - lo < 12) { const mid = (hi + lo) / 2; lo = Math.round(mid - 6); hi = Math.round(mid + 6); }
     const padL = 30, padB = 16, padT = 6;
     const y = (mf: number) => padT + ((hi - mf) / (hi - lo)) * (h - padT - padB);
-    const x = (time: number) => (time / dur) * w;
+    const x = (time: number) => {
+      // In the live window the newest sample sits at the right edge; older
+      // ones scroll left once more than LIVE_WINDOW_S has passed.
+      const t0 = listening ? Math.max(0, liveNow - LIVE_WINDOW_S) : 0;
+      return ((time - t0) / dur) * w;
+    };
     g.font = "11px sans-serif";
     for (let m = lo; m <= hi; m++) {
       const pc = ((m % 12) + 12) % 12;
@@ -234,9 +254,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     }
     g.fillStyle = ink;
     g.globalAlpha = 0.7;
-    g.fillText(t.positionHint, padL + 4, h - 4);
+    g.fillText(listening ? t.liveTraceHint : t.positionHint, padL + 4, h - 4);
     g.globalAlpha = 1;
-  }, [t.positionHint]);
+  }, [t.positionHint, t.liveTraceHint]);
 
   drawRef.current = drawTrace;
 
@@ -286,9 +306,15 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         if (recordingRef.current) {
           const time = (performance.now() - recStartRef.current) / 1000;
           pointsRef.current.push({ t: time, hz, mf, cents: (mf - rounded) * 100 });
+        } else if (phaseRef.current === "listening") {
+          const time = (performance.now() - liveStartRef.current) / 1000;
+          const win = liveWinRef.current;
+          win.push({ t: time, hz, mf, cents: (mf - rounded) * 100 });
+          while (win.length && win[0].t < time - LIVE_WINDOW_S) win.shift();
         }
       }
-      if (recordingRef.current && performance.now() - lastDrawRef.current > 55) {
+      const traceLive = recordingRef.current || (phaseRef.current === "listening" && !takesRef.current[activeRef.current]);
+      if (traceLive && performance.now() - lastDrawRef.current > 55) {
         lastDrawRef.current = performance.now();
         drawRef.current();
       }
@@ -406,6 +432,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       setAutoExample(auto);
       setPhase("listening");
       setErrorReason(null);
+      liveWinRef.current = [];
+      liveStartRef.current = performance.now();
       startLoop();
       return true;
     } catch {
@@ -422,6 +450,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     track("task_start");
     setPhase("listening");
     setSourceMode("mic");
+    liveWinRef.current = [];
+    liveStartRef.current = performance.now();
     try {
       const ctx = audioCtxRef.current ?? new AudioContext();
       audioCtxRef.current = ctx;
@@ -804,9 +834,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           data-state={state}
           aria-label={t.tracerLabel}
         >
-          {activeTake || recording ? (
+          {activeTake || recording || phase === "listening" ? (
             <div className="trace-panel">
-              <p className="trace-title">{recording ? t.recordingHint : t.traceTitle}</p>
+              <p className="trace-title">{recording ? t.recordingHint : activeTake ? t.traceTitle : t.liveTraceTitle}</p>
               <div className="trace-wrap">
                 <canvas
                   ref={canvasRef}
@@ -836,7 +866,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                     }
                   }}
                 />
-                <div ref={cursorRef} className="trace-cursor" data-role="cursor" aria-hidden="true" />
+                {activeTake ? (
+                  <div ref={cursorRef} className="trace-cursor" data-role="cursor" aria-hidden="true" />
+                ) : null}
               </div>
               <div className="trace-legend" data-trace-legend>
                 <span className="legend-item"><span className="legend-swatch legend-in" aria-hidden="true" />{t.legendInTune}</span>
