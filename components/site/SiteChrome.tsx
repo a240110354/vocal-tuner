@@ -8,7 +8,6 @@
 
 import { usePathname } from "next/navigation";
 
-import { AccountArea } from "@/components/AccountArea";
 import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -45,7 +44,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   return (
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
-      <Header brand={brand} links={links} menuLabel={t.menuLabel} actions={<AccountArea />} />
+      <Header brand={brand} links={links} menuLabel={t.menuLabel} />
     </>
   );
 }
