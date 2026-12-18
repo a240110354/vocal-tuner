@@ -68,8 +68,9 @@ export async function getUser(request, env) {
 // The pricing contract's plans, one place, read by /api/pay/plan and by the
 // server-side session allowance.
 export const PLANS = [
-  { id: "free", name: "Free", price_usd: 0, period: "month", saved_sessions_per_month: 1, uses_per_month: null },
-  { id: "practice", name: "Practice", price_usd: 6, period: "month", saved_sessions_per_month: 60, uses_per_month: 100 },
+  { id: "free", name: "Free", price_usd: 0, period: "month", saved_sessions_per_month: 0, downloadable_recordings_per_month: 0, synced_devices: 0, uses_per_month: null },
+  { id: "premium", name: "Premium", price_usd: 6, period: "month", saved_sessions_per_month: 500, downloadable_recordings_per_month: 100, synced_devices: 5, uses_per_month: 100 },
+  { id: "premium-annual", name: "Premium", price_usd: 60, period: "year", saved_sessions_per_month: 500, downloadable_recordings_per_month: 100, synced_devices: 5, uses_per_month: 100 },
 ];
 
 export async function planFor(env, subject) {
@@ -79,7 +80,7 @@ export async function planFor(env, subject) {
   ).bind(subject).first();
   if (!row) return "free";
   if (row.period_end && new Date(row.period_end).getTime() < Date.now()) return "free";
-  return row.plan === "practice" ? "practice" : "free";
+  return row.plan === "premium" || row.plan === "premium-annual" ? row.plan : "free";
 }
 
 function currentPeriod() {
@@ -94,6 +95,14 @@ function paymentKeysBound(env) {
 
 function paymentMode(env) {
   return (env.STRIPE_SECRET_KEY || env.PAYMENT_SECRET_KEY || "").startsWith("sk_live_") ? "live" : "test";
+}
+
+// Tier id for a subscription event's price id; checkout writes the tier into
+// the session metadata, subscription events only carry the price.
+function tierFromPrice(env, priceId) {
+  if (!priceId) return "premium";
+  const annual = env.PAYMENT_PRICE_PREMIUM_ANNUAL || env.STRIPE_PRICE_PREMIUM_ANNUAL;
+  return priceId === annual ? "premium-annual" : "premium";
 }
 
 // ---------------------------------------------------------------- Google sign-in
@@ -216,11 +225,11 @@ async function stripeWebhook(request, env) {
     periodEnd = sub.items?.data?.[0]?.current_period_end
       ? new Date(sub.items.data[0].current_period_end * 1000).toISOString()
       : null;
-    plan = status === "active" || status === "trialing" ? "practice" : null;
+    plan = status === "active" || status === "trialing" ? tierFromPrice(env, priceId) : null;
   }
   if (isCheckoutDone) {
     status = "active";
-    plan = "practice";
+    plan = tierFromPrice(env, priceId);
     // subject arrives via the checkout session's metadata; the subscription
     // update event that follows carries the rest.
   }
@@ -247,7 +256,7 @@ async function sessionsList(request, env, user) {
   const limits = PLANS.find((p) => p.id === plan);
   return json({
     plan,
-    limits: { saved_sessions_per_month: limits.saved_sessions_per_month, uses_per_month: limits.uses_per_month },
+    limits: { saved_sessions_per_month: limits.saved_sessions_per_month, downloadable_recordings_per_month: limits.downloadable_recordings_per_month, synced_devices: limits.synced_devices, uses_per_month: limits.uses_per_month },
     sessions: results.map((r) => ({
       id: r.id,
       kind: r.kind,
@@ -279,8 +288,8 @@ async function sessionsCreate(request, env, user) {
   const period = currentPeriod();
   const { n_rows } = await env.DB.prepare("SELECT COUNT(*) AS n_rows FROM saved_sessions WHERE user_subject = ? AND period = ?")
     .bind(user.subject, period).first();
-  if (plan === "free" && n_rows >= 1) {
-    return json({ error: "session_limit_reached", limit: 1, plan: "free" }, 403);
+  if (plan === "free") {
+    return json({ error: "session_limit_reached", limit: 0, plan: "free" }, 403);
   }
   if (n_rows >= limits.saved_sessions_per_month) {
     return json({ error: "month_limit_reached", limit: limits.saved_sessions_per_month, plan }, 429);
@@ -426,7 +435,7 @@ export async function handleApi(request, env) {
       paid: plan !== "free",
       plan,
       plans: PLANS,
-      limits: { saved_sessions_per_month: limits.saved_sessions_per_month, uses_per_month: limits.uses_per_month },
+      limits: { saved_sessions_per_month: limits.saved_sessions_per_month, downloadable_recordings_per_month: limits.downloadable_recordings_per_month, synced_devices: limits.synced_devices, uses_per_month: limits.uses_per_month },
     });
   }
 
@@ -434,7 +443,10 @@ export async function handleApi(request, env) {
     const user = await getUser(request, env);
     if (!user) return json({ error: "sign_in_required" }, 401);
     if (!paymentKeysBound(env)) return json({ error: "payments_not_connected" }, 503);
-    const priceId = env.STRIPE_PRICE_PRACTICE_MONTHLY || env.PAYMENT_PRICE_PRACTICE_MONTHLY;
+    const tier = url.searchParams.get("plan") === "premium-annual" ? "premium-annual" : "premium";
+    const priceId = tier === "premium-annual"
+      ? env.PAYMENT_PRICE_PREMIUM_ANNUAL || env.STRIPE_PRICE_PREMIUM_ANNUAL
+      : env.PAYMENT_PRICE_PREMIUM_MONTHLY || env.STRIPE_PRICE_PREMIUM_MONTHLY;
     if (!priceId) return json({ error: "payments_not_connected" }, 503);
     const origin = url.origin;
     const created = await stripeApi(env, "checkout/sessions", {
@@ -443,7 +455,7 @@ export async function handleApi(request, env) {
       "line_items[0][quantity]": 1,
       client_reference_id: user.subject,
       "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID || "",
-      "metadata[shipsite_tier_id]": "practice",
+      "metadata[shipsite_tier_id]": tier,
       success_url: `${origin}/api/pay/return?status=success`,
       cancel_url: `${origin}/pricing/?checkout=cancelled`,
     });

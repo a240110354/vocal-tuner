@@ -2,7 +2,7 @@
 // subject, then the approved sections in their approved order.
 import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import RangeTest from "@/components/native/tools/RangeTest";
+import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
@@ -38,7 +38,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
           <div className="tool-shell">
-            <RangeTest language={config.language} />
+            <PitchTunerDeck strings={t} variant="range" />
           </div>
         </HeroTool>
         {c.sections.map((s) => (

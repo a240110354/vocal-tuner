@@ -2,8 +2,7 @@
 // tracer beside it, then the approved sections in their approved order.
 import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import LiveTuner from "@/components/native/tools/LiveTuner";
-import PhraseTracer from "@/components/native/tools/PhraseTracer";
+import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
@@ -57,8 +56,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
           <div className="tool-shell">
-            <LiveTuner strings={t} />
-            <PhraseTracer strings={t} />
+            <PitchTunerDeck strings={t} variant="tuner" />
           </div>
         </HeroTool>
         {c.sections.map((s) => (
@@ -114,14 +112,15 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             {s.id === "limits" ? (
               <figure className="limits-figure">
                 <table>
-                  <caption>Free and Practice, side by side</caption>
+                  <caption>Free and Premium, side by side</caption>
                   <thead>
-                    <tr><th scope="col"><span className="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col">Practice</th></tr>
+                    <tr><th scope="col"><span className="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col">Premium</th></tr>
                   </thead>
                   <tbody>
                     <tr><th scope="row">Tuner, phrase trace, vocal range test</th><td>Included</td><td>Included</td></tr>
-                    <tr><th scope="row">Saved session history</th><td>Your last saved session</td><td>Up to 60 saved sessions a month</td></tr>
-                    <tr><th scope="row">Guided drills</th><td>Not included</td><td>Included</td></tr>
+                    <tr><th scope="row">Saved practice history</th><td>This browser only</td><td>500 saved sessions — coming soon</td></tr>
+                    <tr><th scope="row">Take downloads (WAV)</th><td>Not included</td><td>100 a month — coming soon</td></tr>
+                    <tr><th scope="row">Devices</th><td>This browser</td><td>5 synced devices — coming soon</td></tr>
                   </tbody>
                 </table>
               </figure>

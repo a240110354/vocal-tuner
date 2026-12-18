@@ -8,6 +8,7 @@
 
 import { usePathname } from "next/navigation";
 
+import { AccountArea } from "@/components/AccountArea";
 import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -30,7 +31,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       ) : (
         <svg className="brand-logo" aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none">
           <rect x="1" y="1" width="26" height="26" rx="7" fill="var(--accent)" />
-          <path d="M8 17c2.5-1 3.5-6.5 6-6.5S17.5 16 20 15" stroke="var(--accent-ink, #12312f)" strokeWidth="2" strokeLinecap="round" />
+          <path d="M8 17c2.5-1 3.5-6.5 6-6.5S17.5 16 20 15" stroke="var(--text, #17211d)" strokeWidth="2" strokeLinecap="round" />
         </svg>
       )}
       <span className="brand-name">{config.brandName}</span>
@@ -44,7 +45,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   return (
     <>
       <a className="skip-link" href="#main">{t.skipToContent}</a>
-      <Header brand={brand} links={links} menuLabel={t.menuLabel} />
+      <Header brand={brand} links={links} menuLabel={t.menuLabel} actions={<AccountArea />} />
     </>
   );
 }
