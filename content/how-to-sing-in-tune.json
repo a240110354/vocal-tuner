@@ -10,7 +10,7 @@
       "primary": true
     },
     {
-      "label": "Find my vocal range",
+      "label": "Start microphone and find your vocal range",
       "href": "/vocal-range-test/"
     }
   ],
