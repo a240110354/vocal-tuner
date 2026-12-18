@@ -6,7 +6,7 @@ import { Section, Cards, Closing } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { RichText } from "./RichText";
+import { RichParagraphs, RichText } from "./RichText";
 
 export default function HowToSingInTunePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -40,7 +40,7 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
                 {s.items.map((item, i) => (
                   <article className="info-card" key={item.title ?? i}>
                     {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
+                    {item.body ? <RichParagraphs text={item.body} /> : null}
                   </article>
                 ))}
               </Cards>
