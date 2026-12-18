@@ -1,16 +1,16 @@
 {
-  "title": "Vocal Tuner — Free Online Pitch Feedback for Singers",
+  "title": "Vocal Tuner — Free Online Vocal Tuner for Singers",
   "description": "Sing a note and see instantly whether you are in tune. A free vocal tuner in your browser: live pitch, cents deviation and a phrase trace. Nothing is uploaded.",
   "brandName": "Vocal Tuner",
-  "domain": "vocal-tuner.shipsite-preview.dev",
+  "domain": "vocaltuner.website",
   "language": "en",
   "locales": [],
   "routes": [
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Free Online Vocal Tuner for Singers — See Every Note You Sing",
-      "description": "Sing into your mic and see the note, cents deviation and a pitch trace, right in your browser. Free, no sign-up, nothing you sing leaves your device.",
+      "title": "Free Online Vocal Tuner for Singers – Compare Two Takes",
+      "description": "Sing a line into your mic, then sing it again. Overlay both pitch traces in your browser to see where you went sharp or flat. No sign-up or download.",
       "index": true,
       "canonical": "/",
       "navLabel": "Vocal Tuner",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:a37c4e2afae8f7ec0bef7901f10a9e161e8ab7408b83ebeaeb3777691aaa8cf4",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-13"
+      "lastModified": "2026-12-18"
     },
     {
       "path": "/vocal-range-test/",
@@ -268,81 +268,96 @@
       "href": "/how-to-sing-in-tune/"
     }
   ],
-  "navGroups": [],
+  "navGroups": [
+    {
+      "label": "Guides",
+      "items": [
+        {
+          "label": "How to sing in tune",
+          "href": "/how-to-sing-in-tune/"
+        },
+        {
+          "label": "Range test",
+          "href": "/vocal-range-test/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-    "background": "#12312f",
-    "surface": "#1b4441",
-    "text": "#f3efe6",
-    "accent": "#f2b23e",
+    "background": "#f1f4f2",
+    "surface": "#ffffff",
+    "text": "#17211d",
+    "accent": "#b0145f",
     "font": "system-ui, sans-serif"
   },
   "visual": {
-    "layoutArchetype": "One container, tool-first: the first screen is a two-column",
-    "navigationModel": "Header with the wordmark left and three links plus one drawe",
-    "heroComposition": "Headline and one sentence on the left third; the tuner card",
-    "radiusFamily": "Soft 10px outer corners with 6px inner corners (nested: inne",
-    "buttonGeometry": "Filled rectangles, 44px minimum height, generous horizontal",
-    "surfaceTreatment": "Cards are one tone step up from the ground (surface fills, n",
-    "backgroundTexture": "None: the pine ground is flat; the trace strip's centre line",
-    "dataDisplay": "Every measurement sits on a drawn horizontal track with a ce",
-    "iconLanguage": "Small drawn marks from the tuner's world: tick scales, a nee",
+    "layoutArchetype": "One white tool stage centred on a porcelain ground; supporti",
+    "navigationModel": "One-row header: ladder mark and wordmark left, Tuner / Range",
+    "heroComposition": "Compact h1 line, then the tool card as the whole first scree",
+    "radiusFamily": "14px on cards and the tool deck, 9px on controls and inner e",
+    "buttonGeometry": "Filled flat rectangles, 48px minimum height, the accent fill",
+    "surfaceTreatment": "White fills one step up from the porcelain ground, single 1p",
+    "backgroundTexture": "None: the ground is flat porcelain; the only drawn texture i",
+    "dataDisplay": "The note ladder is the data display: note names as rungs, ce",
+    "iconLanguage": "Thin drawn marks from the tuner's world: noteheads, cent tic",
     "sectionSequence": [
-      "hero-tuner-card",
-      "how-to-use-it",
+      "tool",
+      "how-to-use",
       "how-it-works",
-      "what-it-does-not-do",
-      "closing-action-back-to-the-tool"
+      "limits-and-privacy",
+      "back-to-the-tool"
     ],
     "density": "comfortable",
     "motion": "subtle",
     "motionMotifs": [
-      "The cents needle eases to each new reading in 120ms and rest",
-      "Trace markings appear in place as the phrase is drawn, no pa",
-      "Nothing loops; a live meter breathes only while the mic is o"
+      "the trace draws left to right while recording",
+      "the readout needle eases to each new cent value (200ms ease-",
+      "playback cursor glides along the curve; all rest instantly u"
     ],
-    "typeScale": 1.4,
+    "typeScale": 1.5,
     "headingWeight": 600,
     "headingCase": "none",
-    "contentMeasure": 78,
-    "maxWidth": 1180,
+    "contentMeasure": 72,
+    "maxWidth": 1160,
     "colors": {
-      "background": "#12312f",
-      "surface": "#1b4441",
-      "text": "#f3efe6",
-      "accent": "#f2b23e",
-      "secondary": "#a9c6bf",
+      "background": "#f1f4f2",
+      "surface": "#ffffff",
+      "text": "#17211d",
+      "accent": "#b0145f",
+      "secondary": "#1b7f4b",
       "gradient": {
         "angle": 165,
-        "from": "#2d4031",
-        "to": "#555834"
+        "from": "#e9d9e0",
+        "to": "#deb1c6"
       },
-      "font": "'Karla', 'Segoe UI', sans-serif",
-      "headingFont": "'Outfit', 'Karla', sans-serif"
+      "font": "'Public Sans', 'Segoe UI', system-ui, sans-serif",
+      "headingFont": "'Sora', 'Avenir Next', 'Segoe UI', sans-serif"
     },
     "variantDefaults": {
-      "hero": "Headline plus one lead sentence, no badge row, no second par"
+      "hero": "One compact title line only — no badge row, no second paragr",
+      "primaryButton": "Accent fill, white 600-weight label; not-ready keeps the sam"
     },
-    "aestheticDirection": "practice-room dusk",
+    "aestheticDirection": "practice-room note ladder",
     "customDialect": {
       "space": {
-        "related": 1,
+        "related": 0.9,
         "group": 1.1,
-        "section": 1.15
+        "section": 1.2
       },
       "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.05,
+      "displayFloorBoost": 1,
       "textureOpacity": 0,
       "motion": {
-        "duration": 0.6,
-        "distance": 0.8,
+        "duration": 1,
+        "distance": 1,
         "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Was that note flat or sharp?",
-      "lede": "Sing into your mic and see the note, the cents you are off, and a trace of the whole phrase — nothing leaves your device."
+      "headline": "See the note you actually sang.",
+      "lede": "Sing into your microphone and watch your pitch live — note, cents and trace — free in your browser, nothing uploaded."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -355,20 +370,15 @@
           "type": "nav"
         },
         {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "headline and one sentence only; no badge row, no second para",
-                  "emphasis": "lead"
-                }
-              ]
-            }
-          ]
+          "type": "hero",
+          "variant": "one compact title line reading as the tool's name, nothing e",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "note-ladder deck: a huge live note readout sitting on a full",
+          "capability": "vocal-pitch-tuner",
+          "motion": "the trace draws left to right as it records; the readout's n"
         },
         {
           "type": "row",
@@ -378,64 +388,35 @@
               "span": 7,
               "children": [
                 {
-                  "type": "tool",
-                  "variant": "the tuner card: mic level bar, large note readout with an ho",
-                  "capability": "live-tuner",
-                  "motion": "the needle and trace update continuously while the mic is li"
+                  "type": "steps",
+                  "variant": "plain numbered walk at text size",
+                  "source": "how-to-use"
                 }
               ]
             },
             {
-              "type": "group",
-              "span": 5,
+              "type": "aside",
+              "span": 4,
               "sticky": true,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "tool",
-                  "variant": "the phrase loop: Record phrase / Stop controls and the marke",
-                  "label": "Record a phrase",
-                  "capability": "phrase-tracer"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "variant": "the copy's four steps as a numbered walk, one column of quie",
-          "source": "how-to-use"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "three facts as surface-tone panels, each with its own small",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
               "children": [
                 {
                   "type": "prose",
-                  "variant": "the honest-limits list, quiet emphasis",
-                  "source": "limits"
+                  "variant": "quiet explainer beside the steps",
+                  "source": "how-it-works"
                 }
               ]
             }
           ]
         },
         {
+          "type": "prose",
+          "variant": "honest-limits list, quiet emphasis",
+          "source": "limits"
+        },
+        {
           "type": "actions",
-          "variant": "the one closing action, the tool's own verb, linking back to"
+          "variant": "one closing action in the tool's own verb, linking to #tool",
+          "source": "start"
         },
         {
           "type": "footer"
@@ -452,46 +433,56 @@
             "type": "nav"
           },
           {
+            "type": "hero",
+            "variant": "one compact title line reading as this page's tool",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "same note-ladder deck preset for the range sweep: live ladde",
+            "capability": "vocal-pitch-tuner",
+            "motion": "the detected range braces widen to wrap the sung extremes"
+          },
+          {
             "type": "row",
             "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
               {
                 "type": "group",
                 "span": 7,
                 "children": [
                   {
-                    "type": "tool",
-                    "variant": "the same tuner card preset for the range test: the readout a",
-                    "label": "Find my range",
-                    "capability": "live-tuner"
+                    "type": "steps",
+                    "variant": "plain numbered walk",
+                    "source": "how-to-use"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "how-it-works"
                   }
                 ]
               }
             ]
           },
           {
-            "type": "steps",
-            "variant": "the test's four steps, same step treatment as the home",
-            "source": "how-to-use"
-          },
-          {
-            "type": "cards",
-            "variant": "three surface-tone panels, same treatment as the home's",
-            "source": "how-it-works"
+            "type": "prose",
+            "variant": "what to do with the range, with a link into the tuner",
+            "source": "after-result"
           },
           {
             "type": "prose",
-            "variant": "limits list, quiet emphasis, closing link back to the test a",
             "source": "limits"
+          },
+          {
+            "type": "actions",
+            "variant": "one closing action in the tool's own verb, linking to this p",
+            "source": "start"
           },
           {
             "type": "footer"
@@ -499,7 +490,7 @@
         ]
       }
     },
-    "/contact/": {
+    "/how-to-sing-in-tune/": {
       "root": {
         "type": "shell",
         "children": [
@@ -507,40 +498,45 @@
             "type": "nav"
           },
           {
-            "type": "row",
+            "type": "hero",
+            "variant": "editorial guide title",
+            "emphasis": "lead"
+          },
+          {
+            "type": "stack",
             "children": [
               {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "hero",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "the four message kinds as a short list",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "prose",
-                    "variant": "quiet, honest close",
-                    "source": "cannot-help"
-                  }
-                ]
+                "type": "prose",
+                "variant": "reading column with the figure set inside it",
+                "source": "pitch-matching"
               },
               {
-                "type": "group",
-                "span": 6,
-                "sticky": true,
-                "collapse": "stack",
-                "children": [
-                  {
-                    "type": "prose",
-                    "variant": "reply-time note under the form",
-                    "source": "what-to-expect"
-                  }
-                ]
+                "type": "media",
+                "variant": "column-width flat illustration of the practice moment with a",
+                "source": "pitch-matching"
+              },
+              {
+                "type": "prose",
+                "source": "scales-and-intervals"
+              },
+              {
+                "type": "prose",
+                "variant": "causes set as a short labelled list",
+                "source": "common-causes"
+              },
+              {
+                "type": "steps",
+                "variant": "daily routine as numbered steps",
+                "source": "practice-routine"
+              },
+              {
+                "type": "faq",
+                "source": "faq"
+              },
+              {
+                "type": "actions",
+                "variant": "one action into the tuner, in the tool's own verb",
+                "source": "practice-routine"
               }
             ]
           },
@@ -559,24 +555,252 @@
           },
           {
             "type": "hero",
-            "variant": "one-line headline with the billing toggle beside it, no pros",
+            "variant": "one-line pricing headline leading with the outcome",
             "emphasis": "lead"
           },
           {
-            "type": "cards",
-            "variant": "Free, Practice monthly and Practice yearly side by side; Pra",
-            "source": "plans"
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Free and Practice cards side by side, Practice highlighted w",
+                    "source": "plans"
+                  }
+                ]
+              },
+              {
+                "type": "aside",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "short verified trust note under the plans",
+                    "source": "trust"
+                  }
+                ]
+              }
+            ]
           },
           {
             "type": "table",
-            "variant": "the copy's comparison table, the Practice yearly column tint",
-            "source": "plans",
+            "variant": "comparison table, the Practice column tinted",
+            "source": "free-vs-premium",
             "mobilePresentation": "cards"
           },
           {
-            "type": "faq",
-            "variant": "collapsed billing questions",
-            "source": "billing-faq"
+            "type": "prose",
+            "source": "why-paid"
+          },
+          {
+            "type": "actions",
+            "variant": "one action to the recommended plan's checkout",
+            "source": "plans"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-to-write",
+                "span": 6
+              },
+              {
+                "type": "stack",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cannot-help"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "how-we-reply"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "audio"
+              },
+              {
+                "type": "prose",
+                "source": "messages"
+              },
+              {
+                "type": "prose",
+                "source": "cookies"
+              },
+              {
+                "type": "prose",
+                "source": "accounts-payments"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "using-the-site"
+              },
+              {
+                "type": "prose",
+                "source": "premium-and-billing"
+              },
+              {
+                "type": "prose",
+                "source": "your-recordings"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "no-affiliation"
+              },
+              {
+                "type": "prose",
+                "source": "changes-and-contact"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-store"
+              },
+              {
+                "type": "prose",
+                "source": "managing"
+              },
+              {
+                "type": "prose",
+                "source": "questions"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "plans"
+              },
+              {
+                "type": "prose",
+                "source": "cancel"
+              },
+              {
+                "type": "prose",
+                "source": "refunds"
+              },
+              {
+                "type": "prose",
+                "source": "terms"
+              }
+            ]
           },
           {
             "type": "footer"
@@ -592,20 +816,15 @@
             "type": "nav"
           },
           {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "hero",
-                    "variant": "headline and one sentence only; no badge row, no second para",
-                    "emphasis": "lead"
-                  }
-                ]
-              }
-            ]
+            "type": "hero",
+            "variant": "one compact title line reading as the tool's name, nothing e",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "note-ladder deck: a huge live note readout sitting on a full",
+            "capability": "vocal-pitch-tuner",
+            "motion": "the trace draws left to right as it records; the readout's n"
           },
           {
             "type": "row",
@@ -615,64 +834,35 @@
                 "span": 7,
                 "children": [
                   {
-                    "type": "tool",
-                    "variant": "the tuner card: mic level bar, large note readout with an ho",
-                    "capability": "live-tuner",
-                    "motion": "the needle and trace update continuously while the mic is li"
+                    "type": "steps",
+                    "variant": "plain numbered walk at text size",
+                    "source": "how-to-use"
                   }
                 ]
               },
               {
-                "type": "group",
-                "span": 5,
+                "type": "aside",
+                "span": 4,
                 "sticky": true,
-                "collapse": "stack",
-                "children": [
-                  {
-                    "type": "tool",
-                    "variant": "the phrase loop: Record phrase / Stop controls and the marke",
-                    "label": "Record a phrase",
-                    "capability": "phrase-tracer"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "steps",
-            "variant": "the copy's four steps as a numbered walk, one column of quie",
-            "source": "how-to-use"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "three facts as surface-tone panels, each with its own small",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
                 "children": [
                   {
                     "type": "prose",
-                    "variant": "the honest-limits list, quiet emphasis",
-                    "source": "limits"
+                    "variant": "quiet explainer beside the steps",
+                    "source": "how-it-works"
                   }
                 ]
               }
             ]
           },
           {
+            "type": "prose",
+            "variant": "honest-limits list, quiet emphasis",
+            "source": "limits"
+          },
+          {
             "type": "actions",
-            "variant": "the one closing action, the tool's own verb, linking back to"
+            "variant": "one closing action in the tool's own verb, linking to #tool",
+            "source": "start"
           },
           {
             "type": "footer"
@@ -684,116 +874,123 @@
   "capabilities": [],
   "toolSpecs": [
     {
-      "id": "live-tuner",
-      "title": "Live vocal tuner",
+      "id": "vocal-pitch-tuner",
+      "title": "Vocal Tuner",
       "jtbd": "Detect the pitch of the visitor's live singing from the microphone in real time and show the note name, the cents deviation from it and a mic level indicator, entirely on the device.",
-      "inputs": [
+      "inputs": [],
+      "output": {
+        "label": "Live pitch readout",
+        "description": "Note name (e.g. A4), cents deviation on the note ladder, mic level meter; while recording, the phrase trace canvas with flat/sharp note marks, take length, in-tune percentage and detected range; per-t"
+      },
+      "acceptance": [
         {
-          "id": "mic",
-          "kind": "select",
-          "label": "Microphone",
-          "help": "Chosen once when the browser asks; the tuner reads the voice only while Start microphone is live.",
-          "required": true,
-          "options": [
+          "id": "idle-to-listening",
+          "given": {},
+          "expect": [],
+          "actions": [
             {
-              "value": "default",
-              "label": "Default microphone"
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 1200
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-tool]",
+              "attr": "data-state",
+              "equals": "listening"
+            },
+            {
+              "do": "assert-count",
+              "target": "[data-mic-meter]",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "id": "record-draws-trace",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait",
+              "ms": 800
+            },
+            {
+              "do": "click",
+              "target": "[data-role=record]"
+            },
+            {
+              "do": "wait",
+              "ms": 2500
+            },
+            {
+              "do": "click",
+              "target": "[data-role=stop]"
+            },
+            {
+              "do": "expect-canvas-change"
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-result-summary]",
+              "contains": "in tune"
+            }
+          ]
+        },
+        {
+          "id": "playback-toggles",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-role=play]"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-role=play]",
+              "attr": "aria-label",
+              "value": "Pause",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-role=play]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-role=play]",
+              "attr": "aria-label",
+              "equals": "Play"
             }
           ]
         }
       ],
-      "output": {
-        "label": "Live readout",
-        "description": "A large note name (e.g. A4), the cents deviation from -50 to +50 beside a track with a centre line, and a mic level bar; the readout sits at a quiet dash until the microphone is granted."
-      },
-      "acceptance": [
-        {
-          "id": "live-reading",
-          "given": {
-            "mic": "default"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "cents"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 3000
-            }
-          ],
-          "expectedState": "success"
-        }
-      ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Pitch detection runs on the visitor's device with the Web Audio API; no audio or pitch data is uploaded."
+      "privacyNote": "Audio is held only in the visitor's own browser memory while the page is open; Premium download and cloud history are explicitly requested by the signed-in member"
     },
     {
-      "id": "phrase-tracer",
-      "title": "Phrase trace",
+      "id": "phrase-trace-recorder",
+      "title": "Phrase trace and two-take comparison",
       "jtbd": "Record a sung phrase on the device and draw its pitch trace afterwards, marking each note that was flat or sharp, with no audio or trace leaving the device.",
-      "inputs": [
-        {
-          "id": "phrase",
-          "kind": "text",
-          "label": "Recording",
-          "placeholder": "Sing after pressing Record phrase",
-          "required": true
-        }
-      ],
+      "inputs": [],
       "output": {
-        "label": "Pitch trace",
-        "description": "A drawn line of the phrase's pitch estimates across the strip, with each note that came out flat or sharp marked below or above the centre line; a legend row labels Flat and Sharp marks, and a silent"
+        "label": "Phrase trace with flat/sharp marks",
+        "description": "A pitch-over-time curve on the note ladder; flat notes in one mark colour, sharp in another; take duration, in-tune share and range; two-take overlay of the same phrase with per-take playback and a sy"
       },
       "acceptance": [
         {
-          "id": "record-before-mic",
-          "given": {
-            "phrase": ""
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Start microphone"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "Record phrase"
-            },
-            {
-              "do": "wait",
-              "ms": 600
-            }
-          ],
-          "expectedState": "error"
-        },
-        {
-          "id": "trace-drawn",
-          "given": {
-            "phrase": "a sung phrase recorded live from the microphone"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Flat"
-            },
-            {
-              "kind": "contains",
-              "value": "Sharp"
-            }
-          ],
+          "id": "trace-legend",
+          "given": {},
+          "expect": [],
           "actions": [
             {
               "do": "click",
@@ -805,27 +1002,58 @@
             },
             {
               "do": "click",
-              "target": "Record phrase"
+              "target": "[data-role=record]"
             },
             {
               "do": "wait",
-              "ms": 2000
+              "ms": 2500
             },
             {
               "do": "click",
-              "target": "Stop"
+              "target": "[data-role=stop]"
             },
             {
-              "do": "wait",
-              "ms": 800
+              "do": "assert-text",
+              "target": "[data-trace-legend]",
+              "contains": "flat"
+            },
+            {
+              "do": "expect-canvas-change"
             }
-          ],
-          "expectedState": "success"
+          ]
+        },
+        {
+          "id": "seek-plays-from-point",
+          "given": {},
+          "expect": [],
+          "actions": [
+            {
+              "do": "click",
+              "target": "[data-role=play]"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-role=play]",
+              "attr": "aria-label",
+              "value": "Pause",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "click",
+              "target": "[data-trace-canvas]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-role=cursor]",
+              "attr": "data-seeking",
+              "equals": "true"
+            }
+          ]
         }
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "The recording and its trace stay in the visitor's browser; nothing is uploaded unless the visitor saves a session to their account."
+      "privacyNote": "Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history"
     }
   ],
   "runtimeRequirements": {
@@ -846,7 +1074,61 @@
   "demandSelectionHash": "acda984371ae41c425194b9bd75a02ce495cdbf2ca1727d227311ec13f8f23b3",
   "assetPlan": [
     {
-      "path": "/images/entities/price-row.svg",
+      "path": "/images/entities/downloadable-recordings-per-month.svg",
+      "subject": "Downloadable recordings per month",
+      "purpose": "",
+      "alt": "Downloadable recordings per month",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Downloadable recordings per month",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/saved-practice-sessions.svg",
+      "subject": "Saved practice sessions",
+      "purpose": "",
+      "alt": "Saved practice sessions",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Saved practice sessions",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/devices-your-practice-syncs-to.svg",
+      "subject": "Devices your practice syncs to",
+      "purpose": "",
+      "alt": "Devices your practice syncs to",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Devices your practice syncs to",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
       "subject": "Price",
       "purpose": "",
       "alt": "Price",
@@ -858,62 +1140,26 @@
       "role": "entity-icon",
       "route": null,
       "sectionId": null,
-      "recordKey": "price-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/sessions-row.svg",
-      "subject": "Saved sessions per month",
-      "purpose": "",
-      "alt": "Saved sessions per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "sessions-row",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/usage-row.svg",
-      "subject": "Usage per month",
-      "purpose": "",
-      "alt": "Usage per month",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "usage-row",
+      "recordKey": "Price",
       "generatedSvg": null,
       "generationPrompt": null,
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#12312F;--surface:#1B4441;--surface-2:#245550;--text:#F3EFE6;--text-quiet:#A9C6BF;--accent:#F2B23E;--accent-ink:#12312F;--flat:#7FB3A8;--sharp:#F2B23E;--radius:10px;--radius-inner:6px;--container:1180px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:96px}html{background:var(--background);color:var(--text);font-family:Karla,'Segoe UI',sans-serif;font-size:17px;line-height:1.6}body{margin:0}h1,h2,h3{font-family:Outfit,Karla,sans-serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;text-wrap:balance}h1{font-size:clamp(2.2rem,4vw,3.4rem)}h2{font-size:1.8rem}h3{font-size:1.2rem}.lead{font-size:1.15rem;color:var(--text-quiet);text-wrap:pretty}p,li,figcaption{text-wrap:pretty}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-4)}section+section{margin-top:var(--space-6)}::selection{background:var(--accent);color:var(--accent-ink)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:var(--radius);font-family:Outfit,sans-serif;font-weight:600;font-size:1rem;cursor:pointer}.btn-primary{background:var(--accent);color:var(--accent-ink);border:none}.btn-primary:hover{background:#F6C06A}.btn-primary:active{background:#E0A22E}.btn-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--text);border:2px solid var(--surface-2)}.btn-secondary:hover{border-color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{background:var(--surface-2);color:var(--text);border:1px solid #3A6B64;border-radius:var(--radius-inner);padding:12px;font:inherit}input:hover,select:hover,textarea:hover{border-color:var(--accent)}.trace-strip{position:relative;background:var(--surface-2);border-radius:var(--radius-inner);min-height:120px}.trace-strip .centre-line{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--flat)}.needle{transition:left .12s linear}@media(prefers-reduced-motion:reduce){.needle,.trace-strip *{transition:none!important;animation:none!important}}",
+  "recipeCss": ":root{--background:#F1F4F2;--surface:#FFFFFF;--surface-alt:#E4EAE6;--text:#17211D;--text-soft:#45544D;--accent:#B0145F;--accent-deep:#8C0E4B;--on-accent:#FFFFFF;--in-tune:#1B7F4B;--off-pitch:#B93A1B;--line:#C9D4CE;--radius:14px;--radius-inner:9px;--focus-ring:0 0 0 3px rgba(176,20,95,.35)}body{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6}h1,h2,h3{font-family:'Sora','Public Sans',sans-serif;font-weight:600;letter-spacing:-0.01em}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-inner)}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-inner);font-weight:600}.ss-primary[aria-disabled=true]{opacity:.55}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{background:#70093A}.ladder{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
-      "live-tuner",
-      "phrase-tracer"
+      "vocal-pitch-tuner",
+      "phrase-trace-recorder"
     ],
     "authE2E": false,
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
   "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap"
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
   ],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
@@ -965,13 +1211,12 @@
       ]
     }
   ],
-  "footerNote": "An independent site run by its owner, not affiliated with any vocal-training software brand. Nothing you sing leaves your device; the tuner is not vocal or medical advice.",
+  "footerNote": "Vocal Tuner is an independent site run by its owner and is not affiliated with any tuning software or training company. Your singing is processed on your own device and is not uploaded unless you choose to keep or download a take with Practice.",
   "contactEmail": "hello@vocaltuner.website",
   "attribution": false,
   "freeFirstLaunch": {
-    "reason": "no_domain",
+    "reason": "accounts_missing",
     "deferred": [
-      "own_domain",
       "google_sign_in",
       "payment_platform"
     ]

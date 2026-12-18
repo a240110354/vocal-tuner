@@ -1,25 +1,44 @@
 {
   "title": "Cookie Policy — Vocal Tuner",
-  "description": "Cookie Policy for Vocal Tuner: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Vocal Tuner. Practices change only after this page is updated.",
+  "description": "How Vocal Tuner uses cookies and on-device storage. Essential cookies only, your recordings stay on your own device, and how to clear them.",
+  "h1": "Cookie policy for Vocal Tuner",
+  "heroText": "",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-store",
+      "title": "What this site stores",
+      "body": "Vocal Tuner runs its pitch detection in your browser. When you sing into the microphone, the note names, cents deviation and the pitch trace of each take are held in your own browser's storage on your own device. Nothing about your voice is uploaded to a server.",
+      "items": [
+        {
+          "title": "Essential site cookies",
+          "body": "A small number of first-party cookies keep the site working: remembering your language choice and, if you sign in to the paid plan, keeping you signed in. These cannot be switched off without breaking the site."
+        },
+        {
+          "title": "On-device recording storage",
+          "body": "Your recorded takes and their pitch traces live in your browser's local storage. Clearing your browser data for this site deletes them permanently, so download a take you want to keep first."
+        },
+        {
+          "title": "No advertising cookies",
+          "body": "We set no advertising or cross-site tracking cookies and read none. For everything else we do with data, see the [privacy policy](/privacy/) and our [terms of service](/terms/)."
+        }
+      ]
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "managing",
+      "title": "Managing cookies and stored takes",
+      "body": "Every browser lets you block or delete cookies in its settings. To remove your saved recordings, clear site data for vocaltuner.website, or use the delete control in the tool itself where one is shown."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If anything here is unclear, [write to us through the form on our contact page](/contact/). Tell us which browser and device you use so we can answer precisely. For how we handle the account data of paid subscribers, see our [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-10"
+    "name": "Cookie Policy — Vocal Tuner",
+    "url": "https://vocaltuner.website/cookies/"
   }
 }

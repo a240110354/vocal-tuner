@@ -4,8 +4,8 @@
   "description": "Sing a note and see instantly whether you are in tune. A free vocal tuner in your browser: live pitch, cents deviation and a phrase trace. Nothing is uploaded.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#12312f",
-  "theme_color": "#12312f",
+  "background_color": "#f1f4f2",
+  "theme_color": "#f1f4f2",
   "icons": [
     {
       "src": "/favicon.svg",

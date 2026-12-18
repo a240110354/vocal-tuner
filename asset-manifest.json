@@ -1,8 +1,9 @@
 {
   "available": [
-    "/images/entities/price-row.svg",
-    "/images/entities/sessions-row.svg",
-    "/images/entities/usage-row.svg"
+    "/images/entities/downloadable-recordings-per-month.svg",
+    "/images/entities/saved-practice-sessions.svg",
+    "/images/entities/devices-your-practice-syncs-to.svg",
+    "/images/entities/price.svg"
   ],
   "missing": []
 }
