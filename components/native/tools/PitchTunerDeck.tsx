@@ -890,11 +890,11 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                       <span aria-hidden="true" className="play-glyph">{playing ? "❚❚" : "▶"}</span>
                       {playing ? t.pauseWord : t.playWord}
                     </button>
-                    <button type="button" className="btn btn-secondary" data-shipsite-export onClick={() => downloadTake(activeTake)}>
+                    <button type="button" className="btn btn-secondary" data-shipsite-export="wav" onClick={() => downloadTake(activeTake)}>
                       {t.downloadAudio}
                     </button>
                     {variant === "range" ? (
-                      <button type="button" className="btn btn-secondary" data-shipsite-export onClick={downloadText}>
+                      <button type="button" className="btn btn-secondary" data-shipsite-export="txt" onClick={downloadText}>
                         {t.rangeDownload}
                       </button>
                     ) : null}
