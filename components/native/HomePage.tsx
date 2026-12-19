@@ -55,7 +55,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
-          <div className="tool-shell">
+          <div className="tool-shell" id="start">
             <PitchTunerDeck strings={t} variant="tuner" />
           </div>
         </HeroTool>
@@ -154,7 +154,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </p>
         ) : null}
         <Closing
-          id="closing"
+          id="start"
           title={c.ctas[0]?.label}
           line={c.description}
           action={<a className="btn btn-primary" href="#tool">{t.startMic}</a>}
