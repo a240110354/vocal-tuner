@@ -98,7 +98,7 @@ const primary = {
   seePlans: "See plans",
   unsteadyWord: "unsteady",
   semitonesWord: "semitones",
-  privacyNote: "Recording stays in your browser — never uploaded, gone when you clear it. Downloading a take is Premium's to keep.",
+  privacyNote: "Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history. Downloading a take is Premium's to keep.",
   replayNow: "Replaying",
   premiumOfferButton: "Get Premium — $6/month",
   premiumOfferTerms: "Renews at $6/month · cancel anytime.",

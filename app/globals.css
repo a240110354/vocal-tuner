@@ -1192,6 +1192,16 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
+/* While a take is being recorded the quiet link says so by its colour and
+   label, never by a second solid button beside the primary. */
+.deck [data-role="stop"].link-quiet {
+  color: var(--tune-off);
+}
+
+.deck [data-role="stop"].link-quiet:hover {
+  color: #9c3114;
+}
+
 .range-item {
   display: inline-flex;
   align-items: baseline;

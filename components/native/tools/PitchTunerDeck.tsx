@@ -806,15 +806,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
             >
               {micPressed ? t.stopMic : t.startMic}
             </button>
-            <button
-              type="button"
-              className="btn btn-record"
-              data-role={recording ? "stop" : "record"}
-              
-              onClick={() => (recording ? endRecording() : void beginRecording())}
-            >
-              {recordLabel}
-            </button>
           </div>
           {recording ? (
             <p className="recording-line" role="status">
@@ -960,7 +951,15 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       <div className="deck-foot">
         <button
           type="button"
-          className="btn btn-secondary"
+          className="link-quiet"
+          data-role={recording ? "stop" : "record"}
+          onClick={() => (recording ? endRecording() : void beginRecording())}
+        >
+          {recordLabel}
+        </button>
+        <button
+          type="button"
+          className="link-quiet"
           data-shipsite-example
           aria-pressed={busyExample || undefined}
           onClick={() => (busyExample ? stopSources() : void startExample(false))}

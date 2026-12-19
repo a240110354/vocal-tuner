@@ -160,7 +160,7 @@
         },
         {
           "title": "How the browser hears your pitch",
-          "body": "When you press start, the page asks your browser for microphone access. The sound is analysed by a [pitch detection algorithm](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) right on your device — your audio is never uploaded or stored. Because there is nothing to install, you can run a check at the start of every practice session rather than treating it as a special occasion."
+          "body": "When you press start, the page asks your browser for microphone access. The sound is analysed by a [pitch detection algorithm](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) right on your device. Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history. Because there is nothing to install, you can run a check at the start of every practice session rather than treating it as a special occasion."
         },
         {
           "title": "Where a tuner stops",
