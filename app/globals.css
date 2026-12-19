@@ -898,6 +898,15 @@ a:focus-visible {
   flex: 1;
 }
 
+/* Secondary actions and their hints live below the tool card, so the first
+   screen carries only the inputs that matter. */
+.deck-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-related) var(--space-group);
+}
+
 .trace-title {
   margin: 0;
   font-family: var(--font-display);
