@@ -154,7 +154,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </p>
         ) : null}
         <Closing
-          id="closing"
+          id="start"
           title={c.ctas[0]?.label}
           line={c.description}
           action={<a className="btn btn-primary" href="#tool">{t.startMic}</a>}
