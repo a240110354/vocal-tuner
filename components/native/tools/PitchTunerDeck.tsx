@@ -423,9 +423,23 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
 
   const startExample = useCallback(async (auto: boolean, denied = false): Promise<boolean> => {
     try {
-      const ctx = audioCtxRef.current;
-      const an = analyserRef.current;
-      if (!ctx || !an) throw new Error("no audio");
+      // The example must work cold, before any microphone session: build the
+      // same audio graph "Start microphone" builds.
+      const ctx = audioCtxRef.current ?? new AudioContext();
+      audioCtxRef.current = ctx;
+      if (ctx.state === "suspended") void ctx.resume();
+      let an = analyserRef.current;
+      if (!an) {
+        an = ctx.createAnalyser();
+        an.fftSize = 2048;
+        an.smoothingTimeConstant = 0.2;
+        an.connect(ctx.destination);
+        const dest = ctx.createMediaStreamDestination();
+        an.connect(dest);
+        destRef.current = dest;
+        bufRef.current = new Float32Array(an.fftSize);
+        analyserRef.current = an;
+      }
       const src = await playExampleThrough(ctx, an, { audible: false });
       exampleRef.current = src;
       setSourceMode("example");
@@ -801,24 +815,10 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
             >
               {recordLabel}
             </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              data-shipsite-example
-              aria-pressed={busyExample || undefined}
-              onClick={() => (busyExample ? stopSources() : void startExample(false))}
-            >
-              {busyExample ? t.stopExample : t.tryExample}
-            </button>
           </div>
           {recording ? (
             <p className="recording-line" role="status">
               {t.recordingHint} {fmtTime(elapsed)} · {t.recCapHint}
-            </p>
-          ) : null}
-          {sourceMode === "example" && phase === "listening" ? (
-            <p className="tool-hint example-note" data-shipsite-example-credit>
-              {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
             </p>
           ) : null}
           {phase === "error" ? (
@@ -826,7 +826,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
               {errorReason === "denied" ? t.micDenied : t.micFailed}
             </p>
           ) : null}
-          {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
         </section>
 
         <section
@@ -957,6 +956,23 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
             </div>
           ) : null}
         </section>
+      </div>
+      <div className="deck-foot">
+        <button
+          type="button"
+          className="btn btn-secondary"
+          data-shipsite-example
+          aria-pressed={busyExample || undefined}
+          onClick={() => (busyExample ? stopSources() : void startExample(false))}
+        >
+          {busyExample ? t.stopExample : t.tryExample}
+        </button>
+        {sourceMode === "example" && phase === "listening" ? (
+          <p className="tool-hint example-note" data-shipsite-example-credit>
+            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
+          </p>
+        ) : null}
+        {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
       </div>
       <audio ref={audioRef} className="deck-audio" preload="auto" aria-hidden="true" tabIndex={-1}
         onPlay={() => { playingRef.current = true; setPlaying(true); runCursor(); }}
