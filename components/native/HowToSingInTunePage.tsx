@@ -14,7 +14,7 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
     description: string;
     heroText: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
-    sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }> }>;
+    sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }>; table?: { caption?: string; columns: string[]; rows: string[][] } }>;
     faq?: Array<{ question: string; answer: string }>;
   };
   const t = uiStringsFor(config.language);
@@ -44,6 +44,27 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
                   </article>
                 ))}
               </Cards>
+            ) : null}
+            {s.table ? (
+              <figure className="plan-table">
+                <div className="table-wrap">
+                  <table>
+                    {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                    <thead>
+                      <tr>{s.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {s.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.map((cell, j) =>
+                            j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </figure>
             ) : null}
           </Section>
         ))}
