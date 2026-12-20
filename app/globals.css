@@ -822,14 +822,14 @@ a:focus-visible {
   display: grid;
   gap: 0;
   color: var(--text-muted);
-  line-height: 1.55;
+  line-height: 1.45;
 }
 .legal-list li {
   display: grid;
   grid-template-columns: minmax(11rem, max-content) minmax(0, 1fr);
   column-gap: 1.5rem;
   align-items: baseline;
-  padding: 0.7rem 0;
+  padding: 0.3rem 0;
   border-top: 1px solid var(--line);
 }
 .legal-list li:first-child {
@@ -846,6 +846,20 @@ a:focus-visible {
 }
 
 /* ---------- Contact ---------- */
+/* The "what to write about" list: each kind is its own point, so give the
+   items breathing room instead of stacking 2-line entries with no gap. */
+.contact-kinds {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: grid;
+  gap: 0.4em;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.contact-kinds strong {
+  color: var(--text);
+}
 .contact-form {
   display: grid;
   gap: 1rem;

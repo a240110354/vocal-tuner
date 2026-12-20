@@ -2,6 +2,7 @@
   "title": "Cookie Policy — Vocal Tuner",
   "description": "How Vocal Tuner uses cookies and on-device storage. Essential cookies only, your recordings stay on your own device, and how to clear them.",
   "h1": "Cookie policy for Vocal Tuner",
+  "lastUpdated": "2026-12-12",
   "heroText": "",
   "ctas": [],
   "sections": [
@@ -39,6 +40,7 @@
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy — Vocal Tuner",
-    "url": "https://vocaltuner.website/cookies/"
+    "url": "https://vocaltuner.website/cookies/",
+    "dateModified": "2026-12-12"
   }
 }
