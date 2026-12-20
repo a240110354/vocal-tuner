@@ -73,10 +73,11 @@ a {
 
 /* One reading measure site-wide: prose sat at the kit's 80ch (~960px) beside
    headings and containers on the kit's 880px lead, so stacked blocks' right
-   edges jumped. Pin the kit's measure to the lead width; every block that
+   edges jumped. Pin the kit's measure to the lead width, capped at a
+   readable 70ch line; every block that
    reads (flow prose, hero intro, FAQs, reading sections, the lines grid's
    content column, the legal page) takes its width from --ss-measure. */
-:root:root { --ss-measure: var(--ss-lead); }
+:root:root { --ss-measure: min(var(--ss-lead), 70ch); }
 
 .lead {
   color: var(--text-muted);
