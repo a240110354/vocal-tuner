@@ -916,12 +916,6 @@ a:focus-visible {
   align-items: stretch;
 }
 
-@media (min-width: 62rem) {
-  .deck-frame {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  }
-}
-
 .deck-tuner,
 .deck-trace {
   min-width: 0;
@@ -1050,12 +1044,91 @@ a:focus-visible {
   margin-right: 2px;
 }
 
-.share-btn {
-  min-height: 40px;
-  padding: 6px 14px;
+.btn.share-btn {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  min-width: 36px;
+  padding: 0;
+  gap: 0;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   text-decoration: none;
+}
+
+.btn.share-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.btn.share-btn:hover {
+  border-color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
+}
+
+.btn.share-btn:active {
+  background: color-mix(in srgb, var(--text) 12%, var(--surface));
+}
+
+.share-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 40px);
+  background: rgb(0 0 0 / 0.55);
+}
+
+.share-modal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  padding: clamp(16px, 2.4vw, 24px);
+  width: min(680px, 100%);
+  max-height: min(88vh, 720px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-related);
+}
+
+.share-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-related);
+}
+
+.share-modal-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.share-modal-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+
+.share-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .btn-play {

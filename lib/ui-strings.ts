@@ -112,6 +112,12 @@ const primary = {
   premiumOfferButton: "Get Premium — $6/month",
   premiumOfferTerms: "Renews at $6/month · cancel anytime.",
   clearTakes: "Clear recordings",
+  shareModalTitle: "Share your take",
+  shareModalHint: "Your result is drawn into this card automatically — share it in one tap.",
+  shareModalImage: "Share card: your pitch trace with in-tune, flat and sharp notes marked, and your take's stats",
+  shareSaveImage: "Save image",
+  shareClose: "Close share window",
+  shareDeviceUnsupported: "Direct sharing is not available in this browser — the card was saved for you; attach it in the window that opened.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

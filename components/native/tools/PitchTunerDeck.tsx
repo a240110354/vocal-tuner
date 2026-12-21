@@ -22,6 +22,8 @@ import { clearLastTake, loadLastTake, saveLastTake, type StoredTake } from "@/li
 import { useAccount } from "@/components/AccountArea";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { track } from "@/lib/shipsite-events";
+import { takeShareCardBlob, type TakeShareData } from "@/lib/share-card";
+import { ShareIcon } from "./share-brand-icons";
 
 const GAUGE_SPAN = 24; // two octaves
 const BLACK_PCS = new Set([1, 3, 6, 8, 10]);
@@ -125,6 +127,11 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const [restored, setRestored] = useState(false);
   const [gate, setGate] = useState(false);
   const [salesReady, setSalesReady] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [sharePreview, setSharePreview] = useState<string | null>(null);
+  const [shareFellBack, setShareFellBack] = useState(false);
+  const shareBlobRef = useRef<Blob | null>(null);
+  const shareUrlRef = useRef<string | null>(null);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -720,6 +727,71 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       .catch(() => undefined);
   };
 
+  const openShare = () => {
+    const take = activeTake;
+    if (!take) return;
+    const data = {
+      slot: take.slot,
+      points: take.points.map((p) => ({ t: p.t, mf: p.mf, cents: p.cents })),
+      inTunePct: take.inTunePct,
+      duration: take.duration,
+      lowest: take.lowest,
+      highest: take.highest,
+    };
+    const labels = {
+      title: t.lastTakeTitle,
+      summary: summaryLine,
+      inTune: t.legendInTune,
+      flat: t.legendFlat,
+      sharp: t.legendSharp,
+      site: SITE_URL.replace(/\/$/, ""),
+      noteName: (midi: number) => midiName(midi),
+    };
+    void takeShareCardBlob(data, labels).then((blob) => {
+      if (!blob) return;
+      shareBlobRef.current = blob;
+      if (shareUrlRef.current) URL.revokeObjectURL(shareUrlRef.current);
+      const url = URL.createObjectURL(blob);
+      shareUrlRef.current = url;
+      setShareFellBack(false);
+      setSharePreview(url);
+      setShareOpen(true);
+      track("share_open");
+    });
+  };
+
+  const quickShare = (platform: "x" | "facebook" | "whatsapp" | "reddit") => {
+    const blob = shareBlobRef.current;
+    const file = blob ? new File([blob], "vocaltuner-take.png", { type: "image/png" }) : null;
+    const payload = file ? { files: [file], text: shareTextFull } : { text: shareTextFull };
+    if (file && typeof navigator.canShare === "function" && navigator.canShare(payload)) {
+      void navigator.share(payload).catch(() => undefined);
+      return;
+    }
+    if (file) saveBlob(file, "vocaltuner-take.png");
+    setShareFellBack(true);
+    const intent =
+      platform === "x" ? shareX : platform === "facebook" ? shareFacebook : platform === "whatsapp" ? shareWhatsapp : shareReddit;
+    window.open(intent, "_blank", "noopener");
+    track("share_intent");
+  };
+
+  useEffect(() => {
+    if (!shareOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShareOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [shareOpen]);
+
+  useEffect(
+    () => () => {
+      if (shareUrlRef.current) URL.revokeObjectURL(shareUrlRef.current);
+    },
+    [],
+  );
+
   const downloadTake = (take: Take) => {
     if (premium) {
       takeToWav(take)
@@ -992,11 +1064,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                   </div>
                   <div className="share-row" role="group" aria-label={t.shareLabel}>
                     <span className="share-label">{t.shareTitle}</span>
-                    <a className="btn btn-secondary share-btn" data-shipsite-share="x" href={shareX} target="_blank" rel="noopener noreferrer">X</a>
-                    <a className="btn btn-secondary share-btn" data-shipsite-share="facebook" href={shareFacebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-                    <a className="btn btn-secondary share-btn" data-shipsite-share="whatsapp" href={shareWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                    <a className="btn btn-secondary share-btn" data-shipsite-share="reddit" href={shareReddit} target="_blank" rel="noopener noreferrer">Reddit</a>
-                    <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="copy" onClick={copyShareLink}>{copied ? t.shareCopied : t.shareCopy}</button>
+                    <div className="share-icons">
+                      <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="x" aria-label="X" onClick={openShare}><ShareIcon platform="x" /></button>
+                      <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="facebook" aria-label="Facebook" onClick={openShare}><ShareIcon platform="facebook" /></button>
+                      <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="whatsapp" aria-label="WhatsApp" onClick={openShare}><ShareIcon platform="whatsapp" /></button>
+                      <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="reddit" aria-label="Reddit" onClick={openShare}><ShareIcon platform="reddit" /></button>
+                      <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="copy" aria-label={copied ? t.shareCopied : t.shareCopy} onClick={openShare}><ShareIcon platform="copy" /></button>
+                    </div>
                   </div>
                   <div className="take-chips" role="group" aria-label={t.compareTitle}>
                     {(["A", "B"] as Slot[]).map((s) => (
@@ -1080,6 +1154,33 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         ) : null}
         {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
       </div>
+      {shareOpen && sharePreview ? (
+        <div
+          className="share-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.shareModalTitle}
+          onClick={(e) => { if (e.target === e.currentTarget) setShareOpen(false); }}
+        >
+          <div className="share-modal-card">
+            <div className="share-modal-head">
+              <p className="share-modal-title">{t.shareModalTitle}</p>
+              <button type="button" className="btn btn-secondary share-btn" aria-label={t.shareClose} onClick={() => setShareOpen(false)}>✕</button>
+            </div>
+            <p className="tool-hint">{t.shareModalHint}</p>
+            <img className="share-modal-img" src={sharePreview} alt={t.shareModalImage} />
+            <div className="share-modal-actions" role="group" aria-label={t.shareLabel}>
+              <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="x" aria-label="X" onClick={() => quickShare("x")}><ShareIcon platform="x" /></button>
+              <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="facebook" aria-label="Facebook" onClick={() => quickShare("facebook")}><ShareIcon platform="facebook" /></button>
+              <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="whatsapp" aria-label="WhatsApp" onClick={() => quickShare("whatsapp")}><ShareIcon platform="whatsapp" /></button>
+              <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="reddit" aria-label="Reddit" onClick={() => quickShare("reddit")}><ShareIcon platform="reddit" /></button>
+              <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="copy" aria-label={copied ? t.shareCopied : t.shareCopy} onClick={copyShareLink}><ShareIcon platform="copy" /></button>
+              <button type="button" className="btn btn-secondary share-save" onClick={() => { if (shareBlobRef.current) saveBlob(shareBlobRef.current, "vocaltuner-take.png"); }}>{t.shareSaveImage}</button>
+            </div>
+            {shareFellBack ? <p className="tool-hint" role="status">{t.shareDeviceUnsupported}</p> : null}
+          </div>
+        </div>
+      ) : null}
       <audio ref={audioRef} className="deck-audio" preload="auto" aria-hidden="true" tabIndex={-1}
         onPlay={() => { playingRef.current = true; setPlaying(true); runCursor(); }}
         onPause={() => { playingRef.current = false; setPlaying(false); cursorRef.current?.removeAttribute("data-seeking"); if (cursorRafRef.current) { cancelAnimationFrame(cursorRafRef.current); cursorRafRef.current = 0; } }}
