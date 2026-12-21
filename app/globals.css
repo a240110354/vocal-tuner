@@ -1020,6 +1020,44 @@ a:focus-visible {
   align-items: center;
 }
 
+.btn-lock {
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  color: var(--accent-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.trace-sub {
+  margin: -8px 0 0;
+  color: color-mix(in srgb, var(--text) 62%, transparent);
+  font-size: 0.875rem;
+}
+
+.share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-related);
+  align-items: center;
+}
+
+.share-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.share-btn {
+  min-height: 40px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .btn-play {
   background: var(--surface);
   color: var(--text);

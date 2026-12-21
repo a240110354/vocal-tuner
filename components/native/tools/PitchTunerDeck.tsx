@@ -47,6 +47,62 @@ const other = (s: Slot): Slot => (s === "A" ? "B" : "A");
 const extOf = (mime: string) => (mime.includes("mp4") ? "m4a" : "webm");
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
 
+const SITE_URL = "https://vocaltuner.website/";
+
+const saveBlob = (blob: Blob, name: string) => {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 5_000);
+};
+
+// The recorded blob is whatever the browser produced (usually WebM); the
+// Premium download is a true WAV, decoded and re-encoded on the device —
+// nothing is uploaded.
+const takeToWav = async (take: Take): Promise<Blob> => {
+  const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  const ctx = new Ctx();
+  try {
+    const buf = await ctx.decodeAudioData(await take.blob.arrayBuffer());
+    const chans = Math.min(buf.numberOfChannels, 2);
+    const frames = buf.length;
+    const bytes = 44 + frames * chans * 2;
+    const view = new DataView(new ArrayBuffer(bytes));
+    const w = (o: number, s: string) => {
+      for (let i = 0; i < s.length; i += 1) view.setUint8(o + i, s.charCodeAt(i));
+    };
+    w(0, "RIFF");
+    view.setUint32(4, bytes - 8, true);
+    w(8, "WAVE");
+    w(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, chans, true);
+    view.setUint32(24, buf.sampleRate, true);
+    view.setUint32(28, buf.sampleRate * chans * 2, true);
+    view.setUint16(32, chans * 2, true);
+    view.setUint16(34, 16, true);
+    w(36, "data");
+    view.setUint32(40, frames * chans * 2, true);
+    const data = Array.from({ length: chans }, (_, c) => buf.getChannelData(c));
+    let off = 44;
+    for (let i = 0; i < frames; i += 1) {
+      for (let c = 0; c < chans; c += 1) {
+        const s = Math.max(-1, Math.min(1, data[c][i]));
+        view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        off += 2;
+      }
+    }
+    return new Blob([view.buffer], { type: "audio/wav" });
+  } finally {
+    void ctx.close();
+  }
+};
+
 export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { strings: UiStrings; variant?: "tuner" | "range" }) {
   const account = useAccount();
   const signedIn = account.status === "signed-in";
@@ -54,6 +110,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const signInReady = account.status === "signed-out" ? account.signInReady : false;
 
   const [phase, setPhase] = useState<"off" | "listening" | "error">("off");
+  const [copied, setCopied] = useState(false);
   const [sourceMode, setSourceMode] = useState<"mic" | "example" | null>(null);
   const [autoExample, setAutoExample] = useState(false);
   const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
@@ -646,18 +703,54 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       ? formatMessage(t.rerecordTake, { slot })
       : formatMessage(t.recordTake, { slot });
 
+  const shareTextFull = `${t.shareText} ${SITE_URL}`;
+  const shareTextEnc = encodeURIComponent(shareTextFull);
+  const shareUrlEnc = encodeURIComponent(SITE_URL);
+  const shareX = `https://twitter.com/intent/tweet?text=${shareTextEnc}`;
+  const shareFacebook = `https://www.facebook.com/sharer/sharer.php?u=${shareUrlEnc}`;
+  const shareWhatsapp = `https://wa.me/?text=${shareTextEnc}`;
+  const shareReddit = `https://www.reddit.com/submit?url=${shareUrlEnc}&title=${encodeURIComponent(t.shareText)}`;
+  const copyShareLink = () => {
+    navigator.clipboard
+      ?.writeText(shareTextFull)
+      .then(() => {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      })
+      .catch(() => undefined);
+  };
+
   const downloadTake = (take: Take) => {
     if (premium) {
-      const a = document.createElement("a");
-      a.href = take.url;
-      a.download = `vocaltuner-take-${take.slot.toLowerCase()}.${take.ext}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      takeToWav(take)
+        .then((wav) => saveBlob(wav, `vocaltuner-take-${take.slot.toLowerCase()}.wav`))
+        .catch(() => saveBlob(take.blob, `vocaltuner-take-${take.slot.toLowerCase()}.${take.ext}`));
       setGate(false);
     } else {
       setGate(true);
       track("download_intent");
+    }
+  };
+
+  const downloadPitchCsv = (take: Take) => {
+    if (premium) {
+      const rows = ["time_s,frequency_hz,note,cents,in_tune"];
+      for (const p of take.points) {
+        rows.push(
+          [
+            p.t.toFixed(2),
+            p.hz.toFixed(1),
+            midiName(p.mf),
+            String(Math.round(p.cents)),
+            Math.abs(p.cents) <= 10 ? "yes" : "no",
+          ].join(","),
+        );
+      }
+      saveBlob(new Blob([rows.join("\n") + "\n"], { type: "text/csv" }), `vocaltuner-take-${take.slot.toLowerCase()}-pitch.csv`);
+      setGate(false);
+    } else {
+      setGate(true);
+      track("pitch_report_intent");
     }
   };
 
@@ -826,7 +919,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         >
           {activeTake || recording || phase === "listening" ? (
             <div className="trace-panel">
-              <p className="trace-title">{recording ? t.recordingHint : activeTake ? t.traceTitle : t.liveTraceTitle}</p>
+              <p className="trace-title">{recording ? t.recordingHint : activeTake ? t.lastTakeTitle : t.liveTraceTitle}</p>
+              {!recording && activeTake ? <p className="trace-sub">{t.pitchTraceLabel}</p> : null}
               <div className="trace-wrap">
                 <canvas
                   ref={canvasRef}
@@ -883,6 +977,11 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                     </button>
                     <button type="button" className="btn btn-secondary" data-shipsite-export="wav" onClick={() => downloadTake(activeTake)}>
                       {t.downloadAudio}
+                      {!premium && <span className="btn-lock">{t.premiumLock}</span>}
+                    </button>
+                    <button type="button" className="btn btn-secondary" data-shipsite-export="csv" onClick={() => downloadPitchCsv(activeTake)}>
+                      {t.downloadPitchCsv}
+                      {!premium && <span className="btn-lock">{t.premiumLock}</span>}
                     </button>
                     {variant === "range" ? (
                       <button type="button" className="btn btn-secondary" data-shipsite-export="txt" onClick={downloadText}>
@@ -890,6 +989,14 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                       </button>
                     ) : null}
                     <button type="button" className="link-quiet" onClick={clearRecordings}>{t.clearTakes}</button>
+                  </div>
+                  <div className="share-row" role="group" aria-label={t.shareLabel}>
+                    <span className="share-label">{t.shareTitle}</span>
+                    <a className="btn btn-secondary share-btn" data-shipsite-share="x" href={shareX} target="_blank" rel="noopener noreferrer">X</a>
+                    <a className="btn btn-secondary share-btn" data-shipsite-share="facebook" href={shareFacebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+                    <a className="btn btn-secondary share-btn" data-shipsite-share="whatsapp" href={shareWhatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                    <a className="btn btn-secondary share-btn" data-shipsite-share="reddit" href={shareReddit} target="_blank" rel="noopener noreferrer">Reddit</a>
+                    <button type="button" className="btn btn-secondary share-btn" data-shipsite-share="copy" onClick={copyShareLink}>{copied ? t.shareCopied : t.shareCopy}</button>
                   </div>
                   <div className="take-chips" role="group" aria-label={t.compareTitle}>
                     {(["A", "B"] as Slot[]).map((s) => (

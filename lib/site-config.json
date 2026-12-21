@@ -1218,7 +1218,7 @@
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in",
-      "payment_platform"
+      "live_payment_keys"
     ]
   },
   "analyticsTags": {
