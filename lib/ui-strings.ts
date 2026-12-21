@@ -59,6 +59,7 @@ const primary = {
   exampleButton: "Play example",
   stopExample: "Stop the example",
   exampleCredit: "Example recording: “Female vibrato 1” by Beetricks — CC0, via Wikimedia Commons.",
+  exampleFallback: "No microphone was available, so the tool is running on an example recording instead.",
   // shared page chrome
   faqTitle: "Frequently asked questions",
   tuneNow: "Tune your voice now",

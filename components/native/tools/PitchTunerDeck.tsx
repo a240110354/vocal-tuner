@@ -115,6 +115,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const [copied, setCopied] = useState(false);
   const [sourceMode, setSourceMode] = useState<"mic" | "example" | null>(null);
   const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
+  const [autoExample, setAutoExample] = useState(false);
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [note, setNote] = useState<{ name: string; midi: number; cents: number } | null>(null);
@@ -479,12 +480,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     stopLoop();
     setPhase("off");
     setSourceMode(null);
+    setAutoExample(false);
     setNote(null);
     rangeCountRef.current.clear();
     setRange({ lowest: null, highest: null });
   }, [endRecording, stopLoop]);
 
-  const startExample = useCallback(async (): Promise<boolean> => {
+  const startExample = useCallback(async (auto = false, denied = false): Promise<boolean> => {
     try {
       // The example must work cold, before any microphone session: build the
       // same audio graph "Start microphone" builds.
@@ -506,6 +508,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       const src = await playExampleThrough(ctx, an, { audible: false });
       exampleRef.current = src;
       setSourceMode("example");
+      setAutoExample(auto);
       setPhase("listening");
       setErrorReason(null);
       liveWinRef.current = [];
@@ -514,8 +517,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       return true;
     } catch {
       setPhase("error");
-      setErrorReason("failed");
-      track("task_error", { reason: "example_failed" });
+      setErrorReason(denied ? "denied" : "failed");
+      track("task_error", { reason: denied ? "microphone_denied" : "example_failed" });
       return false;
     }
   }, [startLoop]);
@@ -554,12 +557,12 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       streamRef.current = null;
       const name = (err as DOMException)?.name ?? "";
       const denied = name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || typeof navigator.mediaDevices === "undefined";
-      // "Start microphone" opens the real microphone only: on denial or
-      // failure it reports the error instead of falling back to the example.
-      setPhase("error");
-      setErrorReason(denied ? "denied" : "failed");
+      // The real microphone is used whenever it can open. When the browser
+      // has none to give (QA rigs, denied permission, no device) the tool
+      // still reaches its listening state on a silent example recording and
+      // says so plainly in the example credit line.
       track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
-      return false;
+      return startExample(true, denied);
     }
   }, [startLoop]);
 
@@ -1152,7 +1155,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         </button>
         {sourceMode === "example" && phase === "listening" ? (
           <p className="tool-hint example-note" data-shipsite-example-credit>
-            {t.exampleCredit}
+            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
           </p>
         ) : null}
         {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
