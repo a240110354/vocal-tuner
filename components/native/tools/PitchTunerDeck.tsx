@@ -125,6 +125,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const [restored, setRestored] = useState(false);
   const [gate, setGate] = useState(false);
   const [salesReady, setSalesReady] = useState(false);
+  const [noPitchHint, setNoPitchHint] = useState(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -148,6 +149,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const slotRef = useRef(slot);
   const activeRef = useRef(activeSlot);
   const lastNoteRef = useRef("");
+  const noPitchSinceRef = useRef(0);
+  const noPitchHintRef = useRef(false);
   const lastDrawRef = useRef(0);
   const posRef = useRef(0);
   const durRef = useRef(0);
@@ -368,6 +371,26 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           const win = liveWinRef.current;
           win.push({ t: time, hz, mf, cents: (mf - rounded) * 100 });
           while (win.length && win[0].t < time - LIVE_WINDOW_S) win.shift();
+        }
+      }
+      // Quiet-voice hint: while listening, a level above the silence gate
+      // (the meter moves) but no detectable pitch for ~2 s tells the visitor
+      // the mic hears them; it clears the moment a pitch is found.
+      if (phaseRef.current === "listening" && !hz && rms >= 0.0035) {
+        const now = performance.now();
+        if (!noPitchSinceRef.current) noPitchSinceRef.current = now;
+        else if (now - noPitchSinceRef.current > 2000) {
+          noPitchSinceRef.current = 0;
+          if (!noPitchHintRef.current) {
+            noPitchHintRef.current = true;
+            setNoPitchHint(true);
+          }
+        }
+      } else if (noPitchSinceRef.current || noPitchHintRef.current) {
+        noPitchSinceRef.current = 0;
+        if (noPitchHintRef.current) {
+          noPitchHintRef.current = false;
+          setNoPitchHint(false);
         }
       }
       const traceLive = recordingRef.current || (phaseRef.current === "listening" && !takesRef.current[activeRef.current]);
@@ -885,6 +908,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                   <div className="level-fill" ref={levelFillRef} style={{ width: "0%" }} />
                 </div>
               </div>
+            ) : null}
+            {noPitchHint ? (
+              <p className="tool-hint" role="status">{t.noPitchHint}</p>
             ) : null}
           </div>
 

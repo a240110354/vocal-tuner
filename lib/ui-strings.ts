@@ -28,6 +28,7 @@ const primary = {
   gaugeLabel: "Chromatic scale, live pitch",
   keysLabel: "Piano reference, C3 to C5 — the key you sing is highlighted",
   levelLabel: "Mic level",
+  noPitchHint: "We hear sound but can't find a pitch yet — sing louder or closer to the mic.",
   micDenied: "The microphone was not granted. Allow microphone access in your browser for this site, then press Start microphone again.",
   micFailed: "No microphone could be opened. Check that one is connected and not in use by another app, then try again.",
   // phrase tracer
@@ -122,6 +123,9 @@ export type UiStrings = Record<UiStringKey, string>;
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
 const translations: Record<string, Partial<UiStrings>> = {
+  zh: {
+    noPitchHint: "我们听到了声音，但还找不到音高——请唱得更大声或靠近麦克风。",
+  },
 };
 
 /** The strings of one language, the primary text filling any key it lacks. */

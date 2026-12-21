@@ -11,7 +11,8 @@ export function detectPitch(buffer: Float32Array, sampleRate: number): number | 
   let rms = 0;
   for (let i = 0; i < size; i++) rms += buffer[i] * buffer[i];
   rms = Math.sqrt(rms / size);
-  if (rms < 0.01) return null;
+  // 0.0035 so quiet mics and soft singing still register.
+  if (rms < 0.0035) return null;
 
   // Prefix-sum energy: energy[k] = sum of buffer[i]^2 for i in [0, k).
   const energy = new Float64Array(size + 1);
@@ -50,7 +51,8 @@ export function detectPitch(buffer: Float32Array, sampleRate: number): number | 
   }
   if (peaks.length === 0) return null;
   const bestHeight = Math.max(...peaks.map((p) => p.height));
-  if (bestHeight < 0.5) return null;
+  // 0.32 so quieter but still periodic voice passes the confidence check.
+  if (bestHeight < 0.32) return null;
   // Earliest peak within 0.5% of the best: the first strong period, not a harmonic multiple.
   const peak = peaks.find((p) => p.height >= bestHeight * 0.995)!;
   return sampleRate / peak.lag;

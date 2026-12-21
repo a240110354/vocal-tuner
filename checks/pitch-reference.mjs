@@ -90,6 +90,33 @@ for (const rate of rates) {
   }
 }
 
+// --- quiet voice: soft frames above the lowered 0.0035 silence gate still detect ---
+let quietFrames = 0;
+for (const rate of rates) {
+  for (const midi of [57, 64, 69]) {
+    const f0 = midiFrequency(midi);
+    const buf = new Float32Array(frameSize);
+    for (let i = 0; i < frameSize; i++) {
+      const t = i / rate;
+      buf[i] = Math.sin(2 * Math.PI * f0 * t) + 0.5 * Math.sin(2 * Math.PI * 2 * f0 * t);
+    }
+    let peak = 0;
+    for (const v of buf) peak = Math.max(peak, Math.abs(v));
+    // peak 0.01 -> RMS ≈ 0.008: a soft voice above the 0.0035 gate
+    for (let i = 0; i < frameSize; i++) buf[i] = (buf[i] / peak) * 0.01;
+    const detected = detectPitch(buf, rate);
+    assert.notEqual(detected, null, `quiet frame undetected: ${rate}Hz midi ${midi}`);
+    assert.equal(toNote(detected).midi, midi, `quiet octave: ${rate}Hz midi ${midi}`);
+    quietFrames++;
+  }
+}
+// --- below the 0.0035 gate stays silent ---
+const belowBuf = new Float32Array(frameSize);
+for (let i = 0; i < frameSize; i++) {
+  belowBuf[i] = 0.002 * Math.sin(2 * Math.PI * midiFrequency(69) * (i / 44100)); // RMS ≈ 0.0014
+}
+assert.equal(detectPitch(belowBuf, 44100), null, "below the 0.0035 gate must stay silent");
+
 console.log(
-  `PASS: ${frames} synthetic tuner frames within 3 cents; note boundaries, silence, and noise checked`
+  `PASS: ${frames} synthetic tuner frames within 3 cents; note boundaries, silence, and noise checked (${quietFrames} quiet frames above the lowered gate)`
 );
