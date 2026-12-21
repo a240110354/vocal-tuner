@@ -13,41 +13,47 @@ export function detectPitch(buffer: Float32Array, sampleRate: number): number | 
   rms = Math.sqrt(rms / size);
   if (rms < 0.01) return null;
 
-  // Trim the edges where the frame is padded, then autocorrelate.
-  const start = Math.floor(size * 0.05);
-  const end = Math.floor(size * 0.95);
-  const c = new Float32Array(end - start);
-  for (let lag = start; lag < end; lag++) {
+  // Prefix-sum energy: energy[k] = sum of buffer[i]^2 for i in [0, k).
+  const energy = new Float64Array(size + 1);
+  for (let i = 0; i < size; i++) energy[i + 1] = energy[i] + buffer[i] * buffer[i];
+
+  // Full-range normalized autocorrelation (NSDF style): 1 at lag 0, in [-1, 1] elsewhere.
+  const maxLag = Math.min(size - 2, Math.ceil(sampleRate / 60) + 1);
+  if (maxLag < 2) return null;
+  const c = new Float64Array(maxLag + 1);
+  for (let lag = 0; lag <= maxLag; lag++) {
     let sum = 0;
     for (let i = 0; i < size - lag; i++) sum += buffer[i] * buffer[i + lag];
-    c[lag - start] = sum;
+    const denom = Math.sqrt(energy[size - lag] * (energy[size] - energy[lag]));
+    c[lag] = denom > 0 ? sum / denom : 0;
   }
 
   // Find the first dip (the zero crossing between the zero-lag peak and the period peak).
   let d = 0;
   while (d < c.length - 1 && c[d] > c[d + 1]) d++;
-  let maxPos = -1;
-  let maxVal = -1;
-  for (let i = d; i < c.length; i++) {
-    if (c[i] > maxVal) {
-      maxVal = c[i];
-      maxPos = i;
+
+  // Collect parabolically interpolated local peaks for sub-sample precision.
+  const peaks: { lag: number; height: number }[] = [];
+  for (let i = d; i < c.length - 1; i++) {
+    const center = c[i];
+    const left = c[i - 1];
+    const right = c[i + 1];
+    if (center > left && center > right && center > 0) {
+      const curvature = left + right - 2 * center;
+      const offset = (left - right) / (2 * curvature);
+      const height = center - 0.5 * curvature * offset * offset;
+      const lag = i + offset;
+      const frequency = sampleRate / lag;
+      // The singing voice sits roughly between C2 and C7.
+      if (frequency >= 60 && frequency <= 2200) peaks.push({ lag, height });
     }
   }
-  if (maxPos < 0) return null;
-
-  let T0 = maxPos + start;
-  // Parabolic interpolation around the peak for sub-sample precision.
-  const x1 = c[maxPos - 1] ?? maxVal;
-  const x3 = c[maxPos + 1] ?? maxVal;
-  const denom = x1 + maxVal + x3;
-  if (denom !== 0) T0 += (2 * (x1 - x3)) / (3 * denom);
-  if (T0 <= 0) return null;
-
-  const frequency = sampleRate / T0;
-  // The singing voice sits roughly between C2 and C7.
-  if (frequency < 60 || frequency > 2200) return null;
-  return frequency;
+  if (peaks.length === 0) return null;
+  const bestHeight = Math.max(...peaks.map((p) => p.height));
+  if (bestHeight < 0.5) return null;
+  // Earliest peak within 0.5% of the best: the first strong period, not a harmonic multiple.
+  const peak = peaks.find((p) => p.height >= bestHeight * 0.995)!;
+  return sampleRate / peak.lag;
 }
 
 export type NoteReading = {
@@ -80,7 +86,7 @@ export function midiToNumber(name: string): number | null {
 export function toNote(frequency: number): NoteReading {
   const midiFloat = 12 * Math.log2(frequency / 440) + 69;
   const midi = Math.round(midiFloat);
-  const cents = Math.round(1200 * (midiFloat - midi));
+  const cents = Math.round(100 * (midiFloat - midi));
   const name = midiName(midi);
   return { name, midi, cents, frequency };
 }
