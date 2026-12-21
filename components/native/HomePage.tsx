@@ -125,6 +125,21 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </table>
               </figure>
             ) : null}
+            {s.id === "open-the-site" ? (
+              <figure className="cents-figure">
+                <table>
+                  <caption>The whole start, in three moves</caption>
+                  <thead>
+                    <tr><th scope="col">Move</th><th scope="col">What you do</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">Open</th><td>Open this page — the tuner is already on it, no download, no account</td></tr>
+                    <tr><th scope="row">Allow</th><td>Press Start microphone and let the browser use your microphone</td></tr>
+                    <tr><th scope="row">Sing</th><td>Hold a steady note and watch your pitch line settle onto the target</td></tr>
+                  </tbody>
+                </table>
+              </figure>
+            ) : null}
             {s.ctas?.length ? (
               <div className="section-ctas">
                 {s.ctas.map((cta) => (

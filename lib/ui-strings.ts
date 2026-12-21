@@ -38,7 +38,7 @@ const primary = {
   stopRecording: "Stop recording",
   recordingHint: "Recording — sing one phrase now, then press Stop recording.",
   traceTitle: "Your phrase, note by note",
-  liveTraceTitle: "Your pitch line, live",
+  liveTraceHeading: "Your pitch line, live",
   liveTraceHint: "Live — sing and watch your pitch line draw itself.",
   traceEmpty: "No sung pitch was picked up. Sing closer to the microphone and try again.",
   traceFlat: "Flat",
@@ -56,9 +56,8 @@ const primary = {
   rangeReset: "Start again",
   rangeDownload: "Download result",
   // example recording
-  tryExample: "Hear the example",
+  exampleButton: "Play example",
   stopExample: "Stop the example",
-  exampleFallback: "No microphone was available, so the tool is running on an example recording instead.",
   exampleCredit: "Example recording: “Female vibrato 1” by Beetricks — CC0, via Wikimedia Commons.",
   // shared page chrome
   faqTitle: "Frequently asked questions",
