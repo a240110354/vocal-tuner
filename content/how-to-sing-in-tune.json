@@ -142,8 +142,14 @@
       "body": "Run these four steps in order, each one building on the last. They need a quiet room, a few minutes, and the tuner open on any screen. Do them daily rather than for long once a week — pitch accuracy is a habit, not a project. Each step ends with a self-check: record that step's phrase in the [whole-phrase monitor](/) on the home page and read the curve and the per-phrase stats, so verification comes from the recording, not from how it felt.",
       "items": [
         {
-          "title": "Step 1 — Match a sustained note",
-          "body": "**The drill:** play or imagine a comfortable note, sing it, and hold it while watching the tuner. Your job is to get the cents deviation to sit still near zero and stay there for several seconds.\n\n**If it drifts:** if the needle starts centred and slides left, you are drifting flat — take a breath and try again. Work on holding, not just hitting.\n\n**Self-check:** record the hold as a one-note phrase in the monitor and read the curve afterwards — a line that slides below centre partway through shows the drift your eyes on the live readout missed."
+          "marker": "Step 1",
+          "title": "60-second pitch check: sing the same note twice",
+          "exercise": [
+            "Pick a comfortable note on a piano or keyboard. Listen, then stop the reference sound before you sing so the tuner hears your voice.",
+            "Open Vocal Tuner and record yourself holding the note for 3–5 seconds. Check that the detected note matches your target before reading the cents: negative means flat, positive means sharp. Look at the steady middle of the note, not just the first instant.",
+            "Listen to the same reference again and record a second take. Compare the steady part of both takes. For example, if both are the intended note, −7 cents is closer than −18 cents. Also notice whether the note holds steady or drifts."
+          ],
+          "cta": { "label": "Try it in Vocal Tuner", "href": "https://vocaltuner.website/" }
         },
         {
           "title": "Step 2 — Siren slides",

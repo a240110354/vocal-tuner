@@ -14,7 +14,13 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
     description: string;
     heroText: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
-    sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{ title?: string; body?: string }>; table?: { caption?: string; columns: string[]; rows: string[][] } }>;
+    sections: Array<{ id?: string; title?: string; body?: string; items?: Array<{
+      marker?: string;
+      title?: string;
+      body?: string;
+      exercise?: string[];
+      cta?: { label: string; href: string };
+    }>; table?: { caption?: string; columns: string[]; rows: string[][] } }>;
     faq?: Array<{ question: string; answer: string }>;
   };
   const t = uiStringsFor(config.language);
@@ -39,7 +45,14 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
               <Cards>
                 {s.items.map((item, i) => (
                   <article className="info-card" key={item.title ?? i}>
+                    {item.marker ? <strong>{item.marker}</strong> : null}
                     {item.title ? <h3>{item.title}</h3> : null}
+                    {item.exercise ? (
+                      <ol>
+                        {item.exercise.map((step) => <li key={step}><p>{step}</p></li>)}
+                      </ol>
+                    ) : null}
+                    {item.cta ? <a className="btn btn-primary" href={item.cta.href}>{item.cta.label}</a> : null}
                     {item.body ? <RichParagraphs text={item.body} /> : null}
                   </article>
                 ))}
