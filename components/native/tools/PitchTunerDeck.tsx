@@ -508,7 +508,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         an = ctx.createAnalyser();
         an.fftSize = 2048;
         an.smoothingTimeConstant = 0.2;
-        an.connect(ctx.destination);
+        // The analyser never routes to the speakers: the audible example gets
+        // there through its own gain node, and the mic and the silent fallback
+        // example must stay silent.
         const dest = ctx.createMediaStreamDestination();
         an.connect(dest);
         destRef.current = dest;
@@ -557,7 +559,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         const an = ctx.createAnalyser();
         an.fftSize = 2048;
         an.smoothingTimeConstant = 0.2;
-        an.connect(ctx.destination);
+        // No speaker edge here either (see startExample): the microphone is
+        // analysed and recorded, never played back out loud.
         analyserRef.current = an;
         const dest = ctx.createMediaStreamDestination();
         an.connect(dest);

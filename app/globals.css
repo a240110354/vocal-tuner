@@ -77,7 +77,10 @@ a {
    readable 70ch line; every block that
    reads (flow prose, hero intro, FAQs, reading sections, the lines grid's
    content column, the legal page) takes its width from --ss-measure. */
-:root:root { --ss-measure: min(var(--ss-lead), 70ch); }
+/* One reading measure site-wide: fixed so every reading block and every
+   heading keeps one right edge across a page — 70ch would grow with the
+   lead paragraphs' larger font and give the page three different edges. */
+:root:root { --ss-measure: min(var(--ss-lead), 46rem); }
 
 .lead {
   color: var(--text-muted);
