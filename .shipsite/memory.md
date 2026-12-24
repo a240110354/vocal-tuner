@@ -17,6 +17,9 @@ _(none yet)_
 - 2026-12-13 · 付费方向已定（orq_r1bp28d8xd）：调音器、音阶标尺、钢琴键参考等工具保持免费引流；「练习历史云端记录 + 进阶练习 + 多设备同步」做成付费进阶版，约 $6/月，与竞品会员价对齐。付费入口要等：自有域名 → Google 登录 → 收款平台接好后再打开。 — why: 主人明确同意按竞品调研结论设置付费，后续开通收费时按此结构执行。 (from dijiang:turn_cc9fa11926cb4f25bc20)
 
 ## Open issues
+- 2026-12-24 · QA keeps finding: route-1:jtbd-e2e-failed:tool-spec,tool-spec:vocal-pitch-tuner:sample:idle-to-listening:acceptance_failed:vocal-pitch-tuner:idle-to-listening: "[data-tool]" data-state="error" (expected "listening") — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 3×] (from run_6929c972-53f-infra-qa)
+- 2026-12-24 · QA keeps finding: real-use-run:vocal-pitch-tuner: the tool showed its error state 0.1 s after the start with its inputs ("No microphone could be opened. Check that one is connected and not in use by another app, then try — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_6929c972-53f-infra-qa)
+- 2026-12-24 · QA keeps finding: real-use-regressed:vocal-pitch-tuner:run: the live version's real-use run of this tool passed and this change fails it. Put that run back. — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_6929c972-53f-infra-qa)
 - 2026-12-10 · Browser render lane (render_draft and owner-browser competitors) can be down for a whole day: owner's Cloudflare browser allowance is spent daily; verify drafts statically with self_check_draft and hand in the checked do — why: 2026-12-10 design run for vocal-tuner: render_draft refused with owner_browser_unavailable after edits were applied; self_check_draft passed on the same draft. (from run_cb88aaef-891-design)
 
 ## Lessons
