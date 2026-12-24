@@ -30,6 +30,7 @@ const primary = {
   levelLabel: "Mic level",
   micDenied: "The microphone was not granted. Allow microphone access in your browser for this site, then press Start microphone again.",
   micFailed: "No microphone could be opened. Check that one is connected and not in use by another app, then try again.",
+  micUnavailable: "No microphone was found. Connect one, or allow a microphone for this site in your browser settings, then press Start microphone again.",
   // phrase tracer
   tracerLabel: "Phrase tracer",
   phraseLabel: "What you sang",
@@ -59,7 +60,7 @@ const primary = {
   exampleButton: "Play example",
   stopExample: "Stop the example",
   exampleCredit: "Example recording: “Female vibrato 1” by Beetricks — CC0, via Wikimedia Commons.",
-  exampleFallback: "No microphone was available, so the tool is running on an example recording instead.",
+  exampleFailed: "The example recording could not be played. Press Play example to try again.",
   // shared page chrome
   faqTitle: "Frequently asked questions",
   tuneNow: "Tune your voice now",
