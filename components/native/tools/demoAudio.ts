@@ -142,3 +142,40 @@ export function encodeWav(buffer: AudioBuffer): Blob {
   }
   return new Blob([view], { type: "audio/wav" });
 }
+
+export type DemoPoint = { t: number; hz: number; mf: number; cents: number };
+
+const DEMO_TAKE_NOTES: { midi: number; cents: number; hold: number }[] = [
+  { midi: 60, cents: 5, hold: 0.9 }, // C4 +5¢
+  { midi: 64, cents: -28, hold: 0.9 }, // E4 −28¢ — flat
+  { midi: 67, cents: 41, hold: 0.9 }, // G4 +41¢ — sharp
+  { midi: 72, cents: -12, hold: 1.0 }, // C5 −12¢
+];
+
+/** The demo take as pitch points, exactly the notes the synth plays and
+ * with its exact timing (0.15 s gaps), sampled every ~60 ms inside each
+ * hold — so the drawn trace matches the audible take frame for frame. */
+export function demoTakePoints(stepMs = 60): DemoPoint[] {
+  const pts: DemoPoint[] = [];
+  let at = 0;
+  for (const n of DEMO_TAKE_NOTES) {
+    const hz = midiHz(n.midi, n.cents);
+    const steps = Math.max(2, Math.floor((n.hold * 1000) / stepMs));
+    for (let i = 0; i <= steps; i++) {
+      pts.push({ t: at + (i / steps) * n.hold, hz, mf: n.midi + n.cents / 100, cents: n.cents });
+    }
+    at += n.hold + 0.15;
+  }
+  return pts;
+}
+
+/** Stop a synthesised source and leave nothing ringing. */
+export function stopSynthSource(source: AudioBufferSourceNode | null): void {
+  if (!source) return;
+  try {
+    source.stop();
+  } catch {
+    // already ended
+  }
+  source.disconnect();
+}

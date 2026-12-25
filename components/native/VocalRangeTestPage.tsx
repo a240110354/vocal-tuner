@@ -1,79 +1,73 @@
-// Vocal range test page: the RangeTest recorder as the first screen's
-// subject, then the approved sections in their approved order.
-import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
+// Vocal range test page, per the approved drawing: the range recorder first,
+// then how-it-works as plain numbered steps beside the quiet tips card, the
+// FAQ, and one closing action back to the test.
+import { HeroTool, Section, Closing, Container } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
-import { MediaFigure } from "./MediaFigure";
 
-// The asset plan's media for this route, placed in its planned sections.
-type PageMedia = React.ReactElement;
-const PAGE_MEDIA: Record<string, PageMedia> = {
-  "how-to-use": (
-    <MediaFigure
-      src="/images/singer-low-note.png"
-      alt="A singer finding their lowest note at a piano"
-      caption="Sliding down until the note no longer stays steady — the bottom of the range."
-      width={1200}
-      height={800}
-    />
-  ),
+type CopyBody = {
+  id?: string; title?: string; body?: string;
+  steps?: Array<{ title?: string; body?: string }>;
+  items?: Array<{ title?: string; body?: string }>;
 };
 
 export default function VocalRangeTestPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
     title: string; description: string; h1: string; heroText: string;
-    ctas: Array<{ label: string; href: string; primary?: boolean }>;
-    sections: Array<{ id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> }>;
-    faq?: Array<{ question: string; answer: string }>;
-    schema?: object;
+    sections: CopyBody[]; faq?: Array<{ question: string; answer: string }>;
     lastUpdated?: string;
   };
   const t = uiStringsFor(config.language);
+  const first = c.sections[0];
+  const second = c.sections[1];
+  const last = c.sections[c.sections.length - 1];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
-          <div className="tool-shell">
+          <div className="tool-shell" id="start">
             <PitchTunerDeck strings={t} variant="range" />
           </div>
         </HeroTool>
-        {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} aside={s.id === undefined ? undefined : PAGE_MEDIA[s.id]}>
-            {s.steps ? (
-              <Cards>
-                {s.steps.map((item, i) => (
-                  <article className="info-card" key={item.title ?? i}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
-            {s.items ? (
-              <Cards>
-                {s.items.map((item, i) => (
-                  <article className="info-card" key={item.title ?? i}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
-            {s.ctas?.length ? (
-              <div className="section-ctas">
-                {s.ctas.map((cta) => (
-                  <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
+        <article className="page-reading">
+        {first && second ? (
+          <section className="ss-section" aria-label={`${first.title} and ${second.title}`}>
+            <Container className="home-duo">
+              <div className="duo-main" id={first.id} aria-labelledby={`${first.id}-title`}>
+                <h2 id={`${first.id}-title`}>{first.title}</h2>
+                {first.body ? <p className="duo-lead"><RichText text={first.body} /></p> : null}
+                {first.steps?.length ? (
+                  <ol className="steps-list">
+                    {first.steps.map((step, i) => (
+                      <li key={step.title ?? i}>
+                        {step.title ? <h3>{step.title}</h3> : null}
+                        {step.body ? <p><RichText text={step.body} /></p> : null}
+                      </li>
+                    ))}
+                  </ol>
+                ) : null}
               </div>
-            ) : null}
-          </Section>
-        ))}
+              <aside className="duo-aside help-card" id={second.id} aria-labelledby={`${second.id}-title`}>
+                <h2 id={`${second.id}-title`}>{second.title}</h2>
+                {second.body ? <p><RichText text={second.body} /></p> : null}
+                {second.items?.length ? (
+                  <ul className="help-list">
+                    {second.items.map((item, i) => (
+                      <li key={item.title ?? i}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        {item.body ? <> <RichText text={item.body} /></> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </aside>
+            </Container>
+          </section>
+        ) : null}
         {c.faq && c.faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <dl className="faq-list">
@@ -91,11 +85,12 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
             Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
           </p>
         ) : null}
+        </article>
         <Closing
-          id="closing"
-          title={c.ctas[0]?.label}
-          line={c.description}
-          action={<a className="btn btn-primary" href="#tool">{t.rangeTestNow}</a>}
+          id={last?.id ?? "test-again"}
+          title={last?.title ?? ""}
+          line={last?.body ? <RichText text={last.body} /> : undefined}
+          action={<a className="btn btn-primary" href="#tool">{t.closingRange}</a>}
         />
       </main>
       <SiteFooter config={config} />

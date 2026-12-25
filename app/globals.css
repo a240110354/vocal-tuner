@@ -1,4 +1,4 @@
-/* Vocal Tuner — porcelain practice-room.
+/* Vocal Tuner — curtain-and-pine.
    Palette, type and control looks. Layers on top of the recipe sheet and the
    layout primitives; every value is a design token or derived from one. */
 
@@ -9,32 +9,32 @@
 }
 
 :root {
-  --background: #f1f4f2;
+  --background: #f2f4f3;
   --surface: #ffffff;
-  --surface-2: #e4eae6;
-  --surface-alt: #f7f9f8;
-  --text: #17211d;
-  --text-muted: #45544d;
-  --accent: #b0145f;
-  --accent-deep: #8c0e4b;
-  --accent-pressed: #70093a;
+  --surface-2: #e7ebe9;
+  --surface-alt: #e7ebe9;
+  --text: #1b2730;
+  --text-muted: #4d5a60;
+  --accent: #b32c3c;
+  --accent-deep: #96222f;
+  --accent-pressed: #7c1c27;
   --on-accent: #ffffff;
-  --tune-ok: #1b7f4b;
+  --tune-ok: #14795a;
   --tune-off: #b93a1b;
   --flat: #b93a1b;
-  --sharp: #b0145f;
-  --line: #c9d4ce;
-  --line-strong: #aebfb7;
-  --control-line: #7e938b;
-  --radius: 9px;
-  --radius-lg: 14px;
+  --sharp: #b32c3c;
+  --line: #d3d9d6;
+  --line-strong: #b6bfba;
+  --control-line: #6f7d85;
+  --radius: 12px;
+  --radius-lg: 16px;
   --container: 1200px;
   --gutter: clamp(16px, 4vw, 32px);
   --space-section: clamp(56px, 8vw, 96px);
   --space-group: clamp(20px, 3vw, 32px);
   --space-related: 12px;
-  --font-display: "Sora", "Public Sans", system-ui, sans-serif;
-  --font-body: "Public Sans", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
 }
 
 html {
@@ -458,7 +458,6 @@ a:focus-visible {
   display: flex;
   border-radius: 8px;
   overflow: hidden;
-  border: 1px solid var(--line-strong);
 }
 
 .key-white {
@@ -489,8 +488,8 @@ a:focus-visible {
   top: 0;
   height: 62%;
   border-radius: 0 0 4px 4px;
-  background: #2a3631;
-  border: 1px solid #17211d;
+  background: #263238;
+  border: 1px solid #1b2730;
   border-top: none;
   z-index: 2;
   transition: background 120ms linear;
@@ -733,24 +732,8 @@ a:focus-visible {
 }
 
 /* ---------- Pricing ---------- */
-.plan-card {
-  background: var(--surface);
-  border-radius: 14px;
-  padding: 1.4rem 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-.plan-card h3 {
-  margin: 0;
-  font-size: 1.2rem;
-  color: var(--text);
-}
-.plan-card p {
-  margin: 0;
-  color: var(--text-muted);
-  line-height: 1.55;
-}
+/* plan cards are styled once, in the "pricing plan cards" block below this
+   file; these stay for the free card's bottom action */
 .plan-card .plan-action {
   margin-top: auto;
 }
@@ -916,8 +899,11 @@ a:focus-visible {
   align-items: stretch;
 }
 
+/* The trace column only exists once a take or live trace does (the owner,
+   2026-12-21: the right panel appears only after a recording), so the frame
+   is one wide display until then and widens into two when it renders. */
 @media (min-width: 62rem) {
-  .deck-frame {
+  .deck-frame:has(.deck-trace .trace-panel) {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 }
@@ -1286,14 +1272,15 @@ a:focus-visible {
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
 }
 .plan-flag {
-  margin: 0;
-  align-self: flex-start;
+  display: inline-block;
+  margin: 0 0 0 10px;
+  vertical-align: 0.18em;
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--on-accent);
   background: var(--accent);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 3px 10px;
 }
 .plan-name {
   margin: 0;
@@ -1343,4 +1330,246 @@ a:focus-visible {
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   border-radius: 999px;
   padding: 4px 12px;
+}
+
+/* FAQ rows separate by space and a tone step, not hairlines */
+.ss-faq {
+  border-block-start: none;
+  display: grid;
+  gap: 8px;
+}
+.ss-faq details.ss-faq-item {
+  border: none;
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+/* ---------- paired rows: the tool pages' prose beside a quiet aside ---------- */
+
+.home-duo {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-group);
+  align-items: start;
+}
+
+.duo-main h2,
+.duo-aside h2 {
+  margin: 0;
+}
+
+.duo-lead {
+  margin: 12px 0 0;
+  max-width: var(--ss-measure);
+}
+
+.duo-points {
+  display: grid;
+  gap: var(--space-group);
+  margin-top: 20px;
+}
+
+.duo-point p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  max-width: var(--ss-measure);
+}
+
+.help-card {
+  background: var(--surface-2);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 2.5vw, 28px);
+  font-size: 1rem;
+}
+
+.help-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.help-list li {
+  color: var(--text-muted);
+}
+
+.help-list strong {
+  color: var(--text);
+}
+
+.steps-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: var(--space-group);
+}
+
+.steps-list > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 2.7rem;
+}
+
+.steps-list > li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--accent-deep);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.steps-list p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  max-width: var(--ss-measure);
+}
+
+/* steps sitting on the aside's tinted card keep a visible disc */
+.help-card .steps-list > li::before {
+  background: var(--surface);
+}
+
+/* guide page: figures drawn in code, and the causes grid */
+.cause-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-group);
+  margin-top: 20px;
+}
+.cause-grid h3 { margin: 0 0 4px; }
+.cause-grid p { margin: 0; color: var(--text-muted); }
+
+.draw-figure { margin: 20px 0 0; }
+.draw-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.draw-figure figcaption {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.duo-aside .draw-figure { margin-top: 16px; }
+
+@media (max-width: 700px) {
+  .cause-grid { grid-template-columns: 1fr; }
+}
+
+.cents-figure {
+  margin: 28px 0 0;
+}
+
+.cents-figure table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.cents-figure caption {
+  caption-side: top;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  text-align: start;
+  padding-bottom: 8px;
+}
+
+.cents-figure th,
+.cents-figure td {
+  padding: 10px 12px;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+
+.cents-figure thead th {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cents-figure tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .home-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Pricing: the billing toggle and the yearly saving line. */
+.billing-plans { margin-top: 1.5rem; }
+.billing-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--text) 60%, var(--surface));
+  border-radius: 999px;
+  background: var(--surface);
+}
+.billing-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-muted);
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.billing-toggle button:hover { color: var(--text); }
+.billing-toggle button:active { background: color-mix(in srgb, var(--text) 8%, transparent); }
+.billing-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.billing-toggle button[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+.plan-terms--save { color: var(--secondary); font-weight: 600; }
+
+
+/* Pricing: the comparison table restacks as labelled row cards on a phone. */
+.compare-cards { display: none; }
+@media (max-width: 47.5rem) {
+  .compare-table-wrap { display: none; }
+  .compare-cards { display: grid; gap: 1rem; }
+}
+.compare-card { background: var(--surface); border-radius: 14px; padding: 1.1rem 1.25rem; }
+.compare-card h3 { margin: 0 0 0.6rem; font-family: var(--font-display); font-size: 1.05rem; }
+.compare-card dl { margin: 0; }
+.compare-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; }
+.compare-row dt { color: var(--text-muted); }
+.compare-row dd { margin: 0; text-align: right; }
+
+
+/* Contact: the form beside the approved sections on desktop, stacked on a phone. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+.contact-aside { display: grid; gap: 2rem; min-width: 0; }
+.contact-aside p,
+.contact-aside li,
+.contact-aside a { overflow-wrap: anywhere; }
+.contact-kind h2 { margin: 0 0 0.5rem; }
+@media (max-width: 52rem) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }

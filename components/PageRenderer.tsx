@@ -11,8 +11,56 @@ import { shareCard } from "../lib/share-card";
 // stays pinned and only reads the map.
 import { nativeRoutes } from "./native/registry";
 
-// One reload when a hashed chunk from the page's deploy is gone. The next deploy keeps those files; this covers the open tab.
-const CHUNK_RELOAD_SCRIPT = `(function(){try{var k="shipsite-chunk-reload:"+location.pathname;function once(){try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}location.reload()}addEventListener("error",function(e){var t=e.target;if(!t||(t.tagName!=="SCRIPT"&&t.tagName!=="LINK"))return;if(String(t.src||t.href||"").indexOf("/_next/static/")>=0)once()},true);addEventListener("unhandledrejection",function(e){var r=e.reason;if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once()})}catch(e){}})();`;
+// One recovery reload when a hashed chunk from the page's deploy is gone —
+// only while the visitor has not acted yet, so the reload cannot lose work.
+// Once they have interacted, the same failure keeps their files, edits and
+// results in place (no reload) and shows a visible banner with a retry button.
+const CHUNK_RELOAD_SCRIPT = `(function(){try{
+var k="shipsite-chunk-reload:"+location.pathname;
+var aKey="shipsite-chunk-acted:"+location.pathname;
+var acted=false;
+try{acted=sessionStorage.getItem(aKey)==="1"}catch(e){}
+var mark=function(){acted=true;try{sessionStorage.setItem(aKey,"1")}catch(e){}};
+["pointerdown","keydown","input","change","paste","drop","submit"].forEach(function(t){addEventListener(t,mark,true)});
+function banner(){
+  if(document.getElementById("shipsite-chunk-banner"))return;
+  var b=document.createElement("div");
+  b.id="shipsite-chunk-banner";
+  b.setAttribute("role","alert");
+  b.style.cssText="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface,#fff);color:var(--text,#1b2730);border:2px solid var(--accent,#b32c3c);border-radius:12px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.18);font:inherit";
+  var msg=document.createElement("p");
+  msg.style.cssText="margin:0;font-size:15px;flex:1 1 260px";
+  msg.textContent="The page could not load part of the app. Your files and edits are still here.";
+  var row=document.createElement("div");
+  row.style.cssText="display:flex;gap:8px";
+  var retry=document.createElement("button");
+  retry.style.cssText="min-height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--accent,#b32c3c);color:#fff;font-weight:600;cursor:pointer";
+  retry.textContent="Retry";
+  retry.onclick=function(){location.reload()};
+  var dismiss=document.createElement("button");
+  dismiss.style.cssText="min-height:44px;padding:0 14px;border:1px solid var(--line,#d3d9d6);border-radius:8px;background:transparent;color:inherit;cursor:pointer";
+  dismiss.textContent="Dismiss";
+  dismiss.onclick=function(){b.remove()};
+  row.appendChild(retry);row.appendChild(dismiss);
+  b.appendChild(msg);b.appendChild(row);
+  document.body.appendChild(b);
+}
+function once(){
+  if(acted){banner();return}
+  try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){return}
+  location.reload();
+}
+function isChunkUrl(u){return String(u||"").indexOf("/_next/static/")>=0}
+addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&(t.tagName==="SCRIPT"||t.tagName==="LINK")&&isChunkUrl(t.src||t.href)){once();return}
+  if(!t&&/ChunkLoadError|Loading chunk .+ failed/.test(String(e.message||"")))once();
+},true);
+addEventListener("unhandledrejection",function(e){
+  var r=e.reason;
+  if(r&&(r.name==="ChunkLoadError"||/ChunkLoadError|Loading chunk .+ failed/.test(String((r&&r.message)||r))))once();
+});
+}catch(e){}})();`;
 
 function isPlaceholderHost(host: string): boolean {
   return /\.example(?:\.com)?$/i.test(host) || host.endsWith(".example");

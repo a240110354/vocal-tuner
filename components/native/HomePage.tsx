@@ -1,46 +1,14 @@
-// Vocal Tuner home: the live tuner as the first screen's subject, the phrase
-// tracer beside it, then the approved sections in their approved order.
-import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
+// Vocal Tuner home, per the approved drawing: one compact title line, the live
+// tuner, then a 7/5 row — how-it-works prose beside the quiet mic-help card —
+// then the FAQ, and one closing action back to the tool.
+import { HeroTool, Section, Cards, Closing, Container } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
-import { MediaFigure } from "./MediaFigure";
 
 type CopyBody = { id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> };
-
-// The asset plan's page media, keyed to the section each entry binds to.
-const PAGE_MEDIA: Record<string, React.ReactElement> = {
-  "how-to-use": (
-    <MediaFigure
-      src="/images/phone-practice-corner.png"
-      alt="A phone propped on books on a quiet desk, ready for a practice session"
-      caption="A quiet corner and a propped phone are the whole setup."
-      width={1200}
-      height={800}
-    />
-  ),
-  "how-it-works": (
-    <MediaFigure
-      src="/images/quiet-room-warmup.png"
-      alt="A close-up of a relaxed singer humming a warm-up"
-      caption="A steady, relaxed voice is the clean signal pitch detection reads."
-      width={900}
-      height={900}
-    />
-  ),
-  "vocal-tuner-app": (
-    <MediaFigure
-      src="/images/singer-practicing-hero.png"
-      alt="A singer holding a sustained note at home in the evening beside an open laptop"
-      caption="The browser you already have is the whole app — no download, no sign-up."
-      width={900}
-      height={1200}
-    />
-  ),
-};
-
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -50,6 +18,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     schema?: object; lastUpdated?: string;
   };
   const t = uiStringsFor(config.language);
+  const first = c.sections[0];
+  const second = c.sections[1];
+  const last = c.sections[c.sections.length - 1];
+  const mid = c.sections.slice(2, Math.max(2, c.sections.length - 1));
   return (
     <>
       <SiteHeader config={config} />
@@ -59,32 +31,56 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <PitchTunerDeck strings={t} variant="tuner" />
           </div>
         </HeroTool>
-        {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} aside={s.id === undefined ? undefined : PAGE_MEDIA[s.id]}>
-            {s.steps ? (
-              <Cards>
-                {s.steps.map((item, i) => (
-                  <article className="info-card" key={item.title ?? i}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
-            {s.id === "record-a-phrase" ? (
-              <figure className="trace-figure">
-                <svg className="trace-svg" viewBox="0 0 720 150" role="img" aria-label="A drawn pitch curve around a centre line, with flat and sharp spots marked.">
-                  <line className="trace-centre" x1="16" x2="704" y1="75" y2="75" />
-                  <path className="trace-line" d="M16 62 L120 62 C142 62 150 96 172 96 L258 96 C284 96 300 48 322 48 L428 48 C452 48 460 88 482 88 L560 88 C588 88 600 70 622 72 L704 72" />
-                  <circle className="trace-dot" cx="215" cy="96" r="5" />
-                  <circle className="trace-dot" cx="375" cy="48" r="5" />
-                  <text className="trace-note trace-flat" x="215" y="126" textAnchor="middle">flat</text>
-                  <text className="trace-note trace-sharp" x="375" y="32" textAnchor="middle">sharp</text>
-                </svg>
-                <figcaption>One sung phrase, traced: the centre line is the target note.</figcaption>
-              </figure>
-            ) : null}
-            {s.items ? (
+        {first && second ? (
+          <section className="ss-section" aria-label={`${first.title} and ${second.title}`}>
+            <Container className="home-duo">
+              <div className="duo-main" id={first.id} aria-labelledby={`${first.id}-title`}>
+                <h2 id={`${first.id}-title`}>{first.title}</h2>
+                {first.body ? <p className="duo-lead"><RichText text={first.body} /></p> : null}
+                {first.items?.length ? (
+                  <div className="duo-points">
+                    {first.items.map((item, i) => (
+                      <div className="duo-point" key={item.title ?? i}>
+                        {item.title ? <h3>{item.title}</h3> : null}
+                        {item.body ? <p><RichText text={item.body} /></p> : null}
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                <figure className="cents-figure">
+                  <table>
+                    <caption>The cents readout, read plainly</caption>
+                    <thead>
+                      <tr><th scope="col">Reading</th><th scope="col">What it means</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Near 0, within about 10 cents</th><td>In tune — ten cents off is barely audible</td></tr>
+                      <tr><th scope="row">20 to 30 cents off</th><td>Noticeably flat or sharp — 30 is a clear miss</td></tr>
+                      <tr><th scope="row">−50 to +50</th><td>The readout&apos;s whole range: negative is flat, positive is sharp</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              </div>
+              <aside className="duo-aside help-card" id={second.id} aria-labelledby={`${second.id}-title`}>
+                <h2 id={`${second.id}-title`}>{second.title}</h2>
+                {second.body ? <p><RichText text={second.body} /></p> : null}
+                {second.items?.length ? (
+                  <ul className="help-list">
+                    {second.items.map((item, i) => (
+                      <li key={item.title ?? i}>
+                        {item.title ? <strong>{item.title}</strong> : null}
+                        {item.body ? <> <RichText text={item.body} /></> : null}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </aside>
+            </Container>
+          </section>
+        ) : null}
+        {mid.map((s) => (
+          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
+            {s.items?.length ? (
               <Cards>
                 {s.items.map((item, i) => (
                   <article className="info-card" key={item.title ?? i}>
@@ -93,37 +89,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                   </article>
                 ))}
               </Cards>
-            ) : null}
-            {s.id === "how-it-works" ? (
-              <figure className="cents-figure">
-                <table>
-                  <caption>The cents readout, read plainly</caption>
-                  <thead>
-                    <tr><th scope="col">Reading</th><th scope="col">What it means</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Near 0, within about 10 cents</th><td>In tune — ten cents off is barely audible</td></tr>
-                    <tr><th scope="row">20 to 30 cents off</th><td>Noticeably flat or sharp — 30 is a clear miss</td></tr>
-                    <tr><th scope="row">−50 to +50</th><td>The readout's whole range: negative is flat, positive is sharp</td></tr>
-                  </tbody>
-                </table>
-              </figure>
-            ) : null}
-            {s.id === "limits" ? (
-              <figure className="limits-figure">
-                <table>
-                  <caption>Free and Premium, side by side</caption>
-                  <thead>
-                    <tr><th scope="col"><span className="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col">Premium</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Tuner, phrase trace, vocal range test</th><td>Included</td><td>Included</td></tr>
-                    <tr><th scope="row">Saved practice history</th><td>This browser only</td><td>500 saved sessions — coming soon</td></tr>
-                    <tr><th scope="row">Take downloads (WAV)</th><td>Not included</td><td>100 a month — coming soon</td></tr>
-                    <tr><th scope="row">Devices</th><td>This browser</td><td>5 synced devices — coming soon</td></tr>
-                  </tbody>
-                </table>
-              </figure>
             ) : null}
             {s.ctas?.length ? (
               <div className="section-ctas">
@@ -154,10 +119,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </p>
         ) : null}
         <Closing
-          id="start"
-          title={c.ctas[0]?.label}
-          line={c.description}
-          action={<a className="btn btn-primary" href="#tool">{t.startMic}</a>}
+          id={last?.id ?? "check-again"}
+          title={last?.title ?? c.ctas[0]?.label ?? ""}
+          line={last?.body ? <RichText text={last.body} /> : undefined}
+          action={<a className="btn btn-primary" href="#tool">{t.closingCheck}</a>}
         />
       </main>
       <SiteFooter config={config} />

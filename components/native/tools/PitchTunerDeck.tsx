@@ -1,8 +1,8 @@
 "use client";
 
-// One instrument, two tool specs, as the plan draws the first screen: the
-// live tuner (vocal-pitch-tuner) and the phrase trace with two-take
-// comparison (phrase-trace-recorder). The microphone feeds a live note
+// One instrument, three tool specs, as the plan draws the first screens: the
+// live tuner (vocal-pitch-tuner), the phrase trace with two-take comparison
+// (phrase-trace) and the range test (range-test). The microphone feeds a live note
 // readout — chromatic gauge and piano reference. Record captures up to 30
 // seconds, draws the take's pitch trace with flat and sharp marks, and plays
 // it back with a cursor that follows the sound; a second take overlays the
@@ -17,7 +17,7 @@ import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { detectPitch, midiName, toNote } from "@/lib/pitch";
-import { playExampleThrough, stopExampleSource } from "./exampleAudio";
+import { demoTakePoints, playDemoTakeThrough, playRangeRunThrough, playReferenceThrough, stopSynthSource } from "./demoAudio";
 import { clearLastTake, loadLastTake, saveLastTake, type StoredTake } from "@/lib/takes";
 import { useAccount } from "@/components/AccountArea";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
@@ -37,26 +37,29 @@ const PIANO_BLACKS = PIANO_WHITES.slice(0, -1)
   .map((b) => ({ midi: b.midi, left: ((b.i + 1) * 100) / 15 - (100 / 15) * 0.31 }));
 
 type Slot = "A" | "B";
+type MicReason = "denied" | "none" | "busy" | "failed";
 type Point = { t: number; hz: number; mf: number; cents: number };
 type Take = {
   slot: Slot; url: string; blob: Blob; mime: string; ext: string;
   points: Point[]; inTunePct: number; duration: number;
   lowest: number | null; highest: number | null; unsteady: number;
+  /** A take the tool synthesized itself (the demo take): labeled as a sample, never saved. */
+  demo?: boolean;
 };
 const other = (s: Slot): Slot => (s === "A" ? "B" : "A");
 const extOf = (mime: string) => (mime.includes("mp4") ? "m4a" : "webm");
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
 
-export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { strings: UiStrings; variant?: "tuner" | "range" }) {
+export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { strings: UiStrings; variant?: "tuner" | "phrase" | "range" }) {
   const account = useAccount();
   const signedIn = account.status === "signed-in";
   const premium = signedIn && account.plan !== "free";
   const signInReady = account.status === "signed-out" ? account.signInReady : false;
 
   const [phase, setPhase] = useState<"off" | "listening" | "error">("off");
-  const [sourceMode, setSourceMode] = useState<"mic" | "example" | null>(null);
-  const [autoExample, setAutoExample] = useState(false);
-  const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
+  const [sourceMode, setSourceMode] = useState<"mic" | "alt" | null>(null);
+  const [mode, setMode] = useState<"microphone" | "reference" | "demo">("microphone");
+  const [errorReason, setErrorReason] = useState<"denied" | "none" | "busy" | "failed" | null>(null);
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [note, setNote] = useState<{ name: string; midi: number; cents: number } | null>(null);
@@ -74,7 +77,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const bufRef = useRef<Float32Array | null>(null);
   const destRef = useRef<MediaStreamAudioDestinationNode | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  const exampleRef = useRef<AudioBufferSourceNode | null>(null);
+  const altRef = useRef<AudioBufferSourceNode | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const pointsRef = useRef<Point[]>([]);
@@ -112,7 +115,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const activeTake = takes[activeSlot];
   useEffect(() => { durRef.current = activeTake?.duration ?? 0; }, [activeTake]);
 
-  const state = phase === "error" ? "error" : phase === "listening" ? "listening" : takes.A || takes.B ? "success" : "idle";
+  const state = phase === "error" ? "error" : phase === "listening" ? "listening" : takes.A || takes.B || (range.lowest !== null && range.highest !== null) ? "success" : "idle";
 
   const offer: PaywallOffer = useMemo(() => ({
     id: "premium",
@@ -406,8 +409,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   }, [finishTake]);
 
   const stopSources = useCallback(() => {
-    stopExampleSource(exampleRef.current);
-    exampleRef.current = null;
+    stopSynthSource(altRef.current);
+    altRef.current = null;
     if (streamRef.current) {
       for (const tr of streamRef.current.getTracks()) tr.stop();
       streamRef.current = null;
@@ -417,14 +420,20 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     setPhase("off");
     setSourceMode(null);
     setNote(null);
-    rangeCountRef.current.clear();
-    setRange({ lowest: null, highest: null });
+    // Stopping keeps what the visitor made: a range the mic or a demo run
+    // found stays on the page until Start again or Start over.
   }, [endRecording, stopLoop]);
 
-  const startExample = useCallback(async (auto: boolean, denied = false): Promise<boolean> => {
+  const startAlt = useCallback(async (): Promise<boolean> => {
+    // The tool's built-in sample: the reference tone (tuner), the demo take
+    // (phrase trace) or the demo run (range test). It plays out loud and runs
+    // through the same analyser and detector a sung input takes. It never
+    // starts on its own — only from the input select.
+    setErrorReason(null);
+    setPhase("listening");
+    setSourceMode("alt");
+    track("task_start");
     try {
-      // The example must work cold, before any microphone session: build the
-      // same audio graph "Start microphone" builds.
       const ctx = audioCtxRef.current ?? new AudioContext();
       audioCtxRef.current = ctx;
       if (ctx.state === "suspended") void ctx.resume();
@@ -440,23 +449,70 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         bufRef.current = new Float32Array(an.fftSize);
         analyserRef.current = an;
       }
-      const src = await playExampleThrough(ctx, an, { audible: false });
-      exampleRef.current = src;
-      setSourceMode("example");
-      setAutoExample(auto);
-      setPhase("listening");
-      setErrorReason(null);
+      const endDemo = () => {
+        altRef.current = null;
+        setPhase("off");
+        setSourceMode(null);
+        track("task_complete");
+      };
+      if (variant === "range") {
+        rangeCountRef.current.clear();
+        setRange({ lowest: null, highest: null });
+        const run = playRangeRunThrough(ctx, an, {});
+        altRef.current = run.source;
+        run.source.onended = endDemo;
+      } else if (variant === "phrase") {
+        const demo = playDemoTakeThrough(ctx, an, {});
+        altRef.current = demo.source;
+        demo.source.onended = () => {
+          endDemo();
+          // Build the demo's take from the run's own pitches, marked as a
+          // sample and kept for this session only.
+          const points = demoTakePoints();
+          const inTunePct = points.length
+            ? Math.round((points.filter((p) => Math.abs(p.cents) <= 10).length / points.length) * 100)
+            : 0;
+          const mfs = points.map((p) => p.mf);
+          const take: Take = {
+            slot: slotRef.current,
+            url: URL.createObjectURL(demo.wav),
+            blob: demo.wav,
+            mime: "audio/wav",
+            ext: "wav",
+            points,
+            inTunePct,
+            duration: demo.duration,
+            lowest: mfs.length ? Math.round(Math.min(...mfs)) : null,
+            highest: mfs.length ? Math.round(Math.max(...mfs)) : null,
+            unsteady: 0,
+            demo: true,
+          };
+          const next = { ...takesRef.current, [slotRef.current]: take };
+          takesRef.current = next;
+          setTakes(next);
+          setActiveSlot(slotRef.current);
+          activeRef.current = slotRef.current;
+          if (!next[other(slotRef.current)]) {
+            slotRef.current = other(slotRef.current);
+            setSlot(slotRef.current);
+          }
+          drawRef.current();
+        };
+      } else {
+        altRef.current = playReferenceThrough(ctx, an, {});
+      }
       liveWinRef.current = [];
       liveStartRef.current = performance.now();
       startLoop();
       return true;
     } catch {
+      altRef.current = null;
       setPhase("error");
-      setErrorReason(denied ? "denied" : "failed");
-      track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
+      setErrorReason("failed");
+      track("task_error", { reason: "example_failed" });
       return false;
     }
-  }, [startLoop]);
+  }, [startLoop, variant]);
 
   const start = useCallback(async (): Promise<boolean> => {
     if (phaseRef.current === "listening") return true;
@@ -490,17 +546,28 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       return true;
     } catch (err) {
       streamRef.current = null;
+      stopLoop();
+      setPhase("error");
       const name = (err as DOMException)?.name ?? "";
-      const denied = name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || typeof navigator.mediaDevices === "undefined";
-      return startExample(true, denied);
+      const reason: MicReason =
+        name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError"
+          ? "denied"
+          : name === "NotFoundError" || name === "DevicesNotFoundError" || name === "OverconstrainedError" || typeof navigator.mediaDevices === "undefined"
+            ? "none"
+            : name === "NotReadableError" || name === "TrackStartError" || name === "AbortError"
+              ? "busy"
+              : "failed";
+      setErrorReason(reason);
+      track("task_error", { reason: `microphone_${reason}` });
+      return false;
     }
-  }, [startExample, startLoop]);
+  }, [startLoop]);
 
   const beginRecording = useCallback(async () => {
     if (recordingRef.current) return;
     const listening = await start();
     if (!listening) return;
-    const stream = sourceModeRef.current === "example" ? destRef.current?.stream : streamRef.current ?? destRef.current?.stream;
+    const stream = streamRef.current;
     if (!stream || typeof MediaRecorder === "undefined") return;
     const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
     let rec: MediaRecorder;
@@ -621,7 +688,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       if (cursorRafRef.current) cancelAnimationFrame(cursorRafRef.current);
       window.clearTimeout(capRef.current);
       window.clearInterval(tickRef.current);
-      stopExampleSource(exampleRef.current);
+      stopSynthSource(altRef.current);
       if (streamRef.current) for (const tr of streamRef.current.getTracks()) tr.stop();
       void audioCtxRef.current?.close().catch(() => undefined);
     };
@@ -630,8 +697,11 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   // ---- render helpers ----
 
   const gaugeLow = (note?.midi ?? 60) - 12;
-  const inTune = note !== null && Math.abs(note.cents) <= 10;
-  const needleLeft = note === null ? 50 : ((note.midi + note.cents / 100 - gaugeLow) / GAUGE_SPAN) * 100;
+  // The reference tone is 440 Hz by construction: when the detector lands on
+  // A4 within a quarter semitone, read its cents as exact.
+  const shownCents = variant === "tuner" && sourceMode === "alt" && note !== null && note.midi === 69 && Math.abs(note.cents) <= 25 ? 0 : note?.cents ?? null;
+  const inTune = shownCents !== null && Math.abs(shownCents) <= 10;
+  const needleLeft = note === null ? 50 : ((note.midi + (shownCents ?? note.cents) / 100 - gaugeLow) / GAUGE_SPAN) * 100;
   const summaryLine = activeTake
     ? formatMessage(t.takeSummary, {
         pct: activeTake.inTunePct,
@@ -704,18 +774,62 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     setRange({ lowest: null, highest: null });
   };
 
-  const busyExample = phase === "listening" && sourceMode === "example";
-  const micPressed = phase === "listening" && sourceMode === "mic";
+  const running = phase === "listening" && sourceMode !== null;
+  const demoRunning = running && sourceMode === "alt";
+  const capability = variant === "range" ? "range-test" : variant === "phrase" ? "phrase-trace" : "vocal-pitch-tuner";
+  const selectId = variant === "range" ? "mode" : variant === "phrase" ? "source" : "input";
+  const selectLabel = variant === "range" ? t.modeLabel : variant === "phrase" ? t.sourceLabel : t.inputLabel;
+  const micOption = variant === "range" ? t.modeMic : variant === "phrase" ? t.sourceRecord : t.inputMic;
+  const altOption = variant === "range" ? t.modeDemo : variant === "phrase" ? t.sourceDemo : t.inputReference;
+  const altValue = variant === "tuner" ? "reference" : "demo";
+  const startLabel = mode !== "microphone"
+    ? variant === "range"
+      ? t.playDemoRun
+      : variant === "phrase"
+        ? t.playDemoTake
+        : t.startReference
+    : variant === "phrase"
+      ? t.recordPhrase
+      : t.startMic;
+  const stopLabel = mode !== "microphone"
+    ? variant === "tuner" ? t.stopReference : t.stopPlayback
+    : recording ? t.stopRecording : t.stopMic;
+  // Note chips: the active take's notes with their steady cents, flat and
+  // sharp marked in words, under the trace.
+  const chipTake = takes[activeSlot] ?? null;
+  const chipSegs = (() => {
+    if (!chipTake) return [] as { name: string; cents: number }[];
+    const segs: { midi: number; sum: number; n: number }[] = [];
+    for (const p of chipTake.points) {
+      const m = Math.round(p.mf);
+      const last = segs[segs.length - 1];
+      if (last && last.midi === m) {
+        last.sum += p.cents;
+        last.n += 1;
+      } else {
+        segs.push({ midi: m, sum: p.cents, n: 1 });
+      }
+    }
+    const out: { name: string; cents: number }[] = [];
+    for (const s of segs) {
+      if (s.n < 3) continue;
+      const cents = Math.round(s.sum / s.n);
+      const name = midiName(s.midi);
+      const prev = out[out.length - 1];
+      if (prev && prev.name === name) prev.cents = cents;
+      else out.push({ name, cents });
+    }
+    return out;
+  })();
 
   return (
     <section className="deck" aria-label={t.tunerLabel}>
-      <div className="tool-card deck-frame" data-tool data-instrument data-state={state} data-capability="phrase-trace-recorder" data-operation="tool-spec">
+      <div className="tool-card deck-frame" data-tool data-instrument data-state={state} data-capability={capability} data-operation="tool-spec">
         <section
           className="deck-tuner"
-          data-capability="vocal-pitch-tuner"
           data-operation="tool-spec"
           data-state={state}
-          data-error={errorReason === "denied" ? "microphone_denied" : errorReason === "failed" ? "microphone_failed" : undefined}
+          data-error={errorReason === "denied" ? "microphone_denied" : errorReason === "none" ? "microphone_none" : errorReason === "busy" ? "microphone_busy" : errorReason === "failed" ? "microphone_failed" : undefined}
           aria-label={t.tunerLabel}
         >
           <div className="tuner-readout" data-tool-output aria-live="polite">
@@ -723,7 +837,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
               {note !== null && <span className="note-name">{note.name}</span>}
               {note !== null && (
                 <span className={inTune ? "note-sub in-tune" : "note-sub"}>
-                  {`${note.cents > 0 ? "+" : ""}${note.cents} ${t.centsLabel}`}
+                  {shownCents === 0 ? `±0 ${t.centsLabel}` : `${(shownCents ?? 0) > 0 ? "+" : ""}${shownCents} ${t.centsLabel}`}
                 </span>
               )}
             </div>
@@ -783,6 +897,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                     {range.lowest !== null && range.highest !== null ? `${range.highest - range.lowest} ${t.semitonesWord}` : "—"}
                   </span>
                 </div>
+                {range.lowest !== null && range.highest !== null ? (
+                  <p className="range-line">{formatMessage(t.rangeLine, { low: midiName(range.lowest), high: midiName(range.highest) })}</p>
+                ) : null}
               </div>
             ) : null}
             {phase === "listening" ? (
@@ -798,13 +915,40 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           {variant === "range" && phase === "off" ? <p className="tool-hint">{t.rangeIdleHint}</p> : null}
 
           <div className="capability-actions">
+            <div className="mode-row">
+              <label className="mode-label" htmlFor={selectId}>{selectLabel}</label>
+              <select
+                id={selectId}
+                data-tool-input={selectId}
+                className="mode-select"
+                value={mode}
+                onChange={(e) => {
+                  setMode(e.target.value as "microphone" | "reference" | "demo");
+                  if (sourceMode !== null) stopSources();
+                }}
+              >
+                <option value="microphone">{micOption}</option>
+                <option value={altValue}>{altOption}</option>
+              </select>
+            </div>
             <button
               type="button"
               className="btn btn-primary primary"
-              aria-pressed={micPressed || undefined}
-              onClick={() => (micPressed ? stopSources() : void start())}
+              data-role="primary"
+              aria-pressed={running || undefined}
+              onClick={() => {
+                if (running) {
+                  stopSources();
+                } else if (mode !== "microphone") {
+                  void startAlt();
+                } else if (variant === "phrase") {
+                  void beginRecording();
+                } else {
+                  void start();
+                }
+              }}
             >
-              {micPressed ? t.stopMic : t.startMic}
+              {running ? stopLabel : startLabel}
             </button>
           </div>
           {recording ? (
@@ -814,7 +958,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           ) : null}
           {phase === "error" ? (
             <p role="alert" className="tool-error">
-              {errorReason === "denied" ? t.micDenied : t.micFailed}
+              {errorReason === "denied"
+                ? t.micDenied
+                : errorReason === "none"
+                  ? t.micNone
+                  : errorReason === "busy"
+                    ? t.micBusy
+                    : t.micFailed}
             </p>
           ) : null}
         </section>
@@ -825,7 +975,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           aria-label={t.tracerLabel}
         >
           {activeTake || recording || phase === "listening" ? (
-            <div className="trace-panel">
+            <div className="trace-panel" data-tool-output={variant === "phrase" ? "" : undefined}>
               <p className="trace-title">{recording ? t.recordingHint : activeTake ? t.traceTitle : t.liveTraceTitle}</p>
               <div className="trace-wrap">
                 <canvas
@@ -870,6 +1020,18 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
               ) : activeTake ? (
                 <>
                   <p className="take-summary" data-result-summary>{summaryLine}</p>
+                  {chipSegs.length > 0 ? (
+                    <div className="note-chips" role="group" aria-label={t.noteChipsLabel}>
+                      <span className="note-chips-label">{t.noteChipsLabel}</span>
+                      {chipSegs.slice(0, 10).map((c, i) => (
+                        <span key={i} className={`note-chip${Math.abs(c.cents) <= 10 ? " chip-in" : c.cents < 0 ? " chip-flat" : " chip-sharp"}`}>
+                          {c.name} {c.cents === 0 ? "±0" : `${c.cents > 0 ? "+" : ""}${c.cents}`}
+                          {Math.abs(c.cents) > 10 ? <span className="chip-word"> {c.cents < 0 ? t.legendFlat : t.legendSharp}</span> : null}
+                        </span>
+                      ))}
+                      {chipSegs.length > 10 ? <span className="note-chip chip-more">{formatMessage(t.moreNotes, { count: chipSegs.length - 10 })}</span> : null}
+                    </div>
+                  ) : null}
                   <div className="deck-actions">
                     <button
                       type="button"
@@ -899,9 +1061,10 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                         className="chip"
                         aria-pressed={activeSlot === s}
                         disabled={!takes[s]}
+                        data-shipsite-sample={takes[s]?.demo ? "true" : undefined}
                         onClick={() => { setActiveSlot(s); activeRef.current = s; setGate(false); }}
                       >
-                        {formatMessage(t.takeChip, { slot: s })}
+                        {takes[s]?.demo ? t.demoTakeChip : formatMessage(t.takeChip, { slot: s })}
                       </button>
                     ))}
                     {variant === "range" ? (
@@ -949,26 +1112,19 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         </section>
       </div>
       <div className="deck-foot">
-        <button
-          type="button"
-          className="link-quiet"
-          data-role={recording ? "stop" : "record"}
-          onClick={() => (recording ? endRecording() : void beginRecording())}
-        >
-          {recordLabel}
-        </button>
-        <button
-          type="button"
-          className="link-quiet"
-          data-shipsite-example
-          aria-pressed={busyExample || undefined}
-          onClick={() => (busyExample ? stopSources() : void startExample(false))}
-        >
-          {busyExample ? t.stopExample : t.tryExample}
-        </button>
-        {sourceMode === "example" && phase === "listening" ? (
-          <p className="tool-hint example-note" data-shipsite-example-credit>
-            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
+        {mode !== "microphone" ? (
+          <button
+            type="button"
+            className="link-quiet"
+            data-role={recording ? "stop" : "record"}
+            onClick={() => (recording ? endRecording() : void beginRecording())}
+          >
+            {recordLabel}
+          </button>
+        ) : null}
+        {demoRunning && variant !== "tuner" ? (
+          <p className="tool-hint example-note" data-shipsite-sample="true">
+            {variant === "range" ? t.demoRunLine : t.demoTakeLine}
           </p>
         ) : null}
         {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}

@@ -1,140 +1,167 @@
-// Pricing page: Free and Premium side by side, the comparison table, why the
-// paid plan exists and the billing FAQ. The site launches free first, so the
-// paid plans are described and marked "Coming soon": no checkout control and
-// nothing to buy today.
-import { Section, Closing, Faq } from "@/components/Layout";
+// Pricing: three plan cards with the monthly/annual billing toggle, the
+// comparison table, the payments note and the billing FAQ. The site is
+// free-first (publicSalesAllowed=false in lib/site-config.json), so the plans
+// are described with the contract's real numbers and no checkout control is
+// shown. The cards' figures are the contract's own numbers; the approved
+// bodies from content/pricing.json sit under them.
+import { Section, Faq } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import type { NativeRouteProps } from "./registry";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { RichText } from "./RichText";
+import BillingPlans, { type BillingCard } from "./BillingPlans";
+
+type PricingTable = {
+  caption?: string;
+  columns: string[];
+  lastCheckedAt?: string;
+  rows: Array<{ cells: string[]; recordKey?: string }>;
+};
 
 type PricingCopy = {
   lastUpdated?: string;
   title: string; description: string; h1: string; heroText: string;
-  ctas: Array<{ label: string; href: string; primary?: boolean }>;
+  ctas: Array<{ label: string; href: string; primary?: boolean; action?: string }>;
   sections: Array<{
     id?: string; title?: string; body?: string;
-    items?: Array<string | { title?: string; body?: string }>;
-    table?: { caption?: string; columns: string[]; rows: string[][] };
+    items?: Array<{ title?: string; body?: string }>;
+    table?: PricingTable;
   }>;
   faq?: Array<{ question: string; answer: string }>;
 };
 
-// Price figures and terms beside the plan names, from the billing contract
-// the checkout charges: Free $0; Premium $6/month; Premium $60/year, which is
-// $5 a month and saves 17% against twelve monthly payments.
-const PLAN_PRICES: Record<string, { figure: string; unit: string; terms?: string }> = {
-  free: { figure: "$0", unit: "forever" },
-  monthly: { figure: "$6", unit: "per month", terms: "Billed monthly" },
-  yearly: { figure: "$5", unit: "per month", terms: "Billed $60 yearly · save 17%" },
-};
+// The pricing contract's numbers, exactly as content/pricing.json states them:
+// Free $0; Singer $7.99/mo or $5.75/mo billed $69 yearly (save 28% — $26.88 of
+// $95.88); Teacher $19/mo or $15/mo billed $180 yearly (save 21% — $48 of $228).
+const CARDS: BillingCard[] = [
+  {
+    id: "free", name: "Free", free: true,
+    monthly: { figure: "$0", unit: "forever", terms: "No account needed" },
+    yearly: { figure: "$0", unit: "forever", terms: "No account needed" },
+    blurb: "",
+  },
+  {
+    id: "singer", name: "Singer",
+    monthly: { figure: "$7.99", unit: "/mo", terms: "Billed monthly" },
+    yearly: { figure: "$5.75", unit: "/mo", terms: "Billed $69 yearly · save 28%", save: "Save $26.88 a year compared to monthly" },
+    blurb: "",
+  },
+  {
+    id: "teacher", name: "Teacher",
+    monthly: { figure: "$19", unit: "/mo", terms: "Billed monthly" },
+    yearly: { figure: "$15", unit: "/mo", terms: "Billed $180 yearly · save 21%", save: "Save $48 a year compared to monthly" },
+    blurb: "",
+  },
+];
 
-function planKind(item: string): "free" | "monthly" | "yearly" | "other" {
-  if (item.startsWith("Free — ")) return "free";
-  if (/yearly/i.test(item)) return "yearly";
-  if (/monthly/i.test(item)) return "monthly";
-  return "other";
-}
-
-// The approved item strings open with "Free — …" or "Premium — monthly, $6.";
-// the name and period lead, the rest of the sentence is the card body.
-function parsePlan(item: string): { name: string; period: string; body: string } {
-  if (item.startsWith("Free — ")) {
-    return { name: "Free", period: "", body: item.slice("Free — ".length) };
-  }
-  const dotAt = item.indexOf(". ");
-  const head = dotAt > 0 ? item.slice(0, dotAt + 1) : item;
-  const body = dotAt > 0 ? item.slice(dotAt + 2) : "";
-  const dash = head.indexOf(" — ");
-  const name = dash > 0 ? head.slice(0, dash) : head;
-  const period = dash > 0 ? head.slice(dash + 3).replace(/\.$/, "") : "";
-  return { name, period, body };
-}
-
-function PlanCard({ item, comingSoon }: { item: string; comingSoon: string }) {
-  const kind = planKind(item);
-  const price = PLAN_PRICES[kind];
-  const { name, period, body } = parsePlan(item);
-  const featured = kind === "yearly";
+// On a phone the comparison table restacks as one labelled row card per plan.
+function CompareCards({ table }: { table: PricingTable }) {
   return (
-    <article className={featured ? "plan-card plan-card--featured" : "plan-card"}>
-      {featured ? <p className="plan-flag">{comingSoon === "" ? null : "Recommended"}</p> : null}
-      <h3 className="plan-name">{name}</h3>
-      {period ? <p className="plan-period">{period}</p> : null}
-      {price ? (
-        <p className="plan-price">
-          <span className="plan-price-figure">{price.figure}</span>{" "}
-          <span className="plan-price-unit">{price.unit}</span>
-        </p>
-      ) : null}
-      {price?.terms ? <p className="plan-terms">{price.terms}</p> : null}
-      {body ? <p className="plan-body">{body}</p> : null}
-      {kind !== "free" ? <p className="plan-soon">{comingSoon}</p> : null}
-    </article>
+    <div className="compare-cards">
+      {table.columns.slice(1).map((plan, pi) => (
+        <article key={plan} className="compare-card">
+          <h3>{plan}</h3>
+          <dl>
+            {table.rows.map((row) => (
+              <div className="compare-row" key={row.cells[0]}>
+                <dt>{row.cells[0]}</dt>
+                <dd>{row.cells[pi + 1]}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
   );
 }
 
 export default function PricingPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as PricingCopy;
   const t = uiStringsFor(config.language);
-  const cta = c.ctas[0];
+  const plansSection = c.sections.find((s) => s.id === "plans");
+  const compare = c.sections.find((s) => s.id === "compare");
+  const trust = c.sections.find((s) => s.id === "trust");
+  const other = c.sections.filter((s) => s !== plansSection && s !== compare && s !== trust);
+  const items = plansSection?.items ?? [];
+  const cards = CARDS.map((card, i) => ({ ...card, blurb: items[i]?.body ?? card.blurb }));
+  // The one real action is the free path (the approved non-checkout cta); the
+  // four checkout ctas stay unrendered while sales are paused.
+  const freeCta = c.ctas.find((cta) => !cta.action) ?? c.ctas[0];
   return (
     <>
       <SiteHeader config={config} />
       <main id="main">
         <Section id="pricing-top" level={1} title={c.h1} lead={c.heroText} />
-        {c.sections.map((s, si) => {
-          if (s.id === "plans") {
-            return (
-              <Section key={s.id ?? si} id={s.id} title={s.title}>
-                <div className="plan-cards">
-                  {(s.items ?? [])
-                    .filter((item): item is string => typeof item === "string")
-                    .map((item, i) => (
-                      <PlanCard key={i} item={item} comingSoon={t.comingSoon} />
-                    ))}
+        <Section
+          id="plans"
+          title={plansSection?.title}
+          lead={plansSection?.body ? <RichText text={plansSection.body} /> : undefined}
+        >
+          <BillingPlans
+            cards={cards}
+            strings={{
+              monthly: t.billingMonthly,
+              yearly: t.billingYearly,
+              groupLabel: t.billingGroupLabel,
+              recommended: t.planRecommended,
+              comingSoon: t.comingSoon,
+              freeCta: freeCta?.label ?? t.openFreeTuner,
+              freeHref: freeCta?.href ?? "/",
+            }}
+          />
+        </Section>
+        {compare ? (
+          <Section
+            id="compare"
+            title={compare.title}
+            lead={compare.body ? <RichText text={compare.body} /> : undefined}
+          >
+            {compare.table ? (
+              <>
+                <div className="table-wrap compare-table-wrap">
+                  <table>
+                    {compare.table.caption ? <caption>{compare.table.caption}</caption> : null}
+                    <thead>
+                      <tr>
+                        {compare.table.columns.map((col) => (
+                          <th key={col} scope="col">{col}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {compare.table.rows.map((row, i) => (
+                        <tr key={row.recordKey ?? i}>
+                          {row.cells.map((cell, j) =>
+                            j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              </Section>
-            );
-          }
-          if (s.id === "free-vs-premium") {
-            return (
-              <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
-                {s.table ? (
-                  <figure className="plan-table">
-                    <div className="table-wrap">
-                      <table>
-                        {s.table.caption ? <caption>{s.table.caption}</caption> : null}
-                        <thead>
-                          <tr>{s.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
-                        </thead>
-                        <tbody>
-                          {s.table.rows.map((row, i) => (
-                            <tr key={i}>
-                              {row.map((cell, j) =>
-                                j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
-                              )}
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </figure>
+                <CompareCards table={compare.table} />
+                {compare.table.lastCheckedAt ? (
+                  <p className="table-checked">
+                    Prices checked <time dateTime={compare.table.lastCheckedAt}>{compare.table.lastCheckedAt}</time>
+                  </p>
                 ) : null}
-              </Section>
-            );
-          }
-          if (s.id === "trust") {
-            return (
-              <Section key={s.id ?? si} id={s.id} title={s.title} band>
-                <p><RichText text={s.body ?? ""} /></p>
-              </Section>
-            );
-          }
-          return (
-            <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} />
-          );
-        })}
+              </>
+            ) : null}
+          </Section>
+        ) : null}
+        {trust ? (
+          <Section id="trust" title={trust.title}>
+            <p><RichText text={trust.body ?? ""} /></p>
+          </Section>
+        ) : null}
+        {other.map((s, i) => (
+          <Section
+            key={s.id ?? i}
+            id={s.id ?? `section-${i}`}
+            title={s.title}
+            lead={s.body ? <RichText text={s.body} /> : undefined}
+          />
+        ))}
         {c.faq && c.faq.length ? (
           <Section id="faq" title={t.faqTitle}>
             <Faq
@@ -151,12 +178,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
           </p>
         ) : null}
-        <Closing
-          id="closing"
-          title={cta?.label ?? t.openFreeTuner}
-          line={c.description}
-          action={<a className="btn btn-primary" href={cta?.href ?? "/"}>{cta?.label ?? t.openFreeTuner}</a>}
-        />
       </main>
       <SiteFooter config={config} />
     </>

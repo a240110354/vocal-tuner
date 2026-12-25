@@ -2,7 +2,7 @@
   "title": "Vocal Tuner – Free Online Pitch Monitor for Singers",
   "description": "Vocal Tuner shows your pitch in real time in your browser: the note name, how many cents you are off, and your mic level. Free, no sign-up, nothing is uploaded.",
   "h1": "Vocal Tuner",
-  "heroText": "Sing into your microphone and see the note you are closest to, plus how far off you are in cents, while you sing. Vocal Tuner is free, needs no account, and every sound is measured right on your device — your voice is never uploaded. If you want to know how low and high you can go, the vocal range test runs the same way. Paid singing apps such as [Singing Carrots](https://singingcarrots.com/) ask you to create an account before they analyze your pitch (as of 30 Dec 2026); here the tuner starts working on the first screen, and a paid plan only adds cloud-saved practice history.",
+  "heroText": "Sing into your microphone and see the note you are closest to, plus how far off you are in cents, while you sing. Vocal Tuner is free, needs no account, and every sound is measured right on your device — your voice is never uploaded. If you want to know how low and high you can go, the vocal range test runs the same way. Paid singing apps such as [Singing Carrots](https://singingcarrots.com/) ask you to create an account before they analyze your pitch (as of 24 Dec 2026); here the tuner starts working on the first screen, and a paid plan only adds cloud-saved practice history.",
   "ctas": [
     {
       "label": "Check my pitch now",
@@ -58,7 +58,7 @@
         },
         {
           "title": "Start failed",
-          "body": "If the microphone itself fails to start, you get that reason on screen with a retry hint. A separate Play a sample button sits beside it, so you can see the display move before you grant anything — it never starts on its own."
+          "body": "If the microphone itself fails to start, you get that reason on screen with a retry hint. To see the display move before granting anything, switch Input to Reference tone A4 and press start: the display follows the reference tone without touching your microphone, and nothing plays until you choose it."
         },
         {
           "title": "Fix it and keep going",

@@ -21,6 +21,7 @@ const primary = {
   micLabel: "Microphone",
   micDefault: "Default microphone",
   startMic: "Start microphone",
+  closingCheck: "Check your pitch again",
   startingMic: "Starting microphone…",
   stopMic: "Stop microphone",
   noteLabel: "Note",
@@ -29,6 +30,8 @@ const primary = {
   keysLabel: "Piano reference, C3 to C5 — the key you sing is highlighted",
   levelLabel: "Mic level",
   micDenied: "No microphone could be opened — the browser blocked it. Allow microphone access in your browser for this site, then press Start microphone again.",
+  micNone: "No microphone could be opened — none was found. Connect a microphone (a headset mic works) and press Start microphone again.",
+  micBusy: "No microphone could be opened — another app is using it. Close that app, then press Start microphone again.",
   micFailed: "No microphone could be opened. Check that one is connected and not in use by another app, then try again.",
   // input and mode selection (each tool asks how to run: mic, or its built-in sample)
   inputLabel: "Input",
@@ -43,6 +46,7 @@ const primary = {
   modeMic: "Test with microphone",
   modeDemo: "Watch a demo run",
   playDemoRun: "Play the demo run",
+  playDemoTake: "Play the demo take",
   stopPlayback: "Stop",
   demoTakeLine: "Demo take — four notes, two deliberately off: C4, E4, G4, C5.",
   demoRunLine: "Demo run — down to G3 and up to E5.",
@@ -83,6 +87,10 @@ const primary = {
   faqTitle: "Frequently asked questions",
   tuneNow: "Tune your voice now",
   rangeTestNow: "Open the tuner and start your microphone",
+  closingRange: "Take the range test again",
+  closingPhrase: "Record another phrase",
+  tryItTuner: "Try it in Vocal Tuner",
+  tryOnTuner: "Try it on the tuner",
   openFreeTuner: "Open the free tuner",
   comingSoon: "Coming soon",
   // recording deck: the tuner and the phrase trace share one instrument
@@ -122,6 +130,20 @@ const primary = {
   premiumOfferButton: "Get Premium — $6/month",
   premiumOfferTerms: "Renews at $6/month · cancel anytime.",
   clearTakes: "Clear recordings",
+  // pricing page: the billing toggle and the featured-plan marker
+  billingMonthly: "Monthly",
+  billingYearly: "Yearly",
+  billingGroupLabel: "Billing period",
+  planRecommended: "Recommended",
+  // contact form states and field labels
+  contactEmailLabel: "Your email",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessageLabel: "Your message",
+  contactMessagePlaceholder: "What the tuner showed, what you expected, and where it went wrong…",
+  contactSend: "Send a message",
+  contactSending: "Sending…",
+  contactSent: "Your message was received. The owner reads every message and replies in the order messages arrive.",
+  contactFail: "The message was not sent. Check your connection and try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
