@@ -1291,7 +1291,7 @@ a:focus-visible {
 .plan-card--featured {
   background: color-mix(in srgb, var(--accent) 7%, var(--surface));
 }
-.plan-flag {
+.plan-card .plan-flag {
   margin: 0;
   align-self: flex-start;
   font-size: 0.8125rem;
