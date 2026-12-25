@@ -1,115 +1,156 @@
 {
-  "title": "Vocal Tuner Pricing — Free Tool and Practice Plan",
-  "description": "The live tuner, range test and two-take comparison are free. Premium keeps, downloads and syncs your recorded takes. Cancel anytime.",
-  "lastUpdated": "2026-12-19",
+  "title": "Vocal Tuner Pricing – Free Tool, Pro Plan & 30-Day Pass",
+  "description": "Vocal Tuner is free on your device with no sign-up. Pro adds 200 cloud tuned minutes a month from $6, or a 30-Day Pass with 300 minutes for $12.",
   "h1": "Vocal Tuner pricing",
-  "heroText": "Sing with the tuner, record two takes, hear where you drift. Everything on this page about keeping and comparing your recordings describes Premium. You do not need an account, a subscription or a download to improve your pitching: the free tuner does that today, in this tab. Upgrade when you want your work to follow you.",
+  "heroText": "Vocal Tuner is for singers and producers who want vocals in tune without installing anything. Tuning a recording on your own device is free, with no sign-up. The paid plans add cloud tuned minutes: the same pitch correction run on the site's server with more computing power, for long files that should not wait on your machine.",
   "ctas": [
-    { "label": "Open the free tuner", "href": "/", "primary": false }
+    {
+      "label": "Open the free tool",
+      "href": "/",
+      "primary": true
+    }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Free and Premium, side by side",
+      "title": "Plans",
+      "body": "",
       "items": [
-        "Free — every tuner feature: live note detection, the ±10-cent gauge, the piano-key strip and the two-take comparison. Your last take stays in this browser.",
-        "Premium — monthly, $6. Everything in Free, plus: your saved practice history on any device, download of every recorded take as a WAV file, and sync across 5 devices.",
-        "Premium — yearly, $60. The same Premium on an annual plan: about $5 a month, two months' price a year. This is the recommended plan and the one the page leads with."
+        {
+          "title": "Free – $0",
+          "body": "Works entirely on your device. Detects each note's pitch, corrects off-pitch notes with adjustable strength and retune speed, exports WAV, and gives live mic pitch feedback. No sign-up, no count, nothing uploaded."
+        },
+        {
+          "title": "Pro – $3 your first month, then $6/month",
+          "body": "Everything the free tool does on your device, plus 200 cloud tuned minutes a month for long files. Regular price $6/month; new customers pay $3 for the first month, one time. Cancel anytime."
+        },
+        {
+          "title": "Pro yearly – $5/month, billed $60 yearly",
+          "body": "Save 17% against paying monthly. Same 200 cloud tuned minutes a month, billed once a year."
+        },
+        {
+          "title": "30-Day Pass – $12 once",
+          "body": "300 cloud tuned minutes over 30 days, then it ends. No renewal, made for one project."
+        }
       ]
     },
     {
-      "id": "free-vs-premium",
-      "title": "What the paid plan actually adds",
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
       "table": {
-        "columns": ["What", "Free", "Premium"],
-        "rows": [
-          ["Downloadable recordings per month", "—", "100 per month"],
-          ["Saved practice sessions", "This device only", "500 saved sessions"],
-          ["Devices", "This browser", "5 devices, always in sync"],
-          ["Price", "$0", "$6 / month or $60 / year"],
-          ["Status", "Working today", "Coming soon"]
+        "caption": "Plan comparison",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly",
+          "30-Day Pass"
         ],
-        "status": "working"
-      },
-      "body": "The figures above are what the site charges and allows, and they are the same numbers the checkout enforces. The free column is live in this tab right now; the Premium column opens the day payments pass their end-to-end test."
+        "rows": [
+          {
+            "cells": [
+              "Cloud tuned minutes",
+              "None",
+              "200 a month",
+              "200 a month"
+            ],
+            "status": "working",
+            "recordKey": "plan-cloud-minutes",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "How long it lasts",
+              "Always",
+              "Monthly renewal",
+              "Yearly renewal"
+            ],
+            "status": "working",
+            "recordKey": "plan-duration",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Processing location",
+              "Your device",
+              "Cloud + your device",
+              "Cloud + your device"
+            ],
+            "status": "working",
+            "recordKey": "plan-processing",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Sign-up needed",
+              "No",
+              "Comes with purchase",
+              "Comes with purchase"
+            ],
+            "status": "working",
+            "recordKey": "plan-signup",
+            "observedAt": "2026-12-25"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$3 first month, then $6/month",
+              "$60/year ($5/month)"
+            ],
+            "status": "working",
+            "recordKey": "plan-price",
+            "observedAt": "2026-12-25"
+          }
+        ]
+      }
     },
     {
-      "id": "why-paid",
-      "title": "Why the tuner stays free and what the paid plan pays for",
-      "body": "Pitch detection runs in your browser, so a session costs the site almost nothing and stays free. Storage does not: keeping five hundred practice sessions, a hundred WAV downloads a month and live sync across five devices is real storage and real work, and that is what the Premium price above covers. That is the whole paid plan — nothing in the tuner itself is held back, and there is no premium-only note detection, no premium-only accuracy and no export watermark."
-    },
-    {
-      "id": "trust",
-      "title": "The guarantee the paid plan is sold under",
-      "body": "Subscriptions renew monthly or yearly until you cancel, and cancelling takes one click in your account — the plan runs to the end of the period you paid for and stops there. Payment is handled by the payment provider; the site never sees your card. If a charge went out and the paid features did not work, that charge is refunded. Until payments are switched on there is nothing to subscribe to and nothing that can charge you."
+      "id": "buy",
+      "title": "Get started",
+      "body": "The free tool needs no plan. Buy a plan only when long files should run in the cloud instead of on your machine.",
+      "items": [
+        {
+          "title": "Pro monthly",
+          "body": "Your first month for $3 (new customers, one time), then $6/month for 200 cloud tuned minutes a month."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "$5/month, billed $60 yearly. Save 17% against the monthly price."
+        },
+        {
+          "title": "30-Day Pass",
+          "body": "$12 once for 300 cloud tuned minutes over 30 days."
+        }
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Is the tuner really free?",
-      "answer": "Yes. The live tuner, the range test and the two-take comparison run in your browser with no account, no card and no limit on how often you use them. Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history. Saving that history to the site is the part Premium charges for."
+      "question": "What is a cloud tuned minute?",
+      "answer": "A minute of your recording processed on Vocal Tuner's server instead of your device, for long files you would rather not wait for locally. The pitch-correction algorithm is the same; the cloud has more computing power."
     },
     {
-      "question": "What exactly does Premium add?",
-      "answer": "Three things: your last hundred takes a month downloadable as WAV files, your practice history saved to your account so it is there on any device, and sync across five devices. The pitch detection itself is identical on both plans."
+      "question": "Is there a free trial of cloud tuning?",
+      "answer": "No cloud tuned minutes are free. The on-device tool, which handles most jobs, is free without limits and needs no account, so you can judge quality before paying."
     },
     {
-      "question": "Why do the plans say Coming soon?",
-      "answer": "The buy buttons go live only after payment and download delivery have passed their end-to-end tests, so no one can subscribe to something that does not work yet. The tuner you can use right now is the finished free product; Premium opens when its checkout and storage are verified."
+      "question": "What happens when my minutes run out?",
+      "answer": "The tool tells you plainly that this month's tuned minutes are used and points you to the free device path or a larger plan. Nothing fails silently."
     },
     {
-      "question": "How do I cancel?",
-      "answer": "From your account page, one click. The plan runs to the end of the period you already paid for and does not renew; you are never charged again after cancelling."
+      "question": "How do refunds and cancelling work?",
+      "answer": "Cancelling stops the next renewal and keeps your access to the end of the paid period. Refund terms and how to request one are on the [Refunds & Cancellation](/refund/) page."
     },
     {
-      "question": "Will the price change?",
-      "answer": "The prices on this page are what the checkout charges: $6 a month, or $60 a year on the annual plan. If they ever change, existing subscribers keep their price until their current period ends, and the new price shows here before it is charged to anyone."
+      "question": "Where does my audio go on a cloud tuned minute?",
+      "answer": "Each cloud tuned minute sends your recording to Vocal Tuner's server to be processed. The free path never uploads anything; details are on the [Privacy Policy](/privacy/) page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Is the tuner really free?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The live tuner, the range test and the two-take comparison run in your browser with no account, no card and no limit on how often you use them. Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history. Saving that history to the site is the part Premium charges for."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What exactly does Premium add?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Three things: your last hundred takes a month downloadable as WAV files, your practice history saved to your account so it is there on any device, and sync across five devices. The pitch detection itself is identical on both plans."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Why do the plans say Coming soon?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The buy buttons go live only after payment and download delivery have passed their end-to-end tests, so no one can subscribe to something that does not work yet. The tuner you can use right now is the finished free product; Premium opens when its checkout and storage are verified."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How do I cancel?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "From your account page, one click. The plan runs to the end of the period you already paid for and does not renew; you are never charged again after cancelling."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will the price change?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The prices on this page are what the checkout charges: $6 a month, or $60 a year on the annual plan. If they ever change, existing subscribers keep their price until their current period ends, and the new price shows here before it is charged to anyone."
-        }
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Vocal Tuner pricing",
+    "url": "https://vocaltuner.website/pricing/"
   }
 }

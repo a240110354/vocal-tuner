@@ -1,39 +1,54 @@
 {
-  "title": "Refund and Cancellation Policy — Vocal Tuner",
-  "description": "How to cancel the Practice plan and what happens to a charge: cancel anytime, the plan runs to the end of the paid period, and a wrong charge is made right through the contact form.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "",
-  "ctas": [],
+  "title": "Vocal Tuner – Refunds & Cancellation",
+  "description": "Refund and cancellation terms for Vocal Tuner plans: how to cancel, what happens to your access, and how to request a refund through the contact form.",
+  "h1": "Refunds & Cancellation",
+  "heroText": "You can cancel a Vocal Tuner plan at any time, and refunds follow the simple rules on this page. All requests go through the contact form with the email you used at checkout.",
+  "ctas": [
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "cancel",
-      "title": "Cancelling",
-      "body": "Cancel whenever you like, from your account settings or by a message through the contact page. Cancellation stops the next charge. The plan stays active until the end of the period you already paid for, so a monthly subscriber who cancels mid-month keeps the remaining weeks."
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Cancel whenever you like. Cancelling stops the next renewal; your plan, and its remaining cloud tuned minutes, keep working to the end of the period you already paid for. A cancelled plan does not renew automatically."
     },
     {
       "id": "refunds",
       "title": "Refunds",
-      "body": "If a charge was made in error, if you were charged after cancelling, or if the plan plainly did not do what this site says it does, write to the owner through the contact form (or to [hello@vocaltuner.website](mailto:hello@vocaltuner.website)) with the date and amount of the charge and it will be refunded. Refunds go back to the original card through Stripe and usually take a few days to appear on your statement."
+      "body": "Refund rules are short, and each request is read by the owner rather than a bot.",
+      "items": [
+        {
+          "title": "Within 14 days",
+          "body": "If a first payment does not work for you, request a refund within 14 days of buying it and it is granted."
+        },
+        {
+          "title": "Later renewals",
+          "body": "If you are charged for a renewal you did not want, ask within 14 days of that charge for a refund of it."
+        },
+        {
+          "title": "30-Day Pass",
+          "body": "Refundable within 14 days of purchase if its cloud tuned minutes are still unused."
+        }
+      ]
     },
     {
-      "id": "plans",
-      "title": "What this page does not promise",
-      "body": "A plan used normally for the period it covered is not refunded retroactively simply because it was later cancelled — cancelling is the way to stop future charges, and it always works. This policy covers the Practice plan only; the free tool takes no money, so there is nothing to refund. Everything in the [how to sing in tune guide](/how-to-sing-in-tune/) can be practised with the free tuner alone."
-    },
-    {
-      "id": "terms",
-      "title": "The full terms",
-      "body": "Refunds and cancellations form part of our [terms of service](/terms/). Where wording there and here ever differ, the terms of service are the controlling document. To cancel or ask for a refund, use the [contact page](/contact/)."
+      "id": "how-to-request",
+      "title": "How to request",
+      "body": "Use the [contact form](/contact/) with the email you used at checkout, the plan, and roughly when you paid. Approved refunds go back to the original payment method; they usually appear within a few business days, depending on your bank. The [Terms of Use](/terms/) cover the rest of the agreement."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Refund and Cancellation Policy",
-    "publisher": {
+    "headline": "Refunds & Cancellation",
+    "author": {
       "@type": "Organization",
-      "name": "Vocal Tuner",
-      "email": "hello@vocaltuner.website"
-    }
+      "name": "Vocal Tuner"
+    },
+    "url": "https://vocaltuner.website/refund/"
   }
 }

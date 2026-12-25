@@ -1,51 +1,60 @@
 {
-  "title": "Privacy Policy \u2014 Vocal Tuner",
-  "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
+  "title": "Vocal Tuner – Privacy Policy",
+  "description": "How Vocal Tuner handles your audio and data: the free tool processes audio entirely on your device and never uploads it; cloud tuned minutes send your recording to our server.",
   "h1": "Privacy Policy",
-  "lastUpdated": "2026-12-14",
-  "heroText": "",
+  "heroText": "This policy explains what Vocal Tuner does with your audio and your data. The free tool never uploads anything, while a cloud tuned minute does.",
   "ctas": [],
   "sections": [
     {
-      "id": "audio",
-      "title": "Your singing stays on your device",
-      "body": "The tuner listens through your browser's microphone access and works as a chromatic tuner: it detects the vocal pitch of what you sing in real time on your device. A recorded phrase and its pitch trace are stored in your browser only. No audio, recording or pitch data is ever sent to a server, so there is nothing of yours to leak, sell or lose."
+      "id": "device-lane",
+      "title": "The free tool: nothing leaves your device",
+      "body": "The free tool does all of its browser audio processing locally: pitch detection, correction and the WAV export happen on your own machine, and your recordings are never uploaded to any server. Closing the tab leaves your audio where it was.",
+      "items": [
+        {
+          "title": "Microphone feedback",
+          "body": "The live pitch display listens through your microphone for that session only. The audio is analysed in your browser in real time and is not recorded or stored."
+        }
+      ]
     },
     {
-      "id": "messages",
-      "title": "Contact messages",
-      "body": "If you write through the contact page, the site keeps your message so the owner can read and answer it. Messages are kept no longer than needed to handle your question; ask for deletion in the same form and it is done. The site's own mailbox is [hello@vocaltuner.website](mailto:hello@vocaltuner.website), and a message sent there is handled the same way."
+      "id": "cloud-lane",
+      "title": "Cloud tuned minutes",
+      "body": "When a paid plan processes a recording in the cloud, that recording is sent to Vocal Tuner's server, processed there to produce the corrected file, and handled only to deliver your result back to you.",
+      "items": [
+        {
+          "title": "Account data",
+          "body": "A purchase creates an account with your email address so your plan and its remaining minutes can be recognised."
+        },
+        {
+          "title": "Payments",
+          "body": "Payments are handled by Stripe. Vocal Tuner never sees your card details."
+        }
+      ]
     },
     {
-      "id": "accounts-payments",
-      "title": "Payments",
-      "body": "Paid plans are sold through Stripe. Card details go to Stripe, not to this site. The site keeps only the records Stripe returns: your plan, its status and the last four digits of the card, so billing questions can be answered."
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "You can ask what data is kept about you or request deletion of your account data at any time through the [contact form](/contact/). Questions about cookies are answered on the [Cookie Policy](/cookies/) page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use the free tool?",
+      "answer": "No. The free tool works on the first screen with no sign-in, no count and nothing uploaded."
     },
     {
-      "id": "cookies",
-      "title": "No tracking, no advertising",
-      "body": "The site carries no advertising and runs no third-party analytics or advertising trackers. See the cookie policy for the few cookies the site itself sets."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
-    },
-    {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "If how the site handles data changes, this page says so with the date of the change. Questions about anything here go through the contact page; mention this policy and what you would like done."
+      "question": "Is my recording kept after a cloud tuned minute?",
+      "answer": "Cloud processing exists to hand you the corrected file. If you have a question about a specific file, ask through the contact form with the time and plan you used."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "Privacy Policy",
-    "dateModified": "2026-12-14",
-    "publisher": {
+    "author": {
       "@type": "Organization",
-      "name": "Vocal Tuner",
-      "email": "hello@vocaltuner.website"
-    }
+      "name": "Vocal Tuner"
+    },
+    "url": "https://vocaltuner.website/privacy/"
   }
 }

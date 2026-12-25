@@ -1,9 +1,15 @@
 {
   "available": [
-    "/images/entities/downloadable-recordings-per-month.svg",
-    "/images/entities/saved-practice-sessions.svg",
-    "/images/entities/devices-your-practice-syncs-to.svg",
-    "/images/entities/price.svg"
+    "/images/entities/lane-where.svg",
+    "/images/entities/lane-upload.svg",
+    "/images/entities/lane-signin.svg",
+    "/images/entities/lane-allowance.svg",
+    "/images/entities/lane-bestfor.svg",
+    "/images/entities/plan-cloud-minutes.svg",
+    "/images/entities/plan-duration.svg",
+    "/images/entities/plan-processing.svg",
+    "/images/entities/plan-signup.svg",
+    "/images/entities/plan-price.svg"
   ],
   "missing": []
 }

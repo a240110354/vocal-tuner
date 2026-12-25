@@ -1,74 +1,45 @@
 {
-  "title": "Terms of Service — Vocal Tuner",
-  "description": "The terms for using Vocal Tuner: free and Premium use, your recordings, billing, acceptable use and limits of liability.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover your use of vocaltuner.website. Plain summary: the tuning tools are free to use as they are; Premium is a subscription billed through a verified payment provider; the recordings you make stay yours. By using the site you agree to these terms.",
+  "title": "Vocal Tuner – Terms of Use",
+  "description": "The terms that apply when you use Vocal Tuner: your rights over your audio, what the service is, and the rules for paid plans.",
+  "h1": "Terms of Use",
+  "heroText": "By using Vocal Tuner you agree to these terms. Vocal Tuner is an independent site run by its owner, provided as it is, for tuning vocals and practising pitch.",
   "ctas": [],
-  "lastUpdated": "2026-12-13",
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "Vocal Tuner is an independent site run by its owner, for personal singing practice. You may use the free tools — the tuner, range test and take comparison — without an account. You need your own device with a working microphone; the site analyses your singing on your device, and we make no promise it works on every browser."
-    },
-    {
-      "id": "premium-and-billing",
-      "title": "Premium subscriptions and billing",
-      "body": "Premium is billed monthly or yearly in advance, at the prices shown on the [pricing page](/pricing/), through our payment provider. It renews until you cancel; cancelling stops the next charge and your plan runs to the end of the paid period. Refunds follow the refund policy page. We may change prices with notice before your next renewal."
-    },
-    {
-      "id": "your-recordings",
-      "title": "Your recordings and data",
-      "body": "Recordings you make with the free tools are stored on your device only and you control them. With Premium, saved sessions and downloads are processed on our servers to deliver the features you pay for; you keep ownership of your recordings and of the singing in them. The [privacy policy](/privacy/) explains what is and isn't collected."
-    },
-    {
-      "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Use the site as it is built: sing into it, read your vocal pitch, practise. Do not attempt to break the payment system, resell access, or scrape the site. What you sing is yours; the tool claims no rights over it.\n\nUse the site lawfully and for practice. Don't attempt to breach access controls, resell access, or misuse the payment system. We may suspend accounts for abuse."
-    },
-    {
-      "id": "liability",
-      "title": "No warranties, limited liability",
-      "body": "The site is provided as is, without warranties. It is a practice aid, not medical or professional vocal advice; consult a qualified teacher or doctor about vocal health. To the extent law allows, our liability to you is limited to what you paid us in the twelve months before a claim."
-    },
-    {
-      "id": "no-affiliation",
-      "title": "Independent site",
-      "body": "Vocal Tuner is independent and not affiliated with, endorsed by, or connected to any vocal training brand, software maker or artist named on this site. Names are used descriptively."
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "We may update these terms and will show the current version on this page with its date. Questions about the terms go through the [contact page](/contact/)."
+      "id": "your-audio",
+      "title": "Your audio stays yours",
+      "body": "You keep all rights to the recordings you process with Vocal Tuner. The service claims no licence over them and no credit. You are responsible for having the rights to any material you upload, and for using the tool only on material you may process."
     },
     {
       "id": "the-service",
       "title": "What the service is",
-      "body": "Vocal Tuner is a browser tool that shows the note name of what you sing, the cents deviation from it, and whether a note was flat or sharp. The free tool runs entirely on your device with no account. The Practice plan adds saving of practice sessions and a monthly usage allowance, as the pricing page states."
+      "body": "Vocal Tuner detects pitch and corrects sung notes, on your device for free and in the cloud on paid plans. It is offered as is, without a warranty that every result fits your purpose; check important exports before you publish them.",
+      "items": [
+        {
+          "title": "Paid plans",
+          "body": "Prices, allowances and billing periods are stated on the [Pricing](/pricing/) page, and refunds and cancellation on the [Refunds & Cancellation](/refund/) page."
+        }
+      ]
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and cancellation",
-      "body": "Practice renews each month or year until cancelled. You can cancel at any time; the plan stays active until the end of the period already paid for, and no further charge is made. Cancellation and refunds follow the refund policy."
-    },
-    {
-      "id": "independence",
-      "title": "Independence and liability",
-      "body": "The site is independent and not affiliated with any singing software publisher, vocal method or voice-training brand named anywhere on it. Nothing on it is vocal or medical advice."
+      "id": "conduct",
+      "title": "Fair use",
+      "body": "Do not use the service to process material you have no rights to, do not attempt to disrupt or automate access beyond normal use, and do not resell the service. If you break these rules, your access can be ended.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Anything about these terms goes through the [contact form](/contact/). The [Privacy Policy](/privacy/) covers your data."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Service — Vocal Tuner",
+    "headline": "Terms of Use",
     "author": {
       "@type": "Organization",
       "name": "Vocal Tuner"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Tuner",
-      "url": "https://vocaltuner.website/"
     },
     "url": "https://vocaltuner.website/terms/"
   }

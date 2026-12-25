@@ -1,196 +1,158 @@
 {
-  "title": "Free Online Vocal Tuner for Singers – Compare Two Takes",
-  "description": "Sing a line into your mic, then sing it again. Overlay both pitch traces in your browser to see where you went sharp or flat. No sign-up or download.",
-  "h1": "Vocal Tuner: sing in tune",
-  "heroText": "Vocal Tuner listens while you sing and shows the note you are on, how many cents you are off it, and a pitch trace of the phrase you just sang. It runs entirely in your browser: no download, no sign-up, and no audio ever leaves your device.",
+  "title": "Vocal Tuner – Tune Vocals Online Free in Your Browser",
+  "description": "Fix off-pitch notes free, right in your browser. Vocal Tuner detects each note, corrects it with adjustable retune speed, and exports WAV. Nothing is uploaded.",
+  "h1": "Vocal Tuner – tune vocals online free in your browser",
+  "heroText": "Vocal Tuner corrects the pitch of a vocal recording in your browser, free. Upload a file or record a take with your mic, see every note and how far off it is, then export the corrected audio as a WAV. No sign-up, no install, and your file never leaves your device.",
   "ctas": [
     {
-      "label": "Start tuning",
+      "label": "Start tuning free",
       "href": "/",
-      "primary": true,
-      "action": "link"
+      "primary": true
     },
     {
-      "label": "Take the vocal range test",
+      "label": "Find your vocal range",
       "href": "/vocal-range-test/",
-      "primary": false,
-      "action": "link"
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-to-use",
-      "title": "How to use it",
-      "body": "Three steps, about one minute. All you need is a microphone and a quiet room.",
-      "steps": [
-        {
-          "title": "Allow the microphone",
-          "body": "Your browser asks for permission the first time you tune. Turning on the mic only checks your pitch on your device. Your browser records a take only when you press Record."
-        },
-        {
-          "title": "Sing a sustained note",
-          "body": "Hold one comfortable note for a few seconds. A sustained note gives the tuner a steady signal to read, so the reading settles on one value."
-        },
-        {
-          "title": "Watch the note and the cents deviation",
-          "body": "The tuner shows the note name you are closest to and the cents deviation from it, in the range -50 to +50. You are in tune when the number sits near 0; negative means flat, positive means sharp."
-        },
-        {
-          "title": "Record a phrase for the pitch trace",
-          "body": "Sing a short line from a song, then look at the trace. Every note that came out flat or sharp is marked, so you can see exactly where a phrase drifts."
-        }
-      ]
-    },
-    {
-      "id": "record-a-phrase",
-      "title": "Record a whole phrase in three steps",
-      "body": "Type, record, stop — and the tuner draws the pitch curve of the whole phrase, from the first note to the last.",
-      "steps": [
-        {
-          "title": "Type the line",
-          "body": "Type the line you want to sing into the phrase field."
-        },
-        {
-          "title": "Record and sing it",
-          "body": "Press Record and sing the line you typed."
-        },
-        {
-          "title": "Stop and see the curve",
-          "body": "Press Stop, and the finished curve appears under the line you typed."
-        }
-      ],
-      "items": [
-        {
-          "title": "Compare takes",
-          "body": "One take after practice sits directly over the take before it, so you can compare runs."
-        },
-        {
-          "title": "Read the curve",
-          "body": "Dips below the centre line are places you sang flat, rises above it are places you pushed sharp, and a swing either side is wobble."
-        },
-        {
-          "title": "Drill what the curve shows",
-          "body": "The [how to sing in tune](/how-to-sing-in-tune/) guide walks through reading the curve, the per-phrase counts, and drills for each common pitch drop."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Vocal Tuner runs pitch detection on your device, estimating the fundamental frequency of your voice many times a second and matching it to the nearest note.",
-      "items": [
+      "title": "How vocal pitch correction works here",
+      "body": "Four steps, and the whole job runs on your device.",
+      "steps": [
         {
-          "title": "Pitch detection",
-          "body": "The browser reads your microphone signal and estimates its frequency with the same methods used in speech research, where the fundamental of a voice ranges from about 40 Hz to 600 Hz. [Pitch detection algorithms](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) estimate a signal's pitch this way."
+          "title": "Add your vocal",
+          "body": "Upload an audio file, or record a take straight through your microphone. Nothing is uploaded to a server."
         },
         {
-          "title": "Cents deviation",
-          "body": "A cent is a fixed slice of a semitone: an octave holds 12 semitones and 1,200 cents, so 100 cents make one semitone. [Cents](https://en.wikipedia.org/wiki/Cent_%28music%29) are the standard way tuners report how far a note is off. Ten cents flat is barely audible; 30 is a clear miss."
+          "title": "See the pitch",
+          "body": "Pitch detection names every note in the take and shows how many cents sharp or flat it sits. A cent is a hundredth of a semitone, so 15 cents is a small, audible wobble."
         },
         {
-          "title": "The pitch trace",
-          "body": "The trace is a drawn line of every pitch estimate across your phrase. Flat spots dip below the line of the target note; sharp spots rise above it. It is the picture of a phrase, not a single number."
+          "title": "Set the key and scale",
+          "body": "Tell the tool the song's key and scale, and it knows which notes are targets. A vocal in A major gets pulled toward A, B, C♯, D, E, F♯ and G♯."
+        },
+        {
+          "title": "Correct, preview, export",
+          "body": "Adjust the correction strength and the retune speed, listen to the before and after vocals, then export the corrected audio as a WAV file."
         }
       ]
     },
     {
-      "id": "vocal-tuner-app",
-      "title": "Vocal Tuner App — no download needed",
-      "body": "Vocal Tuner is a web app, not an app-store download: the tuner for singers runs in the browser you already have — Safari, Chrome, Firefox or Edge, on a phone, tablet or desktop — and weighs nothing on your device. On a desktop the whole tuning loop fits one screen, so it doubles as a practice-room display."
+      "id": "free-vs-cloud",
+      "title": "Free on your device, cloud when you need speed",
+      "body": "The free way does the full core job. Paid plans only add what a browser cannot: fast cloud processing for long files.",
+      "table": {
+        "caption": "Free device tuning vs paid cloud tuned minutes",
+        "columns": [
+          "Free, on your device",
+          "Cloud tuned minutes (paid)"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Where the audio runs",
+              "Your own browser"
+            ],
+            "status": "working",
+            "recordKey": "lane-where"
+          },
+          {
+            "cells": [
+              "Upload of your recording",
+              "Never uploaded"
+            ],
+            "status": "working",
+            "recordKey": "lane-upload"
+          },
+          {
+            "cells": [
+              "Sign-in",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "lane-signin"
+          },
+          {
+            "cells": [
+              "Monthly allowance",
+              "No count"
+            ],
+            "status": "working",
+            "recordKey": "lane-allowance"
+          },
+          {
+            "cells": [
+              "Best for",
+              "Typical short takes, instant results"
+            ],
+            "status": "working",
+            "recordKey": "lane-bestfor"
+          }
+        ],
+        "lastCheckedAt": "2026-12-25"
+      }
     },
     {
-      "id": "limits",
-      "title": "What it does not do",
-      "body": "Vocal Tuner gives honest feedback, not magic. Its limits are simple.",
+      "id": "before-after",
+      "title": "Before and after vocals",
+      "body": "Correction changes pitch and nothing else, so the voice on the export is still yours.",
       "items": [
         {
-          "title": "It does not correct your voice",
-          "body": "This is a tuner for singers, not an auto-tune effect. It shows where you are; the adjustment is your practice."
+          "title": "Pitch only",
+          "body": "Each off-pitch note moves onto its target. Timing, vibrato and tone stay untouched, which is why a lightly corrected take still sounds human."
         },
         {
-          "title": "It reads one voice at a time",
-          "body": "Background music, other singers or a noisy room confuse the reading. Practice singing in a quiet room and it stays steady."
+          "title": "Retune speed shapes the sound",
+          "body": "A slow retune lets the singer slide into each note and keeps the performance. A fast retune snaps notes into place and makes the correction obvious. You choose with one setting."
         },
         {
-          "title": "Your browser needs microphone access",
-          "body": "Any modern browser on a phone or computer works once you grant mic permission. Without it, the tuner cannot hear you."
-        },
-        {
-          "title": "Saving sessions is limited on free",
-          "body": "Free keeps your last saved session. Practice keeps up to 60 saved sessions a month so you can hear how far you have come — see [pricing](/pricing/)."
+          "title": "Vowel colour is separate",
+          "body": "A formant shift changes the colour of a vowel without changing the note, and it is a different tool from pitch correction. This site corrects pitch; it does not reshape vowels."
         }
       ]
     },
     {
-      "id": "open-the-site",
-      "title": "Open vocaltuner.website and start singing",
-      "body": "The address is vocaltuner.website. This browser-based vocal tuner works free, with no download and no sign-up: open the site, allow the microphone, and start singing to see your pitch on the gauge. Sing a whole phrase next and the [how to sing in tune](/how-to-sing-in-tune/) guide turns the trace into drills, while the [vocal range test](/vocal-range-test/) maps the lowest and highest notes your voice reaches today."
+      "id": "why-browser",
+      "title": "Why tune vocals in a browser",
+      "body": "Desktop tuning plugins are paid downloads you install into a DAW. [VocalTuner](https://vocal-tuner.com/pricing/), for example, sells its plugin as a one-time ₹4,999 licence with a 14-day trial (as of 25 Dec 2026), and [Antares](https://www.antarestech.com/) sells its AutoTune line by subscription only (as of 25 Dec 2026). That workflow suits producers working inside a DAW. If you recorded a cover in your bedroom and want to hear it in tune in the next minute, an install is a barrier this page removes: open the page, drop in the take, done."
+    },
+    {
+      "id": "practice",
+      "title": "Off-pitch notes are fixable, and trainable",
+      "body": "Correction fixes the recording. Practice fixes the next one. If the same note keeps landing flat across takes, that is a habit, not a fault of the mic, and [the sing in tune guide](/how-to-sing-in-tune/) walks through hearing the target pitch and landing on it. A quick way to learn where your voice sits first is the [vocal range test](/vocal-range-test/)."
+    },
+    {
+      "id": "closing",
+      "title": "Tune a vocal now",
+      "body": "The tool is at the top of this page."
     }
   ],
   "faq": [
     {
-      "question": "Is Vocal Tuner free?",
-      "answer": "Yes. The tuner, the phrase trace and the vocal range test are free on any device, and your first use needs no sign-up. The only paid plan, Practice, adds saved session history and guided drills."
+      "question": "Is Vocal Tuner really free?",
+      "answer": "Yes. The full core job runs free on your own device: upload or record, see each note and its cents deviation, correct it, and export a WAV. No sign-up and no daily count. The only paid thing is cloud processing on the plans, for long files and faster turnaround."
     },
     {
-      "question": "Is my voice uploaded anywhere?",
-      "answer": "No. The microphone audio is analysed on your device and nothing you sing is sent to a server. A recorded phrase and its pitch trace stay on your device unless you choose to save the session to your account."
+      "question": "Does my recording get uploaded?",
+      "answer": "Not on the free path. Your file or mic take is processed inside your browser and never leaves your device. Only if you buy cloud tuned minutes does the recording get sent to our server, and only so it can be processed there."
     },
     {
-      "question": "Does it work on a phone?",
-      "answer": "Yes. Open the site in your phone's browser, allow microphone access and tune as usual. A quiet room helps, because phone microphones pick up a lot of room noise."
+      "question": "Can I download the corrected vocal?",
+      "answer": "Yes. The corrected audio exports as a WAV file, so you can drop it into any editor or share it as is. The export comes from your device, the same place the correction ran."
     },
     {
-      "question": "How is this different from a guitar tuner app?",
-      "answer": "Guitar tuners read a plucked string; they keep no history and are built around instruments. Vocal Tuner is built around the voice: it reads a sustained or sung note continuously, marks flat and sharp notes in a phrase trace, and can track your practice over time."
+      "question": "How is this different from AutoTune?",
+      "answer": "AutoTune is a paid desktop plugin family you install into a DAW, sold by subscription. This site does vocal pitch correction in the browser with no install and a free device path. Producers with a DAW workflow may still prefer a plugin; singers and bedroom producers who want a fixed take right now usually do not."
     },
     {
-      "question": "What does 'singing in tune' actually mean?",
-      "answer": "It means your note sits on the pitch you intended. The tuner measures that distance in cents: within about 10 cents of the target is in tune for most listeners, 20 to 30 cents off is noticeably flat or sharp."
+      "question": "Will the result sound robotic?",
+      "answer": "Not unless you want it to. The robotic effect comes from a very fast retune speed that snaps every note into place. Keep the retune speed slow and the strength moderate and slides and vibrato survive, which is the difference between a correction and an effect."
     },
     {
-      "question": "Who runs Vocal Tuner?",
-      "answer": "An independent site run by its owner. It is not affiliated with any vocal-training software brand; questions go through the [contact page](/contact/)."
+      "question": "What does the tool do with live singing?",
+      "answer": "It listens through your microphone and shows the note name, how many cents you are off it, and a mic level indicator, all in real time and on your device. That same live view is what the vocal range test uses."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Vocal Tuner",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "offers": [
-          {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Is Vocal Tuner free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. The tuner, the phrase trace and the vocal range test are free on any device, and your first use needs no sign-up."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my voice uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The microphone audio is analysed on your device and nothing you sing is sent to a server."
-            }
-          }
-        ]
-      }
-    ]
-  },
-  "lastUpdated": "2026-12-13"
+  ]
 }

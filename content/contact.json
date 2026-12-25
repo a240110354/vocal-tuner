@@ -1,53 +1,49 @@
 {
-  "title": "Contact Vocal Tuner",
-  "description": "Write to Vocal Tuner about a pitch result that looks wrong, a missing feature, a billing question or a privacy request. A short form reaches the owner directly.",
+  "title": "Vocal Tuner – Contact",
+  "description": "Write to the owner of Vocal Tuner through the message form: report a wrong result, request a feature, ask a billing question, or send a privacy request.",
   "h1": "Contact Vocal Tuner",
-  "heroText": "",
-  "lastUpdated": "2026-12-14",
-  "ctas": [],
+  "heroText": "Vocal Tuner is an independent site run by its owner. Use the message form on this page; the owner reads every message and replies by email to the address you give in the form.",
+  "ctas": [
+    {
+      "label": "Back to the free tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Most messages are about one of four things. Whatever yours is, include enough detail to act on it:",
+      "title": "What you can write about",
+      "body": "One subject per message helps it get answered faster. Include your email address in the form so the reply reaches you.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say the note you sang, the note name and cents deviation the tuner showed, and what you expected. If it was a recorded phrase, say roughly where in the pitch trace the marking looked off."
+          "body": "Name the note or file, the setting you used, the result you got and the result you expected. A short recording description helps."
         },
         {
-          "title": "A missing feature or an idea",
-          "body": "Say what you were trying to do when you wanted it."
+          "title": "A missing feature",
+          "body": "Say what you tried to do and where you got stuck. Requests shape what gets built next."
         },
         {
-          "title": "A billing question",
-          "body": "Name the plan and the date of the charge. Questions about microphone access, browser support or how the tuner reads your vocal pitch are answered on the home page."
+          "title": "A plan or billing question",
+          "body": "Include the email you used at checkout and roughly when you paid."
         },
         {
-          "title": "A privacy or deletion request",
-          "body": "Say which account or email address the request concerns."
+          "title": "Privacy or deletion",
+          "body": "Ask what is kept or request deletion of your account data, with the account's email address."
         }
       ]
     },
     {
-      "id": "how-we-reply",
-      "title": "What to expect",
-      "body": "Vocal Tuner is an independent site run by its owner. The owner reads every message and replies in the order they arrive, usually within a few days. If the form does not suit you, write to [hello@vocaltuner.website](mailto:hello@vocaltuner.website); that inbox is read the same way. Payments are handled by Stripe, so a billing question may be answered with a pointer to your Stripe receipt."
-    },
-    {
-      "id": "cannot-help",
+      "id": "not-covered",
       "title": "What this site cannot help with",
-      "body": "Vocal Tuner is a tuning and feedback tool, not a teacher. We cannot give singing lessons, diagnose your voice, judge whether your vocal range is typical, or fix pitch problems in a finished recording. For general technique, a vocal coach or a method book will serve you better than this inbox."
+      "body": "Vocal Tuner cannot identify songs or artists, cannot restore audio you did not keep a copy of, and cannot give medical advice about your voice; for a persistent voice problem, see a doctor or a qualified vocal health professional."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact Vocal Tuner",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vocal Tuner",
-      "email": "hello@vocaltuner.website"
-    }
+    "@type": "WebPage",
+    "name": "Contact Vocal Tuner",
+    "url": "https://vocaltuner.website/contact/"
   }
 }
