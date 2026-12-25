@@ -52,55 +52,55 @@
               "Cloud tuned minutes",
               "None",
               "200 a month",
-              "200 a month"
+              "200 a month",
+              "300 over 30 days"
             ],
             "status": "working",
-            "recordKey": "plan-cloud-minutes",
-            "observedAt": "2026-12-25"
+            "recordKey": "plan-cloud-minutes"
           },
           {
             "cells": [
               "How long it lasts",
               "Always",
               "Monthly renewal",
-              "Yearly renewal"
+              "Yearly renewal",
+              "30 days, then ends"
             ],
             "status": "working",
-            "recordKey": "plan-duration",
-            "observedAt": "2026-12-25"
+            "recordKey": "plan-duration"
           },
           {
             "cells": [
               "Processing location",
               "Your device",
               "Cloud + your device",
+              "Cloud + your device",
               "Cloud + your device"
             ],
             "status": "working",
-            "recordKey": "plan-processing",
-            "observedAt": "2026-12-25"
+            "recordKey": "plan-processing"
           },
           {
             "cells": [
               "Sign-up needed",
               "No",
               "Comes with purchase",
+              "Comes with purchase",
               "Comes with purchase"
             ],
             "status": "working",
-            "recordKey": "plan-signup",
-            "observedAt": "2026-12-25"
+            "recordKey": "plan-signup"
           },
           {
             "cells": [
               "Price",
               "$0",
               "$3 first month, then $6/month",
-              "$60/year ($5/month)"
+              "$60/year ($5/month)",
+              "$12 once"
             ],
             "status": "working",
-            "recordKey": "plan-price",
-            "observedAt": "2026-12-25"
+            "recordKey": "plan-price"
           }
         ]
       }

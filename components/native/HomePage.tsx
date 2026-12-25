@@ -192,25 +192,8 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               />
             );
           }
-          if (s.id === "closing") {
-            return (
-              <Closing
-                key={s.id}
-                id={s.id}
-                title={s.title}
-                line={s.body}
-                action={
-                  <div className="section-ctas">
-                    {(c.ctas ?? []).map((ct) => (
-                      <a key={ct.href} href={ct.href} className={ct.primary ? "btn btn-primary" : "btn btn-ghost"}>
-                        {ct.label}
-                      </a>
-                    ))}
-                  </div>
-                }
-              />
-            );
-          }
+          // The closing renders once, after the FAQ, as the page's last section.
+          if (s.id === "closing") return null;
           // Prose sections (before-after, why-browser): lead answers the
           // question, items (when present) follow as paragraphs.
           return (
@@ -246,6 +229,21 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </dl>
           </Section>
         ) : null}
+        {c.sections.filter((s) => s.id === "closing").map((s) => (
+          <Closing
+            key={s.id}
+            id={s.id}
+            title={s.title}
+            line={s.body}
+            action={
+              <div className="section-ctas">
+                <a href="#tool" className="btn btn-primary">
+                  {(c.ctas ?? [])[0]?.label}
+                </a>
+              </div>
+            }
+          />
+        ))}
       </main>
       <SiteFooter config={config} />
     </>

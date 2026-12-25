@@ -238,7 +238,7 @@ a:focus-visible {
 .tool-card {
   background: var(--surface);
   border-radius: var(--radius-lg);
-  padding: clamp(18px, 3vw, 28px);
+  padding: clamp(18px, 3vw, 20px);
   display: flex;
   flex-direction: column;
   gap: var(--space-group);
@@ -317,8 +317,8 @@ a:focus-visible {
 .capability-actions .btn-primary {
   font-size: 1.1875rem;
   line-height: 1.3;
-  min-height: 70px;
-  padding: 21px 46px;
+  min-height: 60px;
+  padding: 15px 40px;
 }
 
 /* ---------- tuner readout ---------- */
@@ -339,7 +339,7 @@ a:focus-visible {
   flex-wrap: wrap;
   /* Idle the block keeps the note name's own height, so the gauge below it
      never jumps when the first note is detected. */
-  min-height: clamp(3.4rem, 9vw, 5rem);
+  min-height: clamp(3.4rem, 9vw, 4rem);
 }
 
 .note-name {
@@ -384,7 +384,7 @@ a:focus-visible {
 .gauge-lane {
   position: relative;
   width: 100%;
-  height: clamp(96px, 12vw, 128px);
+  height: clamp(96px, 12vw, 96px);
 }
 
 .gauge-zone {
@@ -449,7 +449,7 @@ a:focus-visible {
 .tuner-keys {
   position: relative;
   width: 100%;
-  height: clamp(84px, 10vw, 116px);
+  height: clamp(84px, 10vw, 88px);
 }
 
 .keys-white {
@@ -1356,7 +1356,7 @@ a:focus-visible {
 
 .tune-lane {
   display: grid;
-  gap: var(--space-related, 12px);
+  gap: 8px;
 }
 
 .lane-title {
@@ -1367,14 +1367,14 @@ a:focus-visible {
 }
 
 .tune-lane .ss-drop {
-  min-block-size: 7.5rem;
+  min-block-size: 5.25rem;
   display: grid;
-  gap: 10px;
+  gap: 6px;
   align-content: center;
   justify-items: start;
   border: 2px dashed var(--line);
   border-radius: var(--radius, 10px);
-  padding: 14px 16px;
+  padding: 8px 14px;
   background: var(--surface-alt, transparent);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
@@ -1393,7 +1393,15 @@ a:focus-visible {
 .lane-settings {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
+  gap: 8px 14px;
+}
+
+@media (min-width: 62rem) {
+  /* Desktop: the four settings share one row, so the tool loop fits the
+     first screen (1440x900) with its start button. */
+  .lane-settings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .lane-field {
@@ -1405,7 +1413,7 @@ a:focus-visible {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--text-muted);
 }
