@@ -26,4 +26,4 @@ _(none yet)_
 - 2026-12-10 · Browser render lane (render_draft and owner-browser competitors) can be down for a whole day: owner's Cloudflare browser allowance is spent daily; verify drafts statically with self_check_draft and hand in the checked do — why: 2026-12-10 design run for vocal-tuner: render_draft refused with owner_browser_unavailable after edits were applied; self_check_draft passed on the same draft. (from run_cb88aaef-891-design)
 
 ## Lessons
-_(none yet)_
+- 2026-12-25 · Never wrap app/layout.tsx children in a type-root/font div: Next hydration then fails with React #418, the client tree unmounts, and every data-capability tool surface vanishes (tool-sample-floor timeouts). layout.tsx mu — why: 2026-12-25 build check: dist had the hooks statically but hydration error #418 removed them from the live DOM; reverting layout.tsx to <><Analytics/>{children}</> made both tool pages pass with 2 surfaces / 1 primary / 5 inputs. (from run_ba48a62d-881)

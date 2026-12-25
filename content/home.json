@@ -23,19 +23,19 @@
       "steps": [
         {
           "title": "Add your vocal",
-          "body": "Upload an audio file, or record a take straight through your microphone. Nothing is uploaded to a server."
+          "body": "Upload an audio file or record a take through your mic. Nothing is uploaded to a server."
         },
         {
           "title": "See the pitch",
-          "body": "Pitch detection names every note in the take and shows how many cents sharp or flat it sits. A cent is a hundredth of a semitone, so 15 cents is a small, audible wobble."
+          "body": "Every note is named with its cents deviation. 15 cents is a small, audible wobble."
         },
         {
           "title": "Set the key and scale",
-          "body": "Tell the tool the song's key and scale, and it knows which notes are targets. A vocal in A major gets pulled toward A, B, C♯, D, E, F♯ and G♯."
+          "body": "The tool pulls each note toward its target in the song's key — A major, for example."
         },
         {
           "title": "Correct, preview, export",
-          "body": "Adjust the correction strength and the retune speed, listen to the before and after vocals, then export the corrected audio as a WAV file."
+          "body": "Adjust strength and retune speed — a slow retune keeps slides and vibrato — then export the WAV."
         }
       ]
     },
@@ -90,38 +90,18 @@
             "status": "working",
             "recordKey": "lane-bestfor"
           }
-        ],
-        "lastCheckedAt": "2026-12-25"
+        ]
       }
-    },
-    {
-      "id": "before-after",
-      "title": "Before and after vocals",
-      "body": "Correction changes pitch and nothing else, so the voice on the export is still yours.",
-      "items": [
-        {
-          "title": "Pitch only",
-          "body": "Each off-pitch note moves onto its target. Timing, vibrato and tone stay untouched, which is why a lightly corrected take still sounds human."
-        },
-        {
-          "title": "Retune speed shapes the sound",
-          "body": "A slow retune lets the singer slide into each note and keeps the performance. A fast retune snaps notes into place and makes the correction obvious. You choose with one setting."
-        },
-        {
-          "title": "Vowel colour is separate",
-          "body": "A formant shift changes the colour of a vowel without changing the note, and it is a different tool from pitch correction. This site corrects pitch; it does not reshape vowels."
-        }
-      ]
     },
     {
       "id": "why-browser",
       "title": "Why tune vocals in a browser",
-      "body": "Desktop tuning plugins are paid downloads you install into a DAW. [VocalTuner](https://vocal-tuner.com/pricing/), for example, sells its plugin as a one-time ₹4,999 licence with a 14-day trial (as of 25 Dec 2026), and [Antares](https://www.antarestech.com/) sells its AutoTune line by subscription only (as of 25 Dec 2026). That workflow suits producers working inside a DAW. If you recorded a cover in your bedroom and want to hear it in tune in the next minute, an install is a barrier this page removes: open the page, drop in the take, done."
+      "body": "Desktop pitch correction lives in paid plugins installed into a DAW: [VocalTuner](https://vocal-tuner.com/pricing/) sells a one-time ₹4,999 licence with a 14-day trial and [Antares](https://www.antarestech.com/) sells its AutoTune line by subscription (both as of 25 Dec 2026). If you recorded a cover in your bedroom and want it in tune in the next minute, this page removes the install: open it, drop in the take, done. Correction changes pitch and nothing else; reshaping vowel colour is a different tool."
     },
     {
       "id": "practice",
       "title": "Off-pitch notes are fixable, and trainable",
-      "body": "Correction fixes the recording. Practice fixes the next one. If the same note keeps landing flat across takes, that is a habit, not a fault of the mic, and [the sing in tune guide](/how-to-sing-in-tune/) walks through hearing the target pitch and landing on it. A quick way to learn where your voice sits first is the [vocal range test](/vocal-range-test/)."
+      "body": "Correction fixes the recording. Practice fixes the next one. If the same note keeps landing flat across takes, [the sing in tune guide](/how-to-sing-in-tune/) walks through hearing the target pitch and landing on it. To learn where your voice sits first, take the [vocal range test](/vocal-range-test/)."
     },
     {
       "id": "closing",
@@ -132,27 +112,15 @@
   "faq": [
     {
       "question": "Is Vocal Tuner really free?",
-      "answer": "Yes. The full core job runs free on your own device: upload or record, see each note and its cents deviation, correct it, and export a WAV. No sign-up and no daily count. The only paid thing is cloud processing on the plans, for long files and faster turnaround."
+      "answer": "Yes. The full core job runs free on your device — upload or record, correct, export a WAV — with no sign-up and no daily count. Only cloud processing for long files is paid."
     },
     {
       "question": "Does my recording get uploaded?",
-      "answer": "Not on the free path. Your file or mic take is processed inside your browser and never leaves your device. Only if you buy cloud tuned minutes does the recording get sent to our server, and only so it can be processed there."
+      "answer": "Not on the free path. Your file or mic take is processed inside your browser and never leaves your device."
     },
     {
       "question": "Can I download the corrected vocal?",
-      "answer": "Yes. The corrected audio exports as a WAV file, so you can drop it into any editor or share it as is. The export comes from your device, the same place the correction ran."
-    },
-    {
-      "question": "How is this different from AutoTune?",
-      "answer": "AutoTune is a paid desktop plugin family you install into a DAW, sold by subscription. This site does vocal pitch correction in the browser with no install and a free device path. Producers with a DAW workflow may still prefer a plugin; singers and bedroom producers who want a fixed take right now usually do not."
-    },
-    {
-      "question": "Will the result sound robotic?",
-      "answer": "Not unless you want it to. The robotic effect comes from a very fast retune speed that snaps every note into place. Keep the retune speed slow and the strength moderate and slides and vibrato survive, which is the difference between a correction and an effect."
-    },
-    {
-      "question": "What does the tool do with live singing?",
-      "answer": "It listens through your microphone and shows the note name, how many cents you are off it, and a mic level indicator, all in real time and on your device. That same live view is what the vocal range test uses."
+      "answer": "Yes. The corrected audio exports as a WAV file you can drop into any editor or share as is."
     }
   ]
 }

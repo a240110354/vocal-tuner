@@ -15,7 +15,7 @@ type PricingCopy = {
   sections: Array<{
     id?: string; title?: string; body?: string;
     items?: Array<string | { title?: string; body?: string }>;
-    table?: { caption?: string; columns: string[]; rows: string[][] };
+    table?: { caption?: string; columns: string[]; rows: Array<string[] | { cells: string[] }> };
   }>;
   faq?: Array<{ question: string; answer: string }>;
 };
@@ -43,27 +43,29 @@ function planKind(item: string): "free" | "monthly" | "yearly" | "pass" | "other
   return "other";
 }
 
-// The name and period lead, the rest of the sentence is the card body.
-function parsePlan(item: string): { name: string; period: string; body: string } {
-  if (item.startsWith(FREE_MARK)) {
-    return { name: "Free", period: "", body: item.slice(FREE_MARK.length) };
-  }
+// The name and period lead ("Pro – $3 your first month"), the approved card
+// body (when the item is an object) carries the benefits.
+function parsePlan(item: string): { name: string; period: string } {
   const dash = item.indexOf(" – ");
-  const name = dash > 0 ? item.slice(0, dash) : item;
-  const period = dash > 0 ? item.slice(dash + 3) : "";
-  return { name, period, body: "" };
+  if (dash > 0) return { name: item.slice(0, dash), period: item.slice(dash + 3) };
+  return { name: item, period: "" };
 }
 
-function PlanCard({ item, comingSoon }: { item: string; comingSoon: string }) {
+function planBody(item: string | { title?: string; body?: string }): { title: string; body: string } {
+  if (typeof item === "string") return { title: item, body: "" };
+  return { title: item.title ?? "", body: item.body ?? "" };
+}
+
+function PlanCard({ item, body, comingSoon }: { item: string; body: string; comingSoon: string }) {
   const kind = planKind(item);
   const price = PLAN_PRICES[kind];
-  const { name, period, body } = parsePlan(item);
+  const { name, period } = parsePlan(item);
   const featured = kind === "yearly";
   return (
     <article className={featured ? "plan-card plan-card--featured" : "plan-card"}>
-      {featured ? <p className="plan-flag">{comingSoon === "" ? null : "Recommended"}</p> : null}
+      {featured ? <p className="plan-flag">Recommended</p> : null}
       <h3 className="plan-name">{name}</h3>
-      {period ? <p className="plan-period">{period}</p> : null}
+      {kind !== "free" && period ? <p className="plan-period">{period}</p> : null}
       {price ? (
         <p className="plan-price">
           <span className="plan-price-figure">{price.figure}</span>{" "}
@@ -91,16 +93,17 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             return (
               <Section key={s.id ?? si} id={s.id} title={s.title}>
                 <div className="plan-cards">
-                  {(s.items ?? [])
-                    .filter((item): item is string => typeof item === "string")
-                    .map((item, i) => (
-                      <PlanCard key={i} item={item} comingSoon={t.comingSoon} />
-                    ))}
+                  {(s.items ?? []).map((raw, i) => {
+                      const { title, body } = planBody(raw);
+                      return title ? (
+                        <PlanCard key={i} item={title} body={body} comingSoon={t.comingSoon} />
+                      ) : null;
+                    })}
                 </div>
               </Section>
             );
           }
-          if (s.id === "free-vs-premium") {
+          if (s.id === "free-vs-premium" || s.id === "compare") {
             return (
               <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
                 {s.table ? (
@@ -112,18 +115,38 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
                           <tr>{s.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
                         </thead>
                         <tbody>
-                          {s.table.rows.map((row, i) => (
-                            <tr key={i}>
-                              {row.map((cell, j) =>
-                                j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
-                              )}
-                            </tr>
-                          ))}
+                          {s.table.rows.map((row, i) => {
+                            const cells = Array.isArray(row) ? row : row.cells;
+                            return (
+                              <tr key={i}>
+                                {cells.map((cell, j) =>
+                                  j === 0 ? <th key={j} scope="row">{cell}</th> : <td key={j}>{cell}</td>
+                                )}
+                              </tr>
+                            );
+                          })}
                         </tbody>
                       </table>
                     </div>
                   </figure>
                 ) : null}
+              </Section>
+            );
+          }
+          if (s.id === "buy") {
+            return (
+              <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
+                <div className="buy-items">
+                  {(s.items ?? []).map((raw, i) => {
+                    if (typeof raw === "string") return <p key={i}>{raw}</p>;
+                    return (
+                      <p key={i}>
+                        <strong>{raw.title}</strong> — {raw.body}{" "}
+                        <span className="plan-soon">{t.comingSoon}</span>
+                      </p>
+                    );
+                  })}
+                </div>
               </Section>
             );
           }
