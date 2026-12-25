@@ -22,6 +22,73 @@ const PAGE_MEDIA: Record<string, PageMedia> = {
   ),
 };
 
+// Drawn-in-code tables that give the longer sections a visual anchor.
+const PAGE_TABLES: Record<string, React.ReactElement> = {
+  "how-to-use": (
+    <figure className="cents-figure">
+      <table>
+        <caption>What the test counts as your note</caption>
+        <thead>
+          <tr><th scope="col">You sing</th><th scope="col">Does it count?</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A note held steady for about 700 ms</th><td>Yes — the test records it</td></tr>
+          <tr><th scope="row">A slide that passes through a pitch</th><td>No — it never stops moving</td></tr>
+          <tr><th scope="row">A squeak at the top</th><td>No — no steady signal to read</td></tr>
+          <tr><th scope="row">A pushed note you cannot repeat</th><td>Remeasure rather than keep it</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+  "limits": (
+    <figure className="cents-figure">
+      <table>
+        <caption>What moves the ends of your range</caption>
+        <thead>
+          <tr><th scope="col">Factor</th><th scope="col">Effect</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Warm-up, rest, hydration, health</th><td>A semitone or two between days</td></tr>
+          <tr><th scope="row">Retesting</th><td>Every week or two — the trend is your real range</td></tr>
+          <tr><th scope="row">Lucky notes</th><td>Keep them out: count only notes you can hold and repeat</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+  "read-your-result": (
+    <figure className="cents-figure">
+      <table>
+        <caption>The common voice bands — they overlap; read yours as where your voice is strongest</caption>
+        <thead>
+          <tr><th scope="col">Voice type</th><th scope="col">Common span</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bass</th><td>E2 to E4</td></tr>
+          <tr><th scope="row">Baritone</th><td>A2 to A4</td></tr>
+          <tr><th scope="row">Tenor</th><td>C3 to C5</td></tr>
+          <tr><th scope="row">Alto (contralto)</th><td>F3 to F5</td></tr>
+          <tr><th scope="row">Soprano</th><td>A3 to A6</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+  "voice-types": (
+    <figure className="cents-figure">
+      <table>
+        <caption>Placing yourself from the two note names</caption>
+        <thead>
+          <tr><th scope="col">Your readout</th><th scope="col">Where it points</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A 2 on the bottom note</th><td>The bass or baritone rows</td></tr>
+          <tr><th scope="row">A 3 on the bottom note</th><td>The tenor, alto or soprano rows</td></tr>
+          <tr><th scope="row">Your top note</th><td>Settles which of those rows</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+};
+
 export default function VocalRangeTestPage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
     title: string; description: string; h1: string; heroText: string;
@@ -63,6 +130,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
                 ))}
               </Cards>
             ) : null}
+            {PAGE_TABLES[s.id ?? ""] ?? null}
             {s.ctas?.length ? (
               <div className="section-ctas">
                 {s.ctas.map((cta) => (

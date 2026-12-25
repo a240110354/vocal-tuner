@@ -41,6 +41,41 @@ const PAGE_MEDIA: Record<string, React.ReactElement> = {
   ),
 };
 
+// Drawn-in-code tables that give the longer sections a visual anchor.
+const PAGE_TABLES: Record<string, React.ReactElement> = {
+  "how-to-use": (
+    <figure className="cents-figure">
+      <table>
+        <caption>While you sing, the page shows</caption>
+        <thead>
+          <tr><th scope="col">You do</th><th scope="col">The page shows</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Allow the microphone</th><td>The gauge wakes on your note</td></tr>
+          <tr><th scope="row">Sing a sustained note</th><td>The note name, plus cents: − flat, + sharp</td></tr>
+          <tr><th scope="row">Record a phrase</th><td>The pitch trace, with flat and sharp spots marked</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+  "open-the-site": (
+    <figure className="cents-figure">
+      <table>
+        <caption>What you need to start</caption>
+        <thead>
+          <tr><th scope="col">You need</th><th scope="col">Where it comes from</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">A microphone</th><td>Built into the phone or computer you already have</td></tr>
+          <tr><th scope="row">A quiet room</th><td>Anywhere you can sing without background noise</td></tr>
+          <tr><th scope="row">An account</th><td>None — no sign-up</td></tr>
+          <tr><th scope="row">A download</th><td>None — it runs in the browser you already have</td></tr>
+        </tbody>
+      </table>
+    </figure>
+  ),
+};
+
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
@@ -125,6 +160,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
                 </table>
               </figure>
             ) : null}
+            {PAGE_TABLES[s.id ?? ""] ?? null}
             {s.ctas?.length ? (
               <div className="section-ctas">
                 {s.ctas.map((cta) => (
