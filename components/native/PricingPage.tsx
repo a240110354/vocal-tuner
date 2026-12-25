@@ -21,34 +21,37 @@ type PricingCopy = {
 };
 
 // Price figures and terms beside the plan names, from the billing contract
-// the checkout charges: Free $0; Premium $6/month; Premium $60/year, which is
-// $5 a month and saves 17% against twelve monthly payments.
+// the checkout charges: Free $0; Pro $3 for the first month (new customers,
+// one time), then $6/month; Pro yearly $60/year, which is $5 a month and
+// saves 17% against twelve monthly payments; 30-Day Pass $12 once.
 const PLAN_PRICES: Record<string, { figure: string; unit: string; terms?: string }> = {
   free: { figure: "$0", unit: "forever" },
-  monthly: { figure: "$6", unit: "per month", terms: "Billed monthly" },
+  monthly: { figure: "$3", unit: "first month", terms: "Then $6/month · new customers, one time" },
   yearly: { figure: "$5", unit: "per month", terms: "Billed $60 yearly · save 17%" },
+  pass: { figure: "$12", unit: "once", terms: "300 minutes over 30 days, no renewal" },
 };
 
-function planKind(item: string): "free" | "monthly" | "yearly" | "other" {
-  if (item.startsWith("Free — ")) return "free";
+// The approved items open with the plan name, an en-dash, and the price lead:
+// "Free – $0", "Pro – $3 your first month, then $6/month".
+const FREE_MARK = "Free – ";
+
+function planKind(item: string): "free" | "monthly" | "yearly" | "pass" | "other" {
+  if (item.startsWith(FREE_MARK)) return "free";
+  if (/^30-Day Pass/.test(item)) return "pass";
   if (/yearly/i.test(item)) return "yearly";
   if (/monthly/i.test(item)) return "monthly";
   return "other";
 }
 
-// The approved item strings open with "Free — …" or "Premium — monthly, $6.";
-// the name and period lead, the rest of the sentence is the card body.
+// The name and period lead, the rest of the sentence is the card body.
 function parsePlan(item: string): { name: string; period: string; body: string } {
-  if (item.startsWith("Free — ")) {
-    return { name: "Free", period: "", body: item.slice("Free — ".length) };
+  if (item.startsWith(FREE_MARK)) {
+    return { name: "Free", period: "", body: item.slice(FREE_MARK.length) };
   }
-  const dotAt = item.indexOf(". ");
-  const head = dotAt > 0 ? item.slice(0, dotAt + 1) : item;
-  const body = dotAt > 0 ? item.slice(dotAt + 2) : "";
-  const dash = head.indexOf(" — ");
-  const name = dash > 0 ? head.slice(0, dash) : head;
-  const period = dash > 0 ? head.slice(dash + 3).replace(/\.$/, "") : "";
-  return { name, period, body };
+  const dash = item.indexOf(" – ");
+  const name = dash > 0 ? item.slice(0, dash) : item;
+  const period = dash > 0 ? item.slice(dash + 3) : "";
+  return { name, period, body: "" };
 }
 
 function PlanCard({ item, comingSoon }: { item: string; comingSoon: string }) {

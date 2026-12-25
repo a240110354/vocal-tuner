@@ -1,39 +1,25 @@
 {
-  "title": "Vocal Tuner – Cookie Policy",
-  "description": "Vocal Tuner stores only the entries it needs in your browser: keeping you signed in and remembering your preferences. No advertising trackers.",
+  "title": "Cookie Policy — Vocal Tuner",
+  "description": "Cookie Policy for Vocal Tuner: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This page explains what Vocal Tuner keeps in your browser and why. The short version: the free tool needs no cookies at all; the site stores a small number of entries only where an account is involved.",
+  "heroText": "This page states the cookie policy for Vocal Tuner. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-stored",
-      "title": "What is stored",
-      "body": "No advertising or cross-site tracking cookies are used anywhere on the site.",
-      "items": [
-        {
-          "title": "Session entry",
-          "body": "If you buy a plan, a session entry keeps you signed in until you sign out or it expires."
-        },
-        {
-          "title": "Preferences",
-          "body": "Small entries remember choices such as tool settings between visits, so you do not set them again each time."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "control",
-      "title": "Your control",
-      "body": "You can clear these entries at any time in your browser settings; the site then works again as a first visit, and the free tool is unaffected because it stores nothing about your audio. The [Privacy Policy](/privacy/) covers all other data."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Cookie Policy",
-    "author": {
-      "@type": "Organization",
-      "name": "Vocal Tuner"
-    },
-    "url": "https://vocaltuner.website/cookies/"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-25"
   }
 }

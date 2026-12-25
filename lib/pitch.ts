@@ -80,7 +80,7 @@ export function midiToNumber(name: string): number | null {
 export function toNote(frequency: number): NoteReading {
   const midiFloat = 12 * Math.log2(frequency / 440) + 69;
   const midi = Math.round(midiFloat);
-  const cents = Math.round(1200 * (midiFloat - midi));
+  const cents = Math.round((midiFloat - midi) * 100);
   const name = midiName(midi);
   return { name, midi, cents, frequency };
 }

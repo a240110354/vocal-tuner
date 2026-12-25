@@ -4,6 +4,7 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
+import { Inter, Sora } from "next/font/google";
 import siteConfig from "@/lib/site-config.json";
 import Analytics from "@/components/Analytics";
 
@@ -12,11 +13,17 @@ export const metadata = {
   description: siteConfig.description,
 };
 
+// Self-hosted webfonts (no external request at runtime): Sora carries
+// headings, Inter carries body text, exposed to the site's stylesheet as
+// CSS variables.
+const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <Analytics />
-      {children}
+      <div className={`type-root ${inter.variable} ${sora.variable}`}>{children}</div>
     </>
   );
 }

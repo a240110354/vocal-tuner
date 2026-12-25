@@ -1,6 +1,8 @@
-// Vocal Tuner home: the live tuner as the first screen's subject, the phrase
-// tracer beside it, then the approved sections in their approved order.
-import { HeroTool, Section, Cards, Closing } from "@/components/Layout";
+// Vocal Tuner home. The tuner owns the first screen; the sections follow the
+// approved drawing: a steps walk beside a sticky before/after lane figure
+// drawn in code, the free-vs-cloud lane table, prose, practice, FAQ, and one
+// closing action back to the tool.
+import { Closing, HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -8,46 +10,127 @@ import type { NativeRouteProps } from "./registry";
 import { RichText } from "./RichText";
 import { MediaFigure } from "./MediaFigure";
 
-type CopyBody = { id?: string; title?: string; body?: string; steps?: Array<{ title?: string; body?: string }>; items?: Array<{ title?: string; body?: string }>; ctas?: Array<{ label: string; href: string; primary?: boolean }> };
-
-// The asset plan's page media, keyed to the section each entry binds to.
-const PAGE_MEDIA: Record<string, React.ReactElement> = {
-  "how-to-use": (
-    <MediaFigure
-      src="/images/phone-practice-corner.png"
-      alt="A phone propped on books on a quiet desk, ready for a practice session"
-      caption="A quiet corner and a propped phone are the whole setup."
-      width={1200}
-      height={800}
-    />
-  ),
-  "how-it-works": (
-    <MediaFigure
-      src="/images/quiet-room-warmup.png"
-      alt="A close-up of a relaxed singer humming a warm-up"
-      caption="A steady, relaxed voice is the clean signal pitch detection reads."
-      width={900}
-      height={900}
-    />
-  ),
-  "vocal-tuner-app": (
-    <MediaFigure
-      src="/images/singer-practicing-hero.png"
-      alt="A singer holding a sustained note at home in the evening beside an open laptop"
-      caption="The browser you already have is the whole app — no download, no sign-up."
-      width={900}
-      height={1200}
-    />
-  ),
+type CopyBody = {
+  id?: string;
+  title?: string;
+  body?: string;
+  steps?: Array<{ title?: string; body?: string }>;
+  items?: Array<{ title?: string; body?: string }>;
+  ctas?: Array<{ label: string; href: string; primary?: boolean }>;
+  table?: {
+    caption?: string;
+    columns?: string[];
+    lastCheckedAt?: string;
+    rows?: Array<{ cells?: string[]; recordKey?: string }>;
+  };
 };
 
+// The paid lane's side of the home lane table, derived from the site's own
+// pricing facts (content/pricing.json plans and compare table). The free
+// lane's values come verbatim from the approved table above.
+const PAID_LANE: Record<string, string> = {
+  "lane-where": "Cloud + your device",
+  "lane-upload": "Sent to the server, never stored",
+  "lane-signin": "Comes with purchase",
+  "lane-allowance": "200 cloud minutes a month",
+  "lane-bestfor": "Long files",
+};
+
+function LaneTable({ table }: { table: NonNullable<CopyBody["table"]> }) {
+  const columns = table.columns ?? [];
+  return (
+    <>
+      <div className="ss-scroll">
+        <table className="lane-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              <th scope="col">
+                <span className="visually-hidden">Aspect</span>
+              </th>
+              {columns.map((col) => (
+                <th scope="col" key={col}>
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {(table.rows ?? []).map((row) => (
+              <tr key={row.recordKey ?? row.cells?.[0]}>
+                <th scope="row">{row.cells?.[0]}</th>
+                <td className="lane-free">{row.cells?.[1]}</td>
+                <td>{(row.recordKey && PAID_LANE[row.recordKey]) || ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.lastCheckedAt ? (
+        <p className="table-note">
+          Checked <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+// Code-drawn, not a photo: the before/after pitch trace, one lane per state.
+function TraceFigure() {
+  return (
+    <figure className="ba-figure">
+      <div className="ba-canvas">
+        <svg
+          className="ba-svg"
+          viewBox="0 0 340 216"
+          role="img"
+          aria-label="Two pitch lanes. Before correction the note blocks sit above or below the target line; after correction every block sits on it."
+        >
+          <text className="ba-lane-label" x="12" y="66">
+            Before
+          </text>
+          <line className="ba-centre" x1="66" y1="62" x2="328" y2="62" />
+          <rect className="ba-note off" x="72" y="34" width="50" height="10" rx="5" />
+          <rect className="ba-note off" x="130" y="74" width="42" height="10" rx="5" />
+          <rect className="ba-note off" x="180" y="26" width="38" height="10" rx="5" />
+          <rect className="ba-note off" x="226" y="55" width="50" height="10" rx="5" />
+          <rect className="ba-note off" x="284" y="66" width="40" height="10" rx="5" />
+          <circle className="ba-dot" cx="199" cy="31" r="4" />
+          <circle className="ba-dot" cx="151" cy="79" r="4" />
+          <text className="ba-cents sharp" x="199" y="18">
+            +22¢
+          </text>
+          <text className="ba-cents flat" x="151" y="100">
+            −18¢
+          </text>
+          <text className="ba-lane-label" x="12" y="172">
+            After
+          </text>
+          <line className="ba-centre" x1="66" y1="168" x2="328" y2="168" />
+          <rect className="ba-note ok" x="72" y="163" width="50" height="10" rx="5" />
+          <rect className="ba-note ok" x="130" y="163" width="42" height="10" rx="5" />
+          <rect className="ba-note ok" x="180" y="163" width="38" height="10" rx="5" />
+          <rect className="ba-note ok" x="226" y="163" width="50" height="10" rx="5" />
+          <rect className="ba-note ok" x="284" y="163" width="40" height="10" rx="5" />
+          <text className="ba-cents ok" x="184" y="196">
+            on target
+          </text>
+        </svg>
+      </div>
+      <figcaption>Each block is a note. Correction moves every block onto its target line.</figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage({ content, config }: NativeRouteProps) {
   const c = content as unknown as {
-    title: string; description: string; h1: string; heroText: string;
+    title: string;
+    description: string;
+    h1: string;
+    heroText: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
-    sections: CopyBody[]; faq?: Array<{ question: string; answer: string }>;
-    schema?: object; lastUpdated?: string;
+    sections: CopyBody[];
+    faq?: Array<{ question: string; answer: string }>;
   };
   const t = uiStringsFor(config.language);
   return (
@@ -55,110 +138,114 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} />
       <main id="main">
         <HeroTool id="tool" title={c.h1} intro={c.heroText}>
-          <div className="tool-shell" id="start">
-            <PitchTunerDeck strings={t} variant="tuner" />
-          </div>
+          <PitchTunerDeck strings={t} variant="tuner" />
         </HeroTool>
-        {c.sections.map((s) => (
-          <Section key={s.id} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined} aside={s.id === undefined ? undefined : PAGE_MEDIA[s.id]}>
-            {s.steps ? (
-              <Cards>
-                {s.steps.map((item, i) => (
-                  <article className="info-card" key={item.title ?? i}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
-            {s.id === "record-a-phrase" ? (
-              <figure className="trace-figure">
-                <svg className="trace-svg" viewBox="0 0 720 150" role="img" aria-label="A drawn pitch curve around a centre line, with flat and sharp spots marked.">
-                  <line className="trace-centre" x1="16" x2="704" y1="75" y2="75" />
-                  <path className="trace-line" d="M16 62 L120 62 C142 62 150 96 172 96 L258 96 C284 96 300 48 322 48 L428 48 C452 48 460 88 482 88 L560 88 C588 88 600 70 622 72 L704 72" />
-                  <circle className="trace-dot" cx="215" cy="96" r="5" />
-                  <circle className="trace-dot" cx="375" cy="48" r="5" />
-                  <text className="trace-note trace-flat" x="215" y="126" textAnchor="middle">flat</text>
-                  <text className="trace-note trace-sharp" x="375" y="32" textAnchor="middle">sharp</text>
-                </svg>
-                <figcaption>One sung phrase, traced: the centre line is the target note.</figcaption>
-              </figure>
-            ) : null}
-            {s.items ? (
-              <Cards>
-                {s.items.map((item, i) => (
-                  <article className="info-card" key={item.title ?? i}>
-                    {item.title ? <h3>{item.title}</h3> : null}
-                    {item.body ? <p><RichText text={item.body} /></p> : null}
-                  </article>
-                ))}
-              </Cards>
-            ) : null}
-            {s.id === "how-it-works" ? (
-              <figure className="cents-figure">
-                <table>
-                  <caption>The cents readout, read plainly</caption>
-                  <thead>
-                    <tr><th scope="col">Reading</th><th scope="col">What it means</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Near 0, within about 10 cents</th><td>In tune — ten cents off is barely audible</td></tr>
-                    <tr><th scope="row">20 to 30 cents off</th><td>Noticeably flat or sharp — 30 is a clear miss</td></tr>
-                    <tr><th scope="row">−50 to +50</th><td>The readout's whole range: negative is flat, positive is sharp</td></tr>
-                  </tbody>
-                </table>
-              </figure>
-            ) : null}
-            {s.id === "limits" ? (
-              <figure className="limits-figure">
-                <table>
-                  <caption>Free and Premium, side by side</caption>
-                  <thead>
-                    <tr><th scope="col"><span className="visually-hidden">Feature</span></th><th scope="col">Free</th><th scope="col">Premium</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr><th scope="row">Tuner, phrase trace, vocal range test</th><td>Included</td><td>Included</td></tr>
-                    <tr><th scope="row">Saved practice history</th><td>This browser only</td><td>500 saved sessions — coming soon</td></tr>
-                    <tr><th scope="row">Take downloads (WAV)</th><td>Not included</td><td>100 a month — coming soon</td></tr>
-                    <tr><th scope="row">Devices</th><td>This browser</td><td>5 synced devices — coming soon</td></tr>
-                  </tbody>
-                </table>
-              </figure>
-            ) : null}
-            {s.ctas?.length ? (
-              <div className="section-ctas">
-                {s.ctas.map((cta) => (
-                  <a key={cta.href} className={cta.primary ? "btn btn-primary" : "btn btn-secondary"} href={cta.href}>
-                    {cta.label}
-                  </a>
-                ))}
-              </div>
-            ) : null}
-          </Section>
-        ))}
-        {c.faq && c.faq.length ? (
+        {(c.sections ?? []).map((s) => {
+          if (!s?.id) return null;
+          if (s.id === "how-it-works") {
+            return (
+              <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+                <div className="steps-row">
+                  <ol className="step-walk">
+                    {(s.steps ?? []).map((st, i) => (
+                      <li key={st.title ?? i}>
+                        <span className="step-num" aria-hidden="true">
+                          {i + 1}
+                        </span>
+                        <div>
+                          <h3>{st.title}</h3>
+                          <p>{st.body}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                  <aside className="ba-aside">
+                    <TraceFigure />
+                  </aside>
+                </div>
+              </Section>
+            );
+          }
+          if (s.id === "free-vs-cloud" && s.table) {
+            return (
+              <Section key={s.id} id={s.id} title={s.title} lead={s.body}>
+                <LaneTable table={s.table} />
+              </Section>
+            );
+          }
+          if (s.id === "practice") {
+            return (
+              <Section
+                key={s.id}
+                id={s.id}
+                title={s.title}
+                lead={s.body ? <RichText text={s.body} /> : undefined}
+                aside={
+                  <MediaFigure
+                    src="/images/phone-practice-corner.png"
+                    alt="A phone propped on books on a quiet desk, ready for a practice session"
+                    caption="A quiet corner and a propped phone are the whole setup."
+                    width={1200}
+                    height={800}
+                  />
+                }
+              />
+            );
+          }
+          if (s.id === "closing") {
+            return (
+              <Closing
+                key={s.id}
+                id={s.id}
+                title={s.title}
+                line={s.body}
+                action={
+                  <div className="section-ctas">
+                    {(c.ctas ?? []).map((ct) => (
+                      <a key={ct.href} href={ct.href} className={ct.primary ? "btn btn-primary" : "btn btn-ghost"}>
+                        {ct.label}
+                      </a>
+                    ))}
+                  </div>
+                }
+              />
+            );
+          }
+          // Prose sections (before-after, why-browser): lead answers the
+          // question, items (when present) follow as paragraphs.
+          return (
+            <Section
+              key={s.id}
+              id={s.id}
+              title={s.title}
+              lead={s.body ? <RichText text={s.body} /> : undefined}
+            >
+              {s.items?.length ? (
+                <div className="prose-items">
+                  {s.items.map((it) => (
+                    <p className="prose-item" key={it.title}>
+                      <strong>{it.title}.</strong> <RichText text={it.body ?? ""} />
+                    </p>
+                  ))}
+                </div>
+              ) : null}
+            </Section>
+          );
+        })}
+        {c.faq?.length ? (
           <Section id="faq" title={t.faqTitle}>
             <dl className="faq-list">
-              {c.faq.map((q) => (
-                <div className="faq-item" key={q.question}>
-                  <dt>{q.question}</dt>
-                  <dd><RichText text={q.answer} /></dd>
+              {c.faq.map((f) => (
+                <div className="faq-item" key={f.question}>
+                  <dt>{f.question}</dt>
+                  <dd>
+                    <RichText text={f.answer} />
+                  </dd>
                 </div>
               ))}
             </dl>
           </Section>
         ) : null}
-        {c.lastUpdated ? (
-          <p className="page-updated">
-            Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
-          </p>
-        ) : null}
-        <Closing
-          id="start"
-          title={c.ctas[0]?.label}
-          line={c.description}
-          action={<a className="btn btn-primary" href="#tool">{t.startMic}</a>}
-        />
       </main>
       <SiteFooter config={config} />
     </>

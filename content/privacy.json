@@ -35,6 +35,11 @@
       "id": "your-rights",
       "title": "Your choices",
       "body": "You can ask what data is kept about you or request deletion of your account data at any time through the [contact form](/contact/). Questions about cookies are answered on the [Cookie Policy](/cookies/) page."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "faq": [

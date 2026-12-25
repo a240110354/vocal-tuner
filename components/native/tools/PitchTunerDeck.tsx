@@ -19,14 +19,18 @@ import { formatMessage } from "@/lib/ui-strings";
 import { detectPitch, midiName, toNote } from "@/lib/pitch";
 import { playExampleThrough, stopExampleSource } from "./exampleAudio";
 import { clearLastTake, loadLastTake, saveLastTake, type StoredTake } from "@/lib/takes";
-import { useAccount } from "@/components/AccountArea";
-import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { analyzeBuffer, decodeAudio, encodeWav, fmtSecs, looksLikeAudio, tuneBuffer, type TuneAnalysis, type TuneResult, type TuneSettings } from "@/lib/tune";
+import { buildShareIntent, drawTakeShareCard, ShareGlyph, type SharePlatform } from "@/lib/take-card";
+import { Dropzone, PrimaryAction } from "@/components/Layout";
+import { LimitCard, type PaywallOffer } from "@/components/Paywall";
 import { track } from "@/lib/shipsite-events";
 
 const GAUGE_SPAN = 24; // two octaves
 const BLACK_PCS = new Set([1, 3, 6, 8, 10]);
 const SUSTAIN_FRAMES = 24; // a note held about this many frames counts as sustained
 const REC_CAP_S = 30;
+const FREE_FILE_S = 3 * 60; // the free tuner's file length
+const PAID_FILE_S = 10 * 60; // Pro's file length
 
 const WHITE_PCS = [0, 2, 4, 5, 7, 9, 11];
 const PIANO_WHITES: number[] = [];
@@ -48,11 +52,6 @@ const extOf = (mime: string) => (mime.includes("mp4") ? "m4a" : "webm");
 const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s) % 60).padStart(2, "0")}`;
 
 export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { strings: UiStrings; variant?: "tuner" | "range" }) {
-  const account = useAccount();
-  const signedIn = account.status === "signed-in";
-  const premium = signedIn && account.plan !== "free";
-  const signInReady = account.status === "signed-out" ? account.signInReady : false;
-
   const [phase, setPhase] = useState<"off" | "listening" | "error">("off");
   const [sourceMode, setSourceMode] = useState<"mic" | "example" | null>(null);
   const [autoExample, setAutoExample] = useState(false);
@@ -66,8 +65,30 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const [activeSlot, setActiveSlot] = useState<Slot>("A");
   const [playing, setPlaying] = useState(false);
   const [restored, setRestored] = useState(false);
-  const [gate, setGate] = useState(false);
-  const [salesReady, setSalesReady] = useState(false);
+  const [selling, setSelling] = useState(false);
+  // File lane (vocal-pitch-tuner): the chosen recording, its settings, the
+  // tuning job and its corrected result.
+  const [src, setSrc] = useState<{ name: string; url: string; duration: number; buffer: AudioBuffer } | null>(null);
+  const [srcReading, setSrcReading] = useState(false);
+  const [srcError, setSrcError] = useState<string | null>(null);
+  const [limitLen, setLimitLen] = useState<number | null>(null);
+  const [keyNote, setKeyNote] = useState("C");
+  const [scale, setScale] = useState<"major" | "minor">("major");
+  const [strength, setStrength] = useState(80);
+  const [speed, setSpeed] = useState(20);
+  const [job, setJob] = useState<{ stage: string; pct: number } | null>(null);
+  const [tuned, setTuned] = useState<{ url: string; blob: Blob; analysis: TuneAnalysis; result: TuneResult } | null>(null);
+  const [lanePlay, setLanePlay] = useState<"original" | "tuned" | null>(null);
+  const [lanePos, setLanePos] = useState(0);
+  const [laneOver, setLaneOver] = useState(false);
+  const [exported, setExported] = useState<string | null>(null);
+  const [shareOpen, setShareOpen] = useState<SharePlatform | null>(null);
+  const [shareCard, setShareCard] = useState<{ url: string; name: string } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const laneAudioRef = useRef<HTMLAudioElement | null>(null);
+  const analysisRef = useRef<TuneAnalysis | null>(null);
+  const rerunTimerRef = useRef(0);
+  const jobRef = useRef(false);
 
   const audioCtxRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
@@ -112,28 +133,29 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const activeTake = takes[activeSlot];
   useEffect(() => { durRef.current = activeTake?.duration ?? 0; }, [activeTake]);
 
-  const state = phase === "error" ? "error" : phase === "listening" ? "listening" : takes.A || takes.B ? "success" : "idle";
+  // Range variant: the live readout is this page's finished result, so a live
+  // session reports success; the home tuner keeps "listening" (its spec).
+  const liveState = variant === "range" ? "success" : "listening";
+  const state = srcError ? "error" : job ? "processing" : phase === "error" ? "error" : phase === "listening" ? liveState : takes.A || takes.B || tuned ? "success" : "idle";
 
   const offer: PaywallOffer = useMemo(() => ({
-    id: "premium",
-    tierId: "premium",
+    id: "pro-intro",
+    tierId: "pro",
     button: t.premiumOfferButton,
     terms: t.premiumOfferTerms,
-    href: "/api/pay/checkout?plan=premium",
+    href: "/api/pay/checkout?plan=pro",
   }), [t.premiumOfferButton, t.premiumOfferTerms]);
 
   // Payments go live only after they pass their end-to-end tests; until the
-  // Worker says its keys are bound the gate names the plan instead of selling.
+  // Worker says its keys are bound the limit names the plan instead of selling.
   useEffect(() => {
     let dead = false;
     fetch("/api/pay/status", { credentials: "same-origin", headers: { accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
-      .then((body) => { if (!dead && body?.keysBound) setSalesReady(true); })
+      .then((body) => { if (!dead && body?.keysBound) setSelling(true); })
       .catch(() => undefined);
     return () => { dead = true; };
   }, []);
-
-  useEffect(() => { if (premium) setGate(false); }, [premium]);
 
   // ---- engine ----
 
@@ -492,9 +514,15 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       streamRef.current = null;
       const name = (err as DOMException)?.name ?? "";
       const denied = name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || typeof navigator.mediaDevices === "undefined";
+      if (variant === "range") {
+        setPhase("error");
+        setErrorReason(denied ? "denied" : "failed");
+        track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
+        return false;
+      }
       return startExample(true, denied);
     }
-  }, [startExample, startLoop]);
+  }, [startExample, startLoop, variant]);
 
   const beginRecording = useCallback(async () => {
     if (recordingRef.current) return;
@@ -520,7 +548,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     recordingRef.current = true;
     setRecording(true);
     setElapsed(0);
-    setGate(false);
     capRef.current = window.setTimeout(() => endRecording(), REC_CAP_S * 1000);
     tickRef.current = window.setInterval(() => setElapsed((performance.now() - recStartRef.current) / 1000), 250);
     lastDrawRef.current = 0;
@@ -640,6 +667,175 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         high: activeTake.highest !== null ? midiName(activeTake.highest) : "—",
       })
     : "";
+  // ---- file lane: tune an uploaded recording on the device ----
+
+  const pickFile = (file: File) => {
+    setSrcError(null);
+    setLimitLen(null);
+    setExported(null);
+    setShareOpen(null);
+    analysisRef.current = null;
+    if (!looksLikeAudio(file)) {
+      setSrcError(t.fileNotAudio);
+      return;
+    }
+    setSrcReading(true);
+    decodeAudio(file)
+      .then((buffer) => {
+        setSrcReading(false);
+        if (buffer.duration > FREE_FILE_S) {
+          setLimitLen(buffer.duration);
+          return;
+        }
+        setTuned((prev) => {
+          if (prev) URL.revokeObjectURL(prev.url);
+          return null;
+        });
+        setSrc({ name: file.name, url: URL.createObjectURL(file), duration: buffer.duration, buffer });
+      })
+      .catch(() => {
+        setSrcReading(false);
+        setSrcError(t.fileDecodeError);
+      });
+  };
+
+  const runTune = async () => {
+    if (!src || srcReading || jobRef.current) return;
+    const settings: TuneSettings = {
+      key: keyNote,
+      scale,
+      strength: Number.isFinite(strength) ? Math.min(100, Math.max(0, strength)) : 80,
+      speed: Number.isFinite(speed) && speed >= 1 ? Math.min(100, Math.max(1, speed)) : 20,
+    };
+    setExported(null);
+    jobRef.current = true;
+    try {
+      setJob({ stage: t.stageAnalyzing, pct: 4 });
+      let analysis = analysisRef.current;
+      if (!analysis) {
+        analysis = await analyzeBuffer(src.buffer, settings, (p) => setJob({ stage: t.stageAnalyzing, pct: Math.round(4 + p * 36) }));
+        analysisRef.current = analysis;
+      }
+      const stage = formatMessage(t.stageTuning, { key: keyNote, scale: scale === "major" ? t.scaleMajor : t.scaleMinor });
+      setJob({ stage, pct: 42 });
+      const result = await tuneBuffer(src.buffer, settings, analysis, (p) => setJob({ stage, pct: Math.round(42 + p * 52) }));
+      setJob({ stage: t.stageFinishing, pct: 96 });
+      const blob = encodeWav(result.channels, result.sampleRate);
+      const url = URL.createObjectURL(blob);
+      setTuned((prev) => {
+        if (prev) URL.revokeObjectURL(prev.url);
+        return { url, blob, analysis, result };
+      });
+      setJob(null);
+    } catch {
+      setJob(null);
+      setSrcError(t.exportFailed);
+    } finally {
+      jobRef.current = false;
+    }
+  };
+
+  // A setting that changes the result updates it in place: with a result on
+  // screen a change re-tunes after a short settle, without a new submit.
+  const rerun = (freshAnalysis: boolean) => {
+    if (!src || !tuned) return;
+    if (freshAnalysis) analysisRef.current = null;
+    window.clearTimeout(rerunTimerRef.current);
+    rerunTimerRef.current = window.setTimeout(() => {
+      if (jobRef.current) { rerun(freshAnalysis); return; }
+      void runTune();
+    }, 700);
+  };
+
+  const toggleLanePlay = (which: "original" | "tuned") => {
+    const el = laneAudioRef.current;
+    if (!el) return;
+    if (lanePlay === which) {
+      el.pause();
+      return;
+    }
+    const url = which === "original" ? src?.url : tuned?.url;
+    if (!url) return;
+    if (el.src !== url) el.src = url;
+    el.currentTime = 0;
+    setLanePos(0);
+    el.play().catch(() => setLanePlay(null));
+  };
+
+  const seekLane = (value: number) => {
+    const el = laneAudioRef.current;
+    if (!el) return;
+    el.currentTime = value;
+    setLanePos(value);
+  };
+
+  const exportTuned = () => {
+    if (!tuned) return;
+    const a = document.createElement("a");
+    a.href = tuned.url;
+    a.download = `vocaltuner-${keyNote.toLowerCase().replace("#", "sharp")}-${scale}-tuned.wav`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setExported(formatMessage(t.exportedNote, { name: a.download }));
+    track("download_intent");
+  };
+
+  const tuneThisTake = () => {
+    const take = takes[activeSlot];
+    if (!take) return;
+    pickFile(new File([take.blob], `vocaltuner-take-${take.slot.toLowerCase()}.${take.ext}`, { type: take.mime }));
+  };
+
+  const copyShare = () => {
+    const origin = `${window.location.origin}/`;
+    const text = `${shareLine} ${origin}`;
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false));
+    } else {
+      setCopied(false);
+    }
+  };
+
+  // The share card is drawn from the take on demand, locally, when a platform
+  // icon is pressed — nothing uploads.
+  useEffect(() => {
+    if (!shareOpen || !activeTake) return;
+    const canvas = drawTakeShareCard({
+      pct: activeTake.inTunePct,
+      low: activeTake.lowest !== null ? midiName(activeTake.lowest) : "—",
+      high: activeTake.highest !== null ? midiName(activeTake.highest) : "—",
+      length: fmtTime(activeTake.duration),
+      points: activeTake.points,
+    });
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      setShareCard((prev) => {
+        if (prev) URL.revokeObjectURL(prev.url);
+        return { url: URL.createObjectURL(blob), name: "vocaltuner-take.png" };
+      });
+    }, "image/png");
+  }, [shareOpen, activeTake]);
+
+  const shareLabels: Record<Exclude<SharePlatform, "copy">, string> = {
+    x: t.shareX,
+    facebook: t.shareFacebook,
+    whatsapp: t.shareWhatsApp,
+    reddit: t.shareReddit,
+  };
+
+  const shareLine = activeTake
+    ? formatMessage(t.shareLine, {
+        pct: activeTake.inTunePct,
+        low: activeTake.lowest !== null ? midiName(activeTake.lowest) : "—",
+        high: activeTake.highest !== null ? midiName(activeTake.highest) : "—",
+      })
+    : "";
+
+  const laneNotes = tuned?.analysis.notes ?? [];
+  const laneLo = laneNotes.length ? Math.floor(Math.min(...laneNotes.map((n) => n.midi))) - 1 : 48;
+  const laneHi = laneNotes.length ? Math.ceil(Math.max(...laneNotes.map((n) => n.midi))) + 1 : 60;
+
   const recordLabel = recording
     ? t.stopRecording
     : takes[slot]
@@ -647,18 +843,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       : formatMessage(t.recordTake, { slot });
 
   const downloadTake = (take: Take) => {
-    if (premium) {
-      const a = document.createElement("a");
+    const a = document.createElement("a");
       a.href = take.url;
       a.download = `vocaltuner-take-${take.slot.toLowerCase()}.${take.ext}`;
       document.body.appendChild(a);
       a.click();
-      a.remove();
-      setGate(false);
-    } else {
-      setGate(true);
-      track("download_intent");
-    }
+    a.remove();
+    track("download_intent");
   };
 
   const downloadText = () => {
@@ -693,7 +884,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     setSlot("A");
     slotRef.current = "A";
     setRestored(false);
-    setGate(false);
     setPlaying(false);
     playingRef.current = false;
     durRef.current = 0;
@@ -712,12 +902,158 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       <div className="tool-card deck-frame" data-tool data-instrument data-state={state} data-capability="phrase-trace-recorder" data-operation="tool-spec">
         <section
           className="deck-tuner"
-          data-capability="vocal-pitch-tuner"
+          data-capability={variant === "range" ? "live-mic-tuner" : "vocal-pitch-tuner"}
           data-operation="tool-spec"
           data-state={state}
           data-error={errorReason === "denied" ? "microphone_denied" : errorReason === "failed" ? "microphone_failed" : undefined}
           aria-label={t.tunerLabel}
         >
+          {variant !== "range" ? (
+          <section className="tune-lane" aria-label={t.laneTitle}>
+            <h2 className="lane-title">{t.laneTitle}</h2>
+            <div
+              className="lane-drop"
+              onDragOver={(e) => { e.preventDefault(); setLaneOver(true); }}
+              onDragLeave={() => setLaneOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setLaneOver(false);
+                const file = e.dataTransfer.files?.[0];
+                if (file) pickFile(file);
+              }}
+            >
+              <Dropzone
+                over={laneOver}
+                file={<input type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm" data-tool-input="vfile" onChange={(e) => { const f = e.target.files?.[0]; if (f) pickFile(f); }} />}
+                choose={t.fileChoose}
+              >
+                <p className="lane-hint">{src ? `${src.name} · ${fmtSecs(src.duration)} — ${t.sourceReadyLabel}` : t.fileDropHint}</p>
+              </Dropzone>
+            </div>
+            <p className="tool-hint">{formatMessage(t.fileFormats, { mins: 3 })}</p>
+            {srcReading ? <p className="tool-hint" role="status">{t.processingLabel}</p> : null}
+            {srcError ? <p className="tool-error" role="alert">{srcError}</p> : null}
+            {limitLen !== null ? (
+              selling ? (
+                <LimitCard
+                  offer={offer}
+                  title={formatMessage(t.limitCardTitle, { len: fmtSecs(limitLen), mins: 3 })}
+                  limit={{ free: 3, paid: 10, unit: "minute" }}
+                  freeLabel={t.planFree}
+                  paidLabel={t.planPro}
+                  workaround={t.trimWorkaround}
+                />
+              ) : (
+                <div className="limit-plain">
+                  <p className="tool-error" role="alert">{formatMessage(t.limitCardTitle, { len: fmtSecs(limitLen), mins: 3 })}</p>
+                  <p className="tool-hint">{formatMessage(t.fileTooLong, { len: fmtSecs(limitLen), mins: 3 })} {t.trimWorkaround}</p>
+                </div>
+              )
+            ) : null}
+            <div className="lane-settings">
+              <label className="lane-field">
+                <span>{t.keyLabel}</span>
+                <select data-tool-input="vkey" value={keyNote} onChange={(e) => { setKeyNote(e.target.value); rerun(true); }}>
+                  {["C", "G", "A", "E"].map((k) => (<option key={k} value={k}>{k}</option>))}
+                </select>
+              </label>
+              <label className="lane-field">
+                <span>{t.scaleLabel}</span>
+                <select data-tool-input="vscale" value={scale} onChange={(e) => { setScale(e.target.value === "minor" ? "minor" : "major"); rerun(true); }}>
+                  <option value="major">{t.scaleMajor}</option>
+                  <option value="minor">{t.scaleMinor}</option>
+                </select>
+              </label>
+              <label className="lane-field">
+                <span>{t.strengthLabel} <output>{Number.isFinite(strength) ? strength : 80}</output></span>
+                <input type="number" min={0} max={100} value={strength} data-tool-input="vstr" onChange={(e) => { const v = Number(e.target.value); if (!Number.isNaN(v)) { setStrength(v); rerun(false); } }} />
+              </label>
+              <label className="lane-field">
+                <span>{t.speedLabel} <output>{Number.isFinite(speed) && speed >= 1 ? speed : 20}</output></span>
+                <input type="number" min={1} max={100} value={speed} data-tool-input="vspd" onChange={(e) => { const v = Number(e.target.value); if (!Number.isNaN(v)) { setSpeed(v); rerun(false); } }} />
+              </label>
+            </div>
+            <PrimaryAction
+              aria-disabled={!src || srcReading || !!job ? true : undefined}
+              onClick={() => { if (!src || srcReading || jobRef.current) return; void runTune(); }}
+              hint={!src && !srcReading ? t.tuneNotReady : undefined}
+            >
+              {job ? t.processingLabel : src ? t.tuneIt : t.tuneNotReady}
+            </PrimaryAction>
+            {job ? (
+              <div className="tune-progress" role="progressbar" aria-valuenow={job.pct} aria-valuemin={0} aria-valuemax={100} aria-label={job.stage}>
+                <div className="progress-track" aria-hidden="true"><div className="progress-fill" style={{ width: `${job.pct}%` }} /></div>
+                <p className="tool-hint" aria-hidden="true">{job.stage}</p>
+              </div>
+            ) : null}
+            {tuned && src ? (
+              <div className="tune-result" data-tool-output="tuned">
+                <p className="take-summary">
+                  {formatMessage(t.tunedSummary, { n: tuned.analysis.notes.length, cents: Math.round(tuned.analysis.avgAbsCents), pct: tuned.analysis.inTunePct })}
+                </p>
+                {tuned.analysis.lowest !== null && tuned.analysis.highest !== null ? (
+                  <p className="tool-hint">{formatMessage(t.tunedRangeLine, { low: midiName(tuned.analysis.lowest), high: midiName(tuned.analysis.highest) })}</p>
+                ) : null}
+                {laneNotes.length ? (
+                  <div className="pitch-lane" role="img" aria-label={t.laneAriaLabel}>
+                    {laneNotes.slice(0, 140).map((n, i) => {
+                      const left = (n.t / Math.max(tuned.analysis.duration, 0.1)) * 100;
+                      const width = Math.max((n.dur / Math.max(tuned.analysis.duration, 0.1)) * 100, 1.4);
+                      const bottom = ((n.midi - laneLo) / Math.max(laneHi - laneLo, 1)) * 78;
+                      const tone = Math.abs(n.targetCents) <= 10 ? "lane-note-in" : n.targetCents < 0 ? "lane-note-flat" : "lane-note-sharp";
+                      return (
+                        <div key={i} className={`lane-note ${tone}`} style={{ left: `${left}%`, width: `${width}%`, bottom: `${bottom}%` }}>
+                          <span className="lane-note-name">{n.name}</span>
+                          <span className="lane-note-cents">{n.cents > 0 ? `+${Math.round(n.cents)}` : Math.round(n.cents)}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <p className="tool-hint">{t.fileNoNotes}</p>
+                )}
+                <audio
+                  ref={laneAudioRef}
+                  className="deck-audio"
+                  preload="auto"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  onPlay={() => setLanePlay(src && laneAudioRef.current?.src === src.url ? "original" : "tuned")}
+                  onPause={() => setLanePlay(null)}
+                  onEnded={() => { setLanePlay(null); setLanePos(0); }}
+                  onTimeUpdate={() => setLanePos(laneAudioRef.current?.currentTime ?? 0)}
+                />
+                <div className="deck-actions">
+                  <button type="button" className="btn btn-play" aria-pressed={lanePlay === "original" || undefined} onClick={() => toggleLanePlay("original")}>
+                    <span aria-hidden="true" className="play-glyph">{lanePlay === "original" ? "❚❚" : "▶"}</span>
+                    {lanePlay === "original" ? t.pauseWord : t.playOriginal}
+                  </button>
+                  <button type="button" className="btn btn-play" aria-pressed={lanePlay === "tuned" || undefined} onClick={() => toggleLanePlay("tuned")}>
+                    <span aria-hidden="true" className="play-glyph">{lanePlay === "tuned" ? "❚❚" : "▶"}</span>
+                    {lanePlay === "tuned" ? t.pauseWord : t.playTuned}
+                  </button>
+                  <button type="button" className="btn btn-primary" data-shipsite-export="wav" onClick={exportTuned}>{t.exportWav}</button>
+                </div>
+                {lanePlay ? (
+                  <label className="lane-seek">
+                    <span className="tool-hint">{t.positionLabel} {fmtSecs(lanePos)} / {fmtSecs(tuned.analysis.duration)}</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={Math.max(tuned.analysis.duration, 0.1)}
+                      step={0.1}
+                      value={Math.min(lanePos, tuned.analysis.duration)}
+                      aria-label={t.positionLabel}
+                      onChange={(e) => seekLane(Number(e.target.value))}
+                    />
+                  </label>
+                ) : null}
+                {exported ? <p className="tool-hint" role="status">{exported}</p> : null}
+              </div>
+            ) : null}
+            <p className="tool-hint lane-live">{t.orSingLive}</p>
+          </section>
+          ) : null}
           <div className="tuner-readout" data-tool-output aria-live="polite">
             <div className="note-block">
               {note !== null && <span className="note-name">{note.name}</span>}
@@ -899,7 +1235,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                         className="chip"
                         aria-pressed={activeSlot === s}
                         disabled={!takes[s]}
-                        onClick={() => { setActiveSlot(s); activeRef.current = s; setGate(false); }}
+                        onClick={() => { setActiveSlot(s); activeRef.current = s; }}
                       >
                         {formatMessage(t.takeChip, { slot: s })}
                       </button>
@@ -922,25 +1258,37 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                   ) : null}
                   {activeTake.points.length === 0 ? <p className="tool-hint">{t.traceEmpty}</p> : null}
                   {restored ? <p className="tool-hint">{t.restoredNote}</p> : null}
-                  {gate && !premium ? (
-                    salesReady ? (
-                      <OfferCard moment="export" offer={offer} title={t.gateTitle} bullets={[t.gateBullet1, t.gateBullet2, t.gateBullet3]} />
-                    ) : (
-                      <div className="gate-soon" data-shipsite-paywall="export">
-                        <p className="gate-soon-title">{t.gateTitle}</p>
-                        <ul className="gate-list">
-                          <li>{t.gateBullet1}</li>
-                          <li>{t.gateBullet2}</li>
-                          <li>{t.gateBullet3}</li>
-                        </ul>
-                        {!signedIn && signInReady ? (
-                          <a className="btn btn-secondary" href="/api/auth/google/start">{t.signInToDownload}</a>
-                        ) : null}
-                        <p className="tool-hint">
-                          {t.gateComingSoon} <a href="/pricing/">{t.seePlans}</a>
-                        </p>
+                  {activeTake ? (
+                    <button type="button" className="link-quiet" onClick={tuneThisTake}>{t.tuneThisTake}</button>
+                  ) : null}
+                  {activeTake ? (
+                    <div className="share-row" role="group" aria-label={t.shareTitle}>
+                      <span className="share-row-label">{t.shareTitle}</span>
+                      {([["x", t.shareX], ["facebook", t.shareFacebook], ["whatsapp", t.shareWhatsApp], ["reddit", t.shareReddit], ["copy", t.shareCopy]] as const).map(([p, label]) => (
+                        <button key={p} type="button" className="share-icon" aria-label={label} onClick={() => { setCopied(false); setShareOpen(shareOpen === p ? null : p); }}>
+                          <ShareGlyph platform={p} />
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                  {shareOpen && activeTake ? (
+                    <div className="share-panel">
+                      {shareCard ? (
+                        <img className="share-card-img" src={shareCard.url} alt={t.shareCardAlt} width={600} height={315} />
+                      ) : (
+                        <p className="tool-hint" role="status">{t.processingLabel}</p>
+                      )}
+                      <div className="share-panel-actions">
+                        {shareOpen === "copy" ? (
+                          <button type="button" className="btn btn-secondary" onClick={() => copyShare()}>{copied ? t.shareCopied : t.shareCopy}</button>
+                        ) : (
+                          <a className="btn btn-primary" href={buildShareIntent(shareOpen, shareLine)} target="_blank" rel="noopener noreferrer">{shareLabels[shareOpen]}</a>
+                        )}
+                        <button type="button" className="link-quiet" onClick={() => copyShare()}>{copied ? t.shareCopied : t.shareCopy}</button>
+                        {shareCard ? <a className="link-quiet" href={shareCard.url} download={shareCard.name}>{t.shareDownload}</a> : null}
+                        <button type="button" className="link-quiet" onClick={() => setShareOpen(null)}>{t.limitDismiss}</button>
                       </div>
-                    )
+                    </div>
                   ) : null}
                 </>
               ) : null}
