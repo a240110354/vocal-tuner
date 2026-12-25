@@ -3,6 +3,7 @@
   "description": "Take a free vocal range test in your browser. Sing a note and see its name and cents deviation live from your mic. Nothing is recorded or uploaded.",
   "h1": "Vocal range test – find your lowest and highest notes",
   "heroText": "This vocal range test listens through your microphone and shows every note you sing: its name, how many cents off it is, and your mic level. Sing down to your lowest note, up to your highest, and you have your range. It runs free on your device, and no audio is recorded or uploaded.",
+  "dateModified": "2026-12-25",
   "ctas": [
     {
       "label": "Test my range now",

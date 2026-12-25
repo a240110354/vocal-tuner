@@ -93,6 +93,7 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
     description?: string;
     h1?: string;
     heroText?: string;
+    dateModified?: string;
     ctas?: Array<{ label: string; href: string; primary?: boolean }>;
     sections?: SectionCopy[];
     faq?: Array<{ question?: string; answer?: string }>;
@@ -170,6 +171,13 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
               ))}
             </dl>
           </Section>
+        ) : null}
+        {c.dateModified ? (
+          <div className="ss-container">
+            <p className="page-updated">
+              Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
+            </p>
+          </div>
         ) : null}
         <Closing
           id="closing"
