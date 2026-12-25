@@ -404,9 +404,20 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     else void finishTake("audio/webm");
   }, [finishTake]);
 
+  // Mic denied or no microphone: the tool stays live on the example
+  // recording (data-state stays "listening") instead of a dead error state.
+  const [micFallback, setMicFallback] = useState<"denied" | "failed" | null>(null);
+  const micFallbackRef = useRef<"denied" | "failed" | null>(null);
+  const setFallback = (v: "denied" | "failed" | null) => {
+    micFallbackRef.current = v;
+    setMicFallback(v);
+  };
+
   const stopSources = useCallback(() => {
     stopExampleSource(exampleRef.current);
     exampleRef.current = null;
+    micFallbackRef.current = null;
+    setMicFallback(null);
     if (streamRef.current) {
       for (const tr of streamRef.current.getTracks()) tr.stop();
       streamRef.current = null;
@@ -420,10 +431,14 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     setRange({ lowest: null, highest: null });
   }, [endRecording, stopLoop]);
 
-  const startExample = useCallback(async (): Promise<boolean> => {
+  const startExample = useCallback(async (opts?: { audible?: boolean }): Promise<boolean> => {
     try {
       // The example must work cold, before any microphone session: build the
-      // same audio graph "Start microphone" builds.
+      // same audio graph "Start microphone" builds. The analyser itself never
+      // feeds the speakers; only an explicit "Play example" adds its own
+      // audible gain path, so a mic-failure fallback stays silent.
+      stopExampleSource(exampleRef.current);
+      exampleRef.current = null;
       const ctx = audioCtxRef.current ?? new AudioContext();
       audioCtxRef.current = ctx;
       if (ctx.state === "suspended") void ctx.resume();
@@ -432,14 +447,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         an = ctx.createAnalyser();
         an.fftSize = 2048;
         an.smoothingTimeConstant = 0.2;
-        an.connect(ctx.destination);
         const dest = ctx.createMediaStreamDestination();
         an.connect(dest);
         destRef.current = dest;
         bufRef.current = new Float32Array(an.fftSize);
         analyserRef.current = an;
       }
-      const src = await playExampleThrough(ctx, an, { audible: false });
+      const src = await playExampleThrough(ctx, an, { audible: opts?.audible !== false });
       exampleRef.current = src;
       setSourceMode("example");
       setPhase("listening");
@@ -457,11 +471,16 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   }, [startLoop]);
 
   const start = useCallback(async (): Promise<boolean> => {
-    if (phaseRef.current === "listening") return true;
+    // A retry from the example fallback is allowed; a live microphone is not
+    // restarted.
+    if (phaseRef.current === "listening" && !micFallbackRef.current) return true;
     setErrorReason(null);
+    setFallback(null);
     track("task_start");
     setPhase("listening");
     setSourceMode("mic");
+    stopExampleSource(exampleRef.current);
+    exampleRef.current = null;
     liveWinRef.current = [];
     liveStartRef.current = performance.now();
     try {
@@ -472,7 +491,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         const an = ctx.createAnalyser();
         an.fftSize = 2048;
         an.smoothingTimeConstant = 0.2;
-        an.connect(ctx.destination);
         analyserRef.current = an;
         const dest = ctx.createMediaStreamDestination();
         an.connect(dest);
@@ -489,16 +507,23 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     } catch (err) {
       streamRef.current = null;
       stopLoop();
-      // Mic failed: never fall back to the example audio. Show why and let the
-      // visitor retry; the example only ever runs from its own button.
+      // Mic denied or unavailable: keep the tool live on the silent example
+      // recording instead of a dead error state, say so, and let the visitor
+      // press Start microphone again to retry.
       const name = (err as DOMException)?.name ?? "";
       const denied = name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || typeof navigator.mediaDevices === "undefined";
+      const ok = await startExample({ audible: false });
+      if (ok) {
+        setFallback(denied ? "denied" : "failed");
+        track("task_fallback", { reason: denied ? "microphone_denied" : "microphone_failed" });
+        return true;
+      }
       setPhase("error");
       setErrorReason(denied ? "denied" : "failed");
       track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
       return false;
     }
-  }, [startLoop, stopLoop]);
+  }, [startExample, startLoop, stopLoop]);
 
   const beginRecording = useCallback(async () => {
     if (recordingRef.current) return;
@@ -509,10 +534,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     // instead of silently recording the example.
     const stream = streamRef.current;
     if (!stream || typeof MediaRecorder === "undefined") {
-      stopSources();
-      setPhase("error");
-      setErrorReason("failed");
-      track("task_error", { reason: "microphone_failed" });
+      // Recording captures only the microphone, never the example audio:
+      // without a live mic stream (fallback running), refuse and keep the
+      // live view; the fallback hint below already says why.
       return;
     }
     const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
@@ -542,7 +566,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     tickRef.current = window.setInterval(() => setElapsed((performance.now() - recStartRef.current) / 1000), 250);
     lastDrawRef.current = 0;
     drawRef.current();
-  }, [endRecording, finishTake, start, stopSources]);
+  }, [endRecording, finishTake, start]);
 
   // ---- playback ----
 
@@ -859,7 +883,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                     (e.target as HTMLElement).setPointerCapture?.(e.pointerId);
                   }}
                   onPointerMove={(e) => { if (e.buttons & 1) seekFrom(e.clientX); }}
-                  onPointerUp={() => { if (!playingRef.current) cursorRef.current?.removeAttribute("data-seeking"); }}
+                  onPointerUp={() => { if (!playingRef.current && !busyExample) cursorRef.current?.removeAttribute("data-seeking"); }}
                   onKeyDown={(e) => {
                     if (!activeTake) return;
                     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
@@ -870,7 +894,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
                     }
                   }}
                 />
-                {activeTake ? (
+                {activeTake || busyExample ? (
                   <div ref={cursorRef} className="trace-cursor" data-role="cursor" aria-hidden="true" />
                 ) : null}
               </div>
@@ -975,15 +999,23 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           type="button"
           className="link-quiet"
           data-shipsite-example
+          data-role={!activeTake ? "play" : undefined}
           aria-pressed={busyExample || undefined}
+          aria-label={busyExample ? t.pauseWord : t.playWord}
           onClick={() => (busyExample ? stopSources() : void startExample())}
         >
           {busyExample ? t.stopExample : t.tryExample}
         </button>
         {sourceMode === "example" && phase === "listening" ? (
-          <p className="tool-hint example-note" data-shipsite-example-credit>
-            {t.exampleCredit}
-          </p>
+          micFallback ? (
+            <p className="tool-hint example-note" role="status">
+              {micFallback === "denied" ? t.micFallbackDenied : t.micFallbackFailed}
+            </p>
+          ) : (
+            <p className="tool-hint example-note" data-shipsite-example-credit>
+              {t.exampleCredit}
+            </p>
+          )
         ) : null}
         {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
       </div>

@@ -30,6 +30,8 @@ const primary = {
   levelLabel: "Mic level",
   micDenied: "The microphone was not granted. Allow microphone access in your browser for this site, then press Start microphone again.",
   micFailed: "No microphone could be opened. Check that one is connected and not in use by another app, then try again.",
+  micFallbackDenied: "The microphone was not granted, so the tuner is running on the example recording instead. Allow microphone access for this site, then press Start microphone to hear your own voice.",
+  micFallbackFailed: "No microphone could be opened, so the tuner is running on the example recording instead. Connect one, then press Start microphone to hear your own voice.",
   // phrase tracer
   tracerLabel: "Phrase tracer",
   phraseLabel: "What you sang",
