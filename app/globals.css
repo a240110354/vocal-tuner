@@ -859,7 +859,7 @@ a:focus-visible {
   padding: 0;
   margin: 0.75rem 0 0;
   display: grid;
-  gap: 0.4em;
+  gap: var(--space-related, 12px);
   color: var(--text-muted);
   line-height: 1.55;
 }

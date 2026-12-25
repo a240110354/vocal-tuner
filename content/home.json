@@ -3,9 +3,10 @@
   "description": "Fix off-pitch notes free, right in your browser. Vocal Tuner detects each note, corrects it with adjustable retune speed, and exports WAV. Nothing is uploaded.",
   "h1": "Vocal Tuner – tune vocals online free in your browser",
   "heroText": "Vocal Tuner corrects the pitch of a vocal recording in your browser, free. Upload a file or record a take with your mic, see every note and how far off it is, then export the corrected audio as a WAV. No sign-up, no install, and your file never leaves your device.",
+  "dateModified": "2026-12-25",
   "ctas": [
     {
-      "label": "Start tuning free",
+      "label": "Start microphone",
       "href": "/",
       "primary": true
     },

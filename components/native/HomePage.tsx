@@ -2,7 +2,7 @@
 // approved drawing: a steps walk beside a sticky before/after lane figure
 // drawn in code, the free-vs-cloud lane table, prose, practice, FAQ, and one
 // closing action back to the tool.
-import { Closing, HeroTool, Section } from "@/components/Layout";
+import { Closing, Container, HeroTool, Section } from "@/components/Layout";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import PitchTunerDeck from "@/components/native/tools/PitchTunerDeck";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -11,6 +11,7 @@ import { RichText } from "./RichText";
 import { MediaFigure } from "./MediaFigure";
 
 type CopyBody = {
+  dateModified?: string;
   id?: string;
   title?: string;
   body?: string;
@@ -228,6 +229,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </dl>
           </Section>
+        ) : null}
+        {c.dateModified ? (
+          <Container>
+            <p className="page-updated">
+              Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
+            </p>
+          </Container>
         ) : null}
         {c.sections.filter((s) => s.id === "closing").map((s) => (
           <Closing
