@@ -77,6 +77,21 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const bufRef = useRef<Float32Array | null>(null);
   const destRef = useRef<MediaStreamAudioDestinationNode | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  // The mic's source node into the shared analyser. Kept so stopping can
+  // disconnect it: an undisconnected source keeps feeding the analyser even
+  // after its tracks are stopped, mixing old mic audio into later readings.
+  const micSourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
+
+  const stopMicSource = useCallback(() => {
+    if (micSourceRef.current) {
+      try { micSourceRef.current.disconnect(); } catch {}
+      micSourceRef.current = null;
+    }
+    if (streamRef.current) {
+      for (const tr of streamRef.current.getTracks()) tr.stop();
+      streamRef.current = null;
+    }
+  }, []);
   const altRef = useRef<AudioBufferSourceNode | null>(null);
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
@@ -411,10 +426,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
   const stopSources = useCallback(() => {
     stopSynthSource(altRef.current);
     altRef.current = null;
-    if (streamRef.current) {
-      for (const tr of streamRef.current.getTracks()) tr.stop();
-      streamRef.current = null;
-    }
+    stopMicSource();
     if (recordingRef.current) endRecording();
     stopLoop();
     setPhase("off");
@@ -541,7 +553,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
       });
       streamRef.current = stream;
-      ctx.createMediaStreamSource(stream).connect(analyserRef.current);
+      stopMicSource();
+      micSourceRef.current = ctx.createMediaStreamSource(stream);
+      micSourceRef.current.connect(analyserRef.current);
       startLoop();
       return true;
     } catch (err) {
@@ -689,7 +703,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       window.clearTimeout(capRef.current);
       window.clearInterval(tickRef.current);
       stopSynthSource(altRef.current);
-      if (streamRef.current) for (const tr of streamRef.current.getTracks()) tr.stop();
+      stopMicSource();
       void audioCtxRef.current?.close().catch(() => undefined);
     };
   }, [stopLoop]);

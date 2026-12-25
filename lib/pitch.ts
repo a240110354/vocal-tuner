@@ -13,14 +13,30 @@ export function detectPitch(buffer: Float32Array, sampleRate: number): number | 
   rms = Math.sqrt(rms / size);
   if (rms < 0.01) return null;
 
-  // Trim the edges where the frame is padded, then autocorrelate.
-  const start = Math.floor(size * 0.05);
+  // Trim only a sliver of the padded edges, then autocorrelate. The low trim
+  // keeps the true period peak interior even at 44.1 kHz, where a 2048-frame
+  // window of A4 has a lag of ~102 samples — exactly the old 5% trim point.
+  const start = Math.floor(size * 0.02);
   const end = Math.floor(size * 0.95);
   const c = new Float32Array(end - start);
+  // Normalized autocorrelation (NSDF): each lag's correlation is divided by
+  // the geometric mean of the two segments' own energies. A raw overlap-only
+  // ACF drifts toward short lags when the window's amplitude is not steady —
+  // a looped tone's fade or a sung note's swell is enough — so every lag is
+  // judged on its own segments, not the whole frame's energy.
   for (let lag = start; lag < end; lag++) {
-    let sum = 0;
-    for (let i = 0; i < size - lag; i++) sum += buffer[i] * buffer[i + lag];
-    c[lag - start] = sum;
+    const n = size - lag;
+    let num = 0;
+    let e0 = 0;
+    let e1 = 0;
+    for (let i = 0; i < n; i++) {
+      const a = buffer[i];
+      const b = buffer[i + lag];
+      num += a * b;
+      e0 += a * a;
+      e1 += b * b;
+    }
+    c[lag - start] = num / Math.sqrt(e0 * e1 + 1e-12);
   }
 
   // Find the first dip (the zero crossing between the zero-lag peak and the period peak).
@@ -35,11 +51,22 @@ export function detectPitch(buffer: Float32Array, sampleRate: number): number | 
     }
   }
   if (maxPos < 0) return null;
+  // Walk back to the earliest local peak close to that best value: the
+  // fundamental, not one of its multiples (the octave-down error).
+  let peak = maxPos;
+  for (let i = d; i < maxPos; i++) {
+    const rises = i === 0 || c[i] >= c[i - 1];
+    const falls = i + 1 >= c.length || c[i] >= c[i + 1];
+    if (rises && falls && c[i] >= maxVal * 0.9) {
+      peak = i;
+      break;
+    }
+  }
 
-  let T0 = maxPos + start;
+  let T0 = peak + start;
   // Parabolic interpolation around the peak for sub-sample precision.
-  const x1 = c[maxPos - 1] ?? maxVal;
-  const x3 = c[maxPos + 1] ?? maxVal;
+  const x1 = c[peak - 1] ?? c[maxPos - 1] ?? maxVal;
+  const x3 = c[peak + 1] ?? c[maxPos + 1] ?? maxVal;
   const denom = x1 + maxVal + x3;
   if (denom !== 0) T0 += (2 * (x1 - x3)) / (3 * denom);
   if (T0 <= 0) return null;

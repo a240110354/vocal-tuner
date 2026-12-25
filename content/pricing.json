@@ -8,38 +8,6 @@
       "label": "Start with the free tuner",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Get Singer – $7.99/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "singer",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Singer yearly – $5.75/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "singer-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Teacher – $19/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "teacher",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Teacher yearly – $15/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "teacher-yearly",
-      "provider": "stripe"
     }
   ],
   "sections": [
