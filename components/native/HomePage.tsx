@@ -129,6 +129,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
     description: string;
     h1: string;
     heroText: string;
+    dateModified?: string;
     ctas: Array<{ label: string; href: string; primary?: boolean }>;
     sections: CopyBody[];
     faq?: Array<{ question: string; answer: string }>;
