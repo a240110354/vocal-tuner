@@ -55,7 +55,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
 
   const [phase, setPhase] = useState<"off" | "listening" | "error">("off");
   const [sourceMode, setSourceMode] = useState<"mic" | "example" | null>(null);
-  const [autoExample, setAutoExample] = useState(false);
   const [errorReason, setErrorReason] = useState<"denied" | "failed" | null>(null);
   const [recording, setRecording] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -313,7 +312,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           while (win.length && win[0].t < time - LIVE_WINDOW_S) win.shift();
         }
       }
-      const traceLive = recordingRef.current || (phaseRef.current === "listening" && !takesRef.current[activeRef.current]);
+      const traceLive = recordingRef.current || phaseRef.current === "listening";
       if (traceLive && performance.now() - lastDrawRef.current > 55) {
         lastDrawRef.current = performance.now();
         drawRef.current();
@@ -421,7 +420,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     setRange({ lowest: null, highest: null });
   }, [endRecording, stopLoop]);
 
-  const startExample = useCallback(async (auto: boolean, denied = false): Promise<boolean> => {
+  const startExample = useCallback(async (): Promise<boolean> => {
     try {
       // The example must work cold, before any microphone session: build the
       // same audio graph "Start microphone" builds.
@@ -443,7 +442,6 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       const src = await playExampleThrough(ctx, an, { audible: false });
       exampleRef.current = src;
       setSourceMode("example");
-      setAutoExample(auto);
       setPhase("listening");
       setErrorReason(null);
       liveWinRef.current = [];
@@ -452,8 +450,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       return true;
     } catch {
       setPhase("error");
-      setErrorReason(denied ? "denied" : "failed");
-      track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
+      setErrorReason("failed");
+      track("task_error", { reason: "example_failed" });
       return false;
     }
   }, [startLoop]);
@@ -490,23 +488,42 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       return true;
     } catch (err) {
       streamRef.current = null;
+      stopLoop();
+      // Mic failed: never fall back to the example audio. Show why and let the
+      // visitor retry; the example only ever runs from its own button.
       const name = (err as DOMException)?.name ?? "";
       const denied = name === "NotAllowedError" || name === "SecurityError" || name === "PermissionDeniedError" || typeof navigator.mediaDevices === "undefined";
-      return startExample(true, denied);
+      setPhase("error");
+      setErrorReason(denied ? "denied" : "failed");
+      track("task_error", { reason: denied ? "microphone_denied" : "microphone_failed" });
+      return false;
     }
-  }, [startExample, startLoop]);
+  }, [startLoop, stopLoop]);
 
   const beginRecording = useCallback(async () => {
     if (recordingRef.current) return;
     const listening = await start();
     if (!listening) return;
-    const stream = sourceModeRef.current === "example" ? destRef.current?.stream : streamRef.current ?? destRef.current?.stream;
-    if (!stream || typeof MediaRecorder === "undefined") return;
+    // Recording always captures the microphone, never the example audio: if
+    // the mic stream is not live (example playing, or nothing opened), refuse
+    // instead of silently recording the example.
+    const stream = streamRef.current;
+    if (!stream || typeof MediaRecorder === "undefined") {
+      stopSources();
+      setPhase("error");
+      setErrorReason("failed");
+      track("task_error", { reason: "microphone_failed" });
+      return;
+    }
     const mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
     let rec: MediaRecorder;
     try {
       rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
     } catch {
+      stopSources();
+      setPhase("error");
+      setErrorReason("failed");
+      track("task_error", { reason: "microphone_failed" });
       return;
     }
     chunksRef.current = [];
@@ -525,10 +542,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     tickRef.current = window.setInterval(() => setElapsed((performance.now() - recStartRef.current) / 1000), 250);
     lastDrawRef.current = 0;
     drawRef.current();
-  }, [endRecording, finishTake, start]);
-
-  const sourceModeRef = useRef(sourceMode);
-  sourceModeRef.current = sourceMode;
+  }, [endRecording, finishTake, start, stopSources]);
 
   // ---- playback ----
 
@@ -962,13 +976,13 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           className="link-quiet"
           data-shipsite-example
           aria-pressed={busyExample || undefined}
-          onClick={() => (busyExample ? stopSources() : void startExample(false))}
+          onClick={() => (busyExample ? stopSources() : void startExample())}
         >
           {busyExample ? t.stopExample : t.tryExample}
         </button>
         {sourceMode === "example" && phase === "listening" ? (
           <p className="tool-hint example-note" data-shipsite-example-credit>
-            {autoExample ? `${t.exampleFallback} ${t.exampleCredit}` : t.exampleCredit}
+            {t.exampleCredit}
           </p>
         ) : null}
         {phase !== "error" ? <p className="tool-hint privacy-note">{t.privacyNote}</p> : null}
