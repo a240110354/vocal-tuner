@@ -1,9 +1,8 @@
 {
   "available": [
-    "/images/entities/downloadable-recordings-per-month.svg",
-    "/images/entities/saved-practice-sessions.svg",
-    "/images/entities/devices-your-practice-syncs-to.svg",
-    "/images/entities/price.svg"
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-singer.svg",
+    "/images/entities/plan-teacher.svg"
   ],
   "missing": []
 }

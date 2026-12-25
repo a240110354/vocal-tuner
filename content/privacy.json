@@ -1,51 +1,59 @@
 {
-  "title": "Privacy Policy \u2014 Vocal Tuner",
-  "description": "How Vocal Tuner handles your data: your singing is analysed on your device and never uploaded, contact-form messages are kept only to reply, and payments run through Stripe.",
-  "h1": "Privacy Policy",
-  "lastUpdated": "2026-12-14",
-  "heroText": "",
+  "title": "Privacy Policy – Vocal Tuner",
+  "description": "How Vocal Tuner handles your data: microphone audio stays on your device, takes are kept locally or in your plan's cloud archive, and payments run through Stripe.",
+  "h1": "Privacy policy",
+  "heroText": "Vocal Tuner is built so your voice stays yours. This page explains what the site collects, what it never collects, and who to write to about any of it.",
   "ctas": [],
   "sections": [
     {
       "id": "audio",
-      "title": "Your singing stays on your device",
-      "body": "The tuner listens through your browser's microphone access and works as a chromatic tuner: it detects the vocal pitch of what you sing in real time on your device. A recorded phrase and its pitch trace are stored in your browser only. No audio, recording or pitch data is ever sent to a server, so there is nothing of yours to leak, sell or lose."
+      "title": "Microphone audio",
+      "body": "When you grant microphone permission, the audio is analysed in your browser and on your device only. No audio recording or pitch trace leaves your device unless you buy a plan that keeps a cloud archive, and then only the trace data of your saved takes, never the raw microphone stream."
     },
     {
-      "id": "messages",
-      "title": "Contact messages",
-      "body": "If you write through the contact page, the site keeps your message so the owner can read and answer it. Messages are kept no longer than needed to handle your question; ask for deletion in the same form and it is done. The site's own mailbox is [hello@vocaltuner.website](mailto:hello@vocaltuner.website), and a message sent there is handled the same way."
+      "id": "storage",
+      "title": "What is stored, and where",
+      "body": "On the free tool, your recent takes and range results are kept in your own browser's local storage; clearing your browser data removes them. On the Singer and Teacher plans, saved history is archived in the cloud so it follows you across devices."
     },
     {
-      "id": "accounts-payments",
+      "id": "payments",
       "title": "Payments",
-      "body": "Paid plans are sold through Stripe. Card details go to Stripe, not to this site. The site keeps only the records Stripe returns: your plan, its status and the last four digits of the card, so billing questions can be answered."
+      "body": "Paid plans are billed through Stripe. We never see or store your card number. Stripe processes your payment details under its own privacy policy. What the plans cost is on the [pricing page](/pricing/)."
     },
     {
-      "id": "cookies",
-      "title": "No tracking, no advertising",
-      "body": "The site carries no advertising and runs no third-party analytics or advertising trackers. See the cookie policy for the few cookies the site itself sets."
+      "id": "contact",
+      "title": "Contacting us",
+      "body": "If you write to us through the form on the [contact page](/contact/), we keep your message and your email address only long enough to answer it, then delete the correspondence on request."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the updated version is published on this page with a new date."
     },
     {
       "id": "your-files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you sell or share my data?",
+      "answer": "No. There are no advertising trackers on this site, and your data is not sold or shared with advertisers."
     },
     {
-      "id": "changes",
-      "title": "Changes and contact",
-      "body": "If how the site handles data changes, this page says so with the date of the change. Questions about anything here go through the contact page; mention this policy and what you would like done."
+      "question": "How do I ask for my data to be deleted?",
+      "answer": "Write through the [contact form](/contact/), from the email address on your account, and say you want deletion. Your local browser data you can clear yourself at any time."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Privacy Policy",
-    "dateModified": "2026-12-14",
+    "headline": "Privacy policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner",
-      "email": "hello@vocaltuner.website"
-    }
+      "name": "Vocal Tuner"
+    },
+    "url": "https://vocaltuner.website/privacy/"
   }
 }

@@ -1,0 +1,112 @@
+{
+  "title": "Vocal Range Test – Find Your Lowest and Highest Notes",
+  "description": "Take a free vocal range test in your browser. Sing down to your lowest note and up to your highest, and get your range as note names. No account, nothing uploaded.",
+  "h1": "Vocal Range Test",
+  "heroText": "This vocal range test listens to sustained notes and reports the lowest and highest you can sing reliably, as note names like G2 to E4. It runs free in your browser with no account, and your singing never leaves your device.",
+  "ctas": [
+    {
+      "label": "Test my vocal range",
+      "href": "/vocal-range-test/",
+      "primary": true
+    },
+    {
+      "label": "See how the tuner works",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the range test works",
+      "body": "The test uses the same pitch engine as the tuner, tuned for one question: where do your reliable notes begin and end.",
+      "steps": [
+        {
+          "title": "Sing a comfortable note",
+          "body": "Start in the middle of your voice on any steady vowel, such as ah. Hold it until the display confirms the note with a stable reading and a mid-bar mic level."
+        },
+        {
+          "title": "Walk down",
+          "body": "Step down one note at a time. The test keeps the lowest note where you still hold a clear, steady tone; a croak, a breathy slide or a jump down to growl does not count."
+        },
+        {
+          "title": "Walk up",
+          "body": "Now step up, note by note, staying relaxed. The test marks your highest note the same way: sustained, clear, and on pitch rather than a shouted squeak."
+        },
+        {
+          "title": "Read your range",
+          "body": "You get your result as two note names, lowest to highest, for example A2 to F4. Sing them again any time; each run measures that day's voice, and tired or cold mornings sit lower."
+        },
+        {
+          "title": "Measured on your device",
+          "body": "Every measurement happens in your browser. The test reports note names, and it never uploads your singing or your result."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Getting a fair result",
+      "body": "Three habits make the difference between a range you can use and a number you cannot repeat.",
+      "items": [
+        {
+          "title": "Warm up first",
+          "body": "A cold voice sits noticeably lower and weaker. Sing a few easy scales before the test and the ends of your range come out honest instead of forced."
+        },
+        {
+          "title": "Stay quiet",
+          "body": "Background noise competes with your voice for the reading. Close the window, pause the fan, and use headphones with a mic if the room is noisy."
+        },
+        {
+          "title": "Don't chase notes",
+          "body": "Squeezing out one extra note at the bottom flatters the result and teaches bad habits. Count only notes you could sing again in a song."
+        },
+        {
+          "title": "Check control inside the range",
+          "body": "After the test, record the same line on the [pitch monitor](/vocal-pitch-monitor/) and see which notes inside your range stay in tune."
+        },
+        {
+          "title": "Re-test under the same conditions",
+          "body": "Re-test every few weeks with the same warm-up and room, so you see real change rather than day-to-day noise."
+        }
+      ]
+    },
+    {
+      "id": "your-next-step",
+      "title": "From range to control",
+      "body": "Knowing your range is the start; the tuner shows whether each note inside it lands in tune."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to take the test?",
+      "answer": "No. The vocal range test runs free in your browser and shows your result immediately. Some singing platforms lock pitch and range analysis behind a sign-up — [Singing Carrots](https://singingcarrots.com/), for one, gates its vocal coach behind an account (as of 30 Dec 2026). Here no registration appears before, during or after the test."
+    },
+    {
+      "question": "What is a typical vocal range?",
+      "answer": "Ranges vary a lot from voice to voice. Most untrained adult singers cover roughly two octaves, and trained classical categories such as bass, tenor, alto and soprano sit inside that spread at different places. Treat your own measured result as the number that matters, not a category name."
+    },
+    {
+      "question": "Can I improve my range?",
+      "answer": "Gradually, with careful practice. Extending the top usually comes from better breath support and relaxation rather than pushing harder, and forcing high or low notes strains the voice. If you want a structured method, the guide to singing in tune covers the accuracy side of practice."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://vocaltuner.website/vocal-range-test/#app",
+        "name": "Vocal Range Test",
+        "url": "https://vocaltuner.website/vocal-range-test/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free browser vocal range test that reports your lowest and highest reliable notes.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

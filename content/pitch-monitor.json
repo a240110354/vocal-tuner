@@ -1,0 +1,100 @@
+{
+  "title": "Vocal Pitch Monitor – Free Online",
+  "description": "A free vocal pitch monitor: record a phrase, see its pitch trace, and spot every note that ran flat or sharp. Runs in your browser, nothing uploaded.",
+  "h1": "Vocal Pitch Monitor",
+  "heroText": "Record one sung phrase and this monitor draws its pitch trace afterwards, marking each note that came out flat or sharp. Free, no account, and the recording stays on your device.",
+  "ctas": [
+    {
+      "label": "Record a phrase",
+      "href": "/vocal-pitch-monitor/",
+      "primary": true
+    },
+    {
+      "label": "Check live pitch instead",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "differs-from-home-tool",
+      "title": "How this differs from the home tuner",
+      "body": "The tuner on the home page answers while you sing; this monitor answers after you sing. Start with whichever matches the practice you are doing today.",
+      "items": [
+        {
+          "title": "Live versus recorded",
+          "body": "The home tuner names each note and its cents deviation in real time. Here you record a whole phrase, then study the trace at your own pace with every off-pitch note marked."
+        },
+        {
+          "title": "Where each one helps",
+          "body": "Use the live tuner when you want immediate feedback on a single note or a scale. Use the monitor for a full phrase or a song line, where the interesting errors only appear across several bars."
+        },
+        {
+          "title": "Same privacy",
+          "body": "Both run entirely on your device. The recording and its trace never leave your browser."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use",
+      "title": "Using the monitor",
+      "body": "One phrase per recording gives the cleanest trace.",
+      "steps": [
+        {
+          "title": "Pick one phrase",
+          "body": "Choose a single line you know well. Two to eight seconds is enough to show a shape without burying the errors."
+        },
+        {
+          "title": "Record it",
+          "body": "Press record, sing the phrase at your normal volume, and stop. Watch the mic level bar so the take is neither too quiet nor clipping."
+        },
+        {
+          "title": "Read the trace",
+          "body": "The trace draws your pitch across the phrase. Notes sitting below the target line came out flat; notes above it came out sharp. Look for the spots that sag at the end of long notes."
+        },
+        {
+          "title": "Re-record and compare",
+          "body": "Sing the same phrase again and check whether the marked notes landed better. That before-and-after habit is where the monitor pays off."
+        },
+        {
+          "title": "Work on what it shows",
+          "body": "For the accuracy habits behind these markings, the [guide to singing in tune](/how-to-sing-in-tune/) walks through the practice step by step."
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Try the monitor on a line you know",
+      "body": "Pick a phrase, record it, and see where the trace bends."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does the monitor save my recordings?",
+      "answer": "No. The recording and its pitch trace live only in your browser for the current session, and closing the tab clears them. Nothing is uploaded and no account is involved."
+    },
+    {
+      "question": "Why does the trace look jagged?",
+      "answer": "A jagged line usually means the signal is unclear: too much room noise, a breathy tone, or singing over music. Record in a quiet room on a steady vowel and the trace smooths into readable note shapes."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://vocaltuner.website/vocal-pitch-monitor/#app",
+        "name": "Vocal Pitch Monitor",
+        "url": "https://vocaltuner.website/vocal-pitch-monitor/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "description": "Free online vocal pitch monitor: records a phrase on your device and draws its pitch trace with flat and sharp notes marked.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

@@ -1,39 +1,40 @@
 {
-  "title": "Refund and Cancellation Policy — Vocal Tuner",
-  "description": "How to cancel the Practice plan and what happens to a charge: cancel anytime, the plan runs to the end of the paid period, and a wrong charge is made right through the contact form.",
-  "h1": "Refund and Cancellation Policy",
-  "heroText": "",
+  "title": "Refunds and Cancellation – Vocal Tuner",
+  "description": "How to cancel a Vocal Tuner plan and how refunds work: cancel any time, and request a refund within 14 days of a charge.",
+  "h1": "Refunds and cancellation",
+  "heroText": "You can cancel any time, and any charge can be refunded within 14 days. This page says exactly how both work.",
   "ctas": [],
   "sections": [
     {
-      "id": "cancel",
-      "title": "Cancelling",
-      "body": "Cancel whenever you like, from your account settings or by a message through the contact page. Cancellation stops the next charge. The plan stays active until the end of the period you already paid for, so a monthly subscriber who cancels mid-month keeps the remaining weeks."
+      "id": "cancelling",
+      "title": "Cancelling a plan",
+      "body": "Cancel from your account settings, or write through the [contact form](/contact/). Cancelling stops all future charges. Your plan, including its cloud history, stays active until the end of the period you already paid for, and you are not charged again."
     },
     {
       "id": "refunds",
-      "title": "Refunds",
-      "body": "If a charge was made in error, if you were charged after cancelling, or if the plan plainly did not do what this site says it does, write to the owner through the contact form (or to [hello@vocaltuner.website](mailto:hello@vocaltuner.website)) with the date and amount of the charge and it will be refunded. Refunds go back to the original card through Stripe and usually take a few days to appear on your statement."
+      "title": "Getting a refund",
+      "body": "Request a refund through the contact form within 14 days of a charge, and include the email address on your account. We refund the full amount to your original payment method. Charges older than 14 days are not refunded, because the paid period has been used."
     },
     {
-      "id": "plans",
-      "title": "What this page does not promise",
-      "body": "A plan used normally for the period it covered is not refunded retroactively simply because it was later cancelled — cancelling is the way to stop future charges, and it always works. This policy covers the Practice plan only; the free tool takes no money, so there is nothing to refund. Everything in the [how to sing in tune guide](/how-to-sing-in-tune/) can be practised with the free tuner alone."
-    },
+      "id": "questions",
+      "title": "Billing questions",
+      "body": "If a charge looks wrong, or you are unsure whether you cancelled in time, write through the [contact page](/contact/) with the date and amount of the charge, and we will look into it."
+    }
+  ],
+  "faq": [
     {
-      "id": "terms",
-      "title": "The full terms",
-      "body": "Refunds and cancellations form part of our [terms of service](/terms/). Where wording there and here ever differ, the terms of service are the controlling document. To cancel or ask for a refund, use the [contact page](/contact/)."
+      "question": "Which plans can be cancelled and refunded?",
+      "answer": "Both paid plans, Singer and Teacher, monthly and yearly, follow the same rule: cancel any time, refund within 14 days of a charge. The prices themselves are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Refund and Cancellation Policy",
+    "headline": "Refunds and cancellation",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner",
-      "email": "hello@vocaltuner.website"
-    }
+      "name": "Vocal Tuner"
+    },
+    "url": "https://vocaltuner.website/refund/"
   }
 }

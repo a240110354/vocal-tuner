@@ -1,74 +1,49 @@
 {
-  "title": "Terms of Service — Vocal Tuner",
-  "description": "The terms for using Vocal Tuner: free and Premium use, your recordings, billing, acceptable use and limits of liability.",
-  "h1": "Terms of Service",
-  "heroText": "These terms cover your use of vocaltuner.website. Plain summary: the tuning tools are free to use as they are; Premium is a subscription billed through a verified payment provider; the recordings you make stay yours. By using the site you agree to these terms.",
+  "title": "Terms of Service – Vocal Tuner",
+  "description": "The terms for using Vocal Tuner: what the service does, how paid plans bill and renew, acceptable use, and the limits of the service.",
+  "h1": "Terms of service",
+  "heroText": "These terms cover your use of Vocal Tuner and its paid plans. By using the site you agree to them.",
   "ctas": [],
-  "lastUpdated": "2026-12-13",
   "sections": [
     {
-      "id": "using-the-site",
-      "title": "Using the site",
-      "body": "Vocal Tuner is an independent site run by its owner, for personal singing practice. You may use the free tools — the tuner, range test and take comparison — without an account. You need your own device with a working microphone; the site analyses your singing on your device, and we make no promise it works on every browser."
+      "id": "service",
+      "title": "What the service does",
+      "body": "Vocal Tuner measures pitch from your microphone in your browser, records pitch traces of phrases you sing, and estimates your vocal range in note names. It is a practice and feedback tool. It is not a medical or professional assessment of your voice, and its measurements are not a substitute for a qualified voice teacher."
     },
     {
-      "id": "premium-and-billing",
-      "title": "Premium subscriptions and billing",
-      "body": "Premium is billed monthly or yearly in advance, at the prices shown on the [pricing page](/pricing/), through our payment provider. It renews until you cancel; cancelling stops the next charge and your plan runs to the end of the paid period. Refunds follow the refund policy page. We may change prices with notice before your next renewal."
-    },
-    {
-      "id": "your-recordings",
-      "title": "Your recordings and data",
-      "body": "Recordings you make with the free tools are stored on your device only and you control them. With Premium, saved sessions and downloads are processed on our servers to deliver the features you pay for; you keep ownership of your recordings and of the singing in them. The [privacy policy](/privacy/) explains what is and isn't collected."
+      "id": "accounts-billing",
+      "title": "Accounts and billing",
+      "body": "Free use needs no account. Paid plans (Singer and Teacher) are billed monthly or yearly through Stripe and renew automatically until you cancel. Cancelling stops the next charge and your plan runs to the end of the period already paid for. Refunds are handled as described on the [refunds page](/refund/)."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the site as it is built: sing into it, read your vocal pitch, practise. Do not attempt to break the payment system, resell access, or scrape the site. What you sing is yours; the tool claims no rights over it.\n\nUse the site lawfully and for practice. Don't attempt to breach access controls, resell access, or misuse the payment system. We may suspend accounts for abuse."
+      "body": "Use the service for your own singing and teaching. Do not attempt to disrupt the service, access other users' accounts or data, or resell access to a paid plan."
+    },
+    {
+      "id": "ownership",
+      "title": "Your content and ours",
+      "body": "Your recordings, traces and range results belong to you. The site itself, its design and its copy belong to Vocal Tuner. All product and brand names mentioned on this site belong to their owners; Vocal Tuner is an independent site and is not affiliated with or endorsed by any of them."
     },
     {
       "id": "liability",
-      "title": "No warranties, limited liability",
-      "body": "The site is provided as is, without warranties. It is a practice aid, not medical or professional vocal advice; consult a qualified teacher or doctor about vocal health. To the extent law allows, our liability to you is limited to what you paid us in the twelve months before a claim."
-    },
+      "title": "No warranty",
+      "body": "The service is provided as is. Pitch measurements depend on your microphone and surroundings and can be inaccurate. To the extent the law allows, Vocal Tuner is not liable for losses arising from your use of the service."
+    }
+  ],
+  "faq": [
     {
-      "id": "no-affiliation",
-      "title": "Independent site",
-      "body": "Vocal Tuner is independent and not affiliated with, endorsed by, or connected to any vocal training brand, software maker or artist named on this site. Names are used descriptively."
-    },
-    {
-      "id": "changes-and-contact",
-      "title": "Changes and contact",
-      "body": "We may update these terms and will show the current version on this page with its date. Questions about the terms go through the [contact page](/contact/)."
-    },
-    {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "Vocal Tuner is a browser tool that shows the note name of what you sing, the cents deviation from it, and whether a note was flat or sharp. The free tool runs entirely on your device with no account. The Practice plan adds saving of practice sessions and a monthly usage allowance, as the pricing page states."
-    },
-    {
-      "id": "subscriptions",
-      "title": "Subscriptions and cancellation",
-      "body": "Practice renews each month or year until cancelled. You can cancel at any time; the plan stays active until the end of the period already paid for, and no further charge is made. Cancellation and refunds follow the refund policy."
-    },
-    {
-      "id": "independence",
-      "title": "Independence and liability",
-      "body": "The site is independent and not affiliated with any singing software publisher, vocal method or voice-training brand named anywhere on it. Nothing on it is vocal or medical advice."
+      "question": "Can my terms or price change after I subscribe?",
+      "answer": "If a plan's price changes, existing subscribers keep their current price until the end of their paid period, and any change is announced before the next renewal. Questions go through the [contact form](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Terms of Service — Vocal Tuner",
-    "author": {
-      "@type": "Organization",
-      "name": "Vocal Tuner"
-    },
+    "headline": "Terms of service",
     "publisher": {
       "@type": "Organization",
-      "name": "Vocal Tuner",
-      "url": "https://vocaltuner.website/"
+      "name": "Vocal Tuner"
     },
     "url": "https://vocaltuner.website/terms/"
   }

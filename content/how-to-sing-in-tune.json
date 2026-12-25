@@ -1,389 +1,102 @@
 {
-  "title": "How to Sing in Tune: Free Pitch Checker + 7-Day Practice Plan",
-  "description": "See why your voice goes flat or sharp, then fix it with a 7-day routine — and check every note on a free online tuner that listens as you sing.",
+  "title": "How to Sing in Tune – Vocal Tuner",
+  "description": "A short, practical way to sing in tune: find your range, match a target note, watch your cents deviation, and compare two takes to hear your progress.",
   "h1": "How to sing in tune",
-  "heroText": "Singing in tune is a skill you build with feedback, not a talent you either have or lack. This guide explains what pitch matching actually means, why voices drift flat or sharp, and gives you a step-by-step routine you can run at home — with a free browser tuner listening over your microphone so you can see, note by note, where each pitch lands.",
+  "heroText": "Singing in tune is a skill you can measure, not a talent you either have or lack. This guide gives you a practice loop that takes about ten minutes a day: pick a target note, match it, record a phrase, and listen back to where your pitch accuracy slipped. The free tools on this site measure every step of it.",
   "ctas": [
     {
-      "label": "Open the tuner and try it",
-      "href": "/",
+      "label": "Open the pitch monitor and try step 3",
+      "href": "/vocal-pitch-monitor/",
       "primary": true
-    },
-    {
-      "label": "Start microphone and find your vocal range",
-      "href": "/vocal-range-test/"
     }
   ],
-  "lastUpdated": "2026-12-19",
   "sections": [
     {
-      "id": "pitch-matching",
-      "title": "What singing in tune actually means",
-      "body": "Singing in tune means the pitch you produce matches the pitch you hear or intend, note by note. Not approximately, not in the neighbourhood — close enough that a listener hears one clear note instead of a note fighting its way into place. Two skills sit inside that definition, and it helps to know which one you are practising at any moment. Learning how to sing in tune starts with that separation, because the fix for a missed note is not the fix for a drifting one.",
-      "items": [
+      "id": "warm-up",
+      "title": "1. Warm up first",
+      "body": "A cold voice drifts flat, especially at the bottom of your range. Hum gently for two or three minutes, then sing a few easy slides up and down before you judge your intonation at all.",
+      "steps": [
         {
-          "title": "Hitting the note",
-          "body": "Starting a note on the pitch you intended, rather than sliding up to it after you have already begun. This is the part most people mean by 'singing in tune'."
+          "title": "Hum a comfortable note",
+          "body": "Pick a note in the middle of your voice and hum it for five seconds. If it feels strained, move down a step."
         },
         {
-          "title": "Holding the note",
-          "body": "Keeping that pitch steady for the length of the note, instead of drifting flat as your breath runs out or scooping sharp as you push. A note can start perfectly and still end out of tune."
-        }
-      ],
-      "table": {
-        "caption": "The two skills inside singing in tune",
-        "columns": [
-          "Skill",
-          "What it asks of you"
-        ],
-        "rows": [
-          [
-            "Hitting the note",
-            "Start on the pitch you intended, rather than sliding up to it after you have already begun"
-          ],
-          [
-            "Holding the note",
-            "Keep that pitch steady for the length of the note, instead of drifting flat as breath runs out"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "common-causes",
-      "title": "Why singers go off pitch",
-      "body": "Going flat or sharp is almost never a broken voice. It is one of a handful of ordinary causes, and each one has a different fix — so it pays to work out which of them is yours. Naming your own cause is the real first step in how to sing in tune, because weeks spent practising the wrong fix are the most common way singers stall.",
-      "items": [
-        {
-          "title": "A weak ear–pitch connection",
-          "body": "You hear the target in your head, but your voice has not yet learned to reproduce exactly what you imagine. This is the most common cause in beginners, and it responds directly to practice: the more often you compare what you sang with what you meant, the tighter the link gets."
-        },
-        {
-          "title": "Breath support",
-          "body": "Pitch rides on breath pressure. When support fades mid-note — usually near the end of a phrase — the pitch sags flat. If you go flat on long held notes but start them fine, this is likely your cause."
-        },
-        {
-          "title": "Tension in the jaw or throat",
-          "body": "A tight jaw or a pressed throat pulls the pitch sharp, especially on high notes. If your intonation gets worse as notes get higher, notice where you are clenching before you blame your ear."
-        },
-        {
-          "title": "Monitoring problems",
-          "body": "You cannot correct a pitch you cannot hear. Loud rooms, headphones with no feed of your own voice, or singing along at full volume to a backing track all hide your own pitch from you — and the problem is your listening setup, not your ear."
-        }
-      ],
-      "table": {
-        "caption": "Ordinary causes of going off pitch, and their tells",
-        "columns": [
-          "Cause",
-          "The tell"
-        ],
-        "rows": [
-          [
-            "A weak ear-pitch connection",
-            "You hear the target, but the voice has not yet learned to reproduce it — the most common cause, and the one practice tightens"
-          ],
-          [
-            "Breath support",
-            "You start notes fine but sag flat on long held notes, usually near the end of a phrase"
-          ],
-          [
-            "Tension in the jaw or throat",
-            "Intonation gets worse as notes get higher"
-          ],
-          [
-            "Monitoring problems",
-            "Loud rooms, headphones with no feed of your voice, or full-volume backing tracks hide your own pitch from you"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "checking-your-pitch",
-      "title": "How to check whether you sing in tune",
-      "body": "You cannot judge your own pitch from inside your head — [bone conduction](https://en.wikipedia.org/wiki/Bone_conduction) and habit flatter every singer's self-assessment. You need something outside yourself. Three checks, from the simplest to the most precise. The quickest is the free [vocal pitch monitor](/) on the home page, which shows every note's cents deviation the moment you sing it. Run whichever check you choose the same way each time: a fixed routine is what turns these readings into a method for how to sing in tune, rather than a verdict on a random afternoon.",
-      "items": [
-        {
-          "title": "Record yourself",
-          "body": "Sing a familiar melody into your phone's voice memo app and play it back. Your reaction on playback is honest in a way live singing never is. The catch: a recording tells you that something was off, but not by how much or when. The [vocal tuner app](/) closes that gap: it shows the note you sang and how far off it was while you are still singing."
-        },
-        {
-          "title": "Watch a vocal pitch monitor",
-          "body": "A pitch monitor turns the mystery into a picture: it names the note it hears and shows the deviation in [cents](https://en.wikipedia.org/wiki/Cent_%28music%29), where 100 cents is one semitone. Sing a sustained note and watch the needle or the trace — sitting a little left of centre means flat, right of centre means sharp, and you will see exactly where in a phrase you drift rather than guessing. You can watch one right now on the [vocal pitch monitor](/) — our free browser tuner at the top of this site."
-        },
-        {
-          "title": "Place notes inside your range",
-          "body": "A note that sits awkwardly at the edge of your voice is much harder to hold in tune than one that sits comfortably. The [vocal range test](/vocal-range-test/) tells you where those comfortable edges are, so you can practise material that lets your intonation succeed. Then run the [free vocal tuner](/) itself: it listens through your browser's microphone, analyses the audio on your own device, and shows each note's cents deviation live — nothing installed, nothing uploaded."
-        }
-      ],
-      "table": {
-        "caption": "Three checks, simplest to most precise",
-        "columns": [
-          "Check",
-          "What it gives you"
-        ],
-        "rows": [
-          [
-            "Record yourself",
-            "An honest verdict that something was off — but not by how much, or when"
-          ],
-          [
-            "Watch a vocal pitch monitor",
-            "The note you sang, its cents deviation, and where in the phrase you drift — live"
-          ],
-          [
-            "Place notes inside your range",
-            "Where your comfortable edges are, so your material lets intonation succeed"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "practice-routine",
-      "title": "A step-by-step practice routine",
-      "body": "Run these four steps in order, each one building on the last. They need a quiet room, a few minutes, and the tuner open on any screen. Do them daily rather than for long once a week — pitch accuracy is a habit, not a project. Each step ends with a self-check: record that step's phrase in the [whole-phrase monitor](/) on the home page and read the curve and the per-phrase stats, so verification comes from the recording, not from how it felt.",
-      "items": [
-        {
-          "title": "Step 1 — Match a sustained note",
-          "body": "**The drill:** play or imagine a comfortable note, sing it, and hold it while watching the tuner. Your job is to get the cents deviation to sit still near zero and stay there for several seconds.\n\n**If it drifts:** if the needle starts centred and slides left, you are drifting flat — take a breath and try again. Work on holding, not just hitting.\n\n**Self-check:** record the hold as a one-note phrase in the monitor and read the curve afterwards — a line that slides below centre partway through shows the drift your eyes on the live readout missed."
-        },
-        {
-          "title": "Step 2 — Siren slides",
-          "body": "**The drill:** start on a comfortable note and slide smoothly up and down through your range, like a gentle siren, while watching the trace.\n\n**Why it works:** this teaches your voice to follow a moving pitch target on purpose — the same skill, in reverse, that lets it stop drifting when you did not mean to move.\n\n**Self-check:** record the slide as a phrase and look for where the curve dips or bulges away from the centre line on the way up and down — those spots are where the slide loses the target."
-        },
-        {
-          "title": "Step 3 — Scale intervals",
-          "body": "**The drill:** sing a simple scale note by note, checking that each step lands cleanly before moving on. Then skip notes: sing the first and third, the first and fifth.\n\n**Why intervals:** intervals are where most intonation errors live, because your voice has to measure the distance, not just copy a sound.\n\n**Self-check:** sing the scale as one recorded phrase and use the per-phrase stats to see which steps clustered flat or sharp — the two worst notes are your practice, not the whole scale."
-        },
-        {
-          "title": "Step 4 — Sing with a reference track",
-          "body": "**The drill:** put on a song you know well and sing along quietly enough that you can hear your own voice inside the track. This is the real test: hitting notes in isolation is easier than holding pitch inside music.\n\n**Confirm it:** watch the tuner for a phrase or two afterwards to confirm what you felt.\n\n**Self-check:** sing one phrase of the song alone into the monitor right after singing it with the track — with the backing gone, the curve shows whether the pitch you felt was the pitch you produced."
-        }
-      ],
-      "table": {
-        "caption": "The routine at a glance",
-        "columns": [
-          "Step",
-          "The drill",
-          "The self-check"
-        ],
-        "rows": [
-          [
-            "1 — Match a sustained note",
-            "Hold a comfortable note with the cents deviation sitting still near zero for several seconds",
-            "Record the hold and read the curve afterwards"
-          ],
-          [
-            "2 — Siren slides",
-            "Slide smoothly up and down through your range, watching the trace",
-            "Record the slide and mark where the curve dips or bulges off centre"
-          ],
-          [
-            "3 — Scale intervals",
-            "Sing a simple scale note by note, then first-and-third and first-and-fifth skips",
-            "Record the scale as one phrase and read the per-phrase stats"
-          ],
-          [
-            "4 — Sing with a reference track",
-            "Sing along quietly enough to hear your own voice inside the track",
-            "Sing one phrase alone into the monitor straight afterwards"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "one-week-checklist",
-      "title": "A one-week practice checklist",
-      "body": "One week is enough to see the trend the tuner makes visible. Plan on roughly ten focused minutes a day, and verify each day's work in the [whole-phrase monitor](/): record the day's phrase, then let the curve and the per-phrase counts — not memory — decide what improved.",
-      "items": [
-        {
-          "title": "Day 1 — Find your baseline",
-          "body": "Run Step 1 and record one comfortable held note in the monitor. No fixing today — the curve and counts you get now are the starting point the week is judged against."
-        },
-        {
-          "title": "Day 2 — Slides",
-          "body": "Run the siren slides (Step 2), finishing with one slide recorded as a phrase. Mark where the curve leaves the centre line; that spot is your first known trouble point."
-        },
-        {
-          "title": "Day 3 — Scales, slowly",
-          "body": "Work Step 3 at half speed, letting each step land before moving on. Record the scale once as a phrase and keep the per-phrase counts for comparison."
-        },
-        {
-          "title": "Day 4 — Intervals and skips",
-          "body": "First-and-third, first-and-fifth, back and forth until each skip lands clean. Record a run of skips and check whether the misses cluster on the same note as Day 3's."
-        },
-        {
-          "title": "Day 5 — A phrase from a real song",
-          "body": "Choose two bars you know well, type the lyric into the monitor and record it. Compare today's curve with Day 2's trouble spot — has the drift moved, shrunk or gone?"
-        },
-        {
-          "title": "Day 6 — Ears down, no screen",
-          "body": "Sing the same phrase away from the tuner, record it, then read the curve back. This checks the skill rather than the watching: the goal is accuracy you can feel."
-        },
-        {
-          "title": "Day 7 — Re-measure",
-          "body": "Repeat Day 1's recorded note and Day 5's recorded phrase. Compare the curves and counts against the earlier takes, then pick the most persistent trouble spot as next week's focus."
-        }
-      ],
-      "table": {
-        "caption": "One week, roughly ten focused minutes a day",
-        "columns": [
-          "Day",
-          "Focus",
-          "Recorded check"
-        ],
-        "rows": [
-          [
-            "1 — Baseline",
-            "Run Step 1; no fixing",
-            "One comfortable held note"
-          ],
-          [
-            "2 — Slides",
-            "Run the siren slides",
-            "One slide recorded as a phrase"
-          ],
-          [
-            "3 — Scales, slowly",
-            "Step 3 at half speed",
-            "The scale once as a phrase"
-          ],
-          [
-            "4 — Intervals and skips",
-            "First-and-third and first-and-fifth until clean",
-            "A run of skips"
-          ],
-          [
-            "5 — A real-song phrase",
-            "Two bars you know well",
-            "The phrase, compared with Day 2's trouble spot"
-          ],
-          [
-            "6 — Ears down",
-            "Sing the phrase away from the tuner",
-            "The recording, read back on the curve"
-          ],
-          [
-            "7 — Re-measure",
-            "Repeat Day 1's note and Day 5's phrase",
-            "Both takes, compared against the earlier curves"
-          ]
-        ]
-      }
-    },
-    {
-      "id": "scales-and-intervals",
-      "title": "Working with scales and intervals",
-      "body": "Step 3 deserves a closer look, because it is where the ear and the voice learn to agree on distances.",
-      "items": [
-        {
-          "title": "Start smaller than a scale",
-          "body": "If a full scale wobbles, sing just two neighbouring notes back and forth — one step up, one step down — until the pair sounds clean. Two reliable notes beat eight approximate ones."
-        },
-        {
-          "title": "Use the tuner to catch the wobble",
-          "body": "Sing each note of the scale and glance at the readout before moving on. You will usually find the error clusters on one or two specific notes — often the ones near the edge of your range or near your passaggio."
-        },
-        {
-          "title": "Then take the training wheels off",
-          "body": "Once a scale runs clean with your eyes on the tuner, sing it without looking and record it. Checking afterwards keeps you honest: the goal is pitch accuracy you can feel, not pitch accuracy you can watch."
+          "title": "Slide up and down",
+          "body": "Slide from that hum to a low note and back, twice. Keep the sound small and easy."
         }
       ]
     },
     {
-      "id": "when-a-tuner-helps",
-      "title": "When a tuner helps — and how it hears you",
-      "body": "A tuner's job on this page is feedback, not correction: it shows whether each note you sing is flat or sharp, and by how much, while you can still do something about it. That immediacy is what a recording cannot give you — you hear the verdict and the cause in the same moment.",
-      "items": [
-        {
-          "title": "Cents deviation, read plainly",
-          "body": "When the tuner says you are 12 cents flat, that number is a direction, not a grade. Read it the way you would read a diagnosis: how big is it, and where does it happen?\n\nA small deviation on every note is normal and human; the same few cents, always in the same place, is a cause you can work on. So watch whole phrases instead of single notes, and ask one question at a time. The size in cents tells you how far off you are; the pattern in the phrase tells you why — the table below names the patterns."
-        },
-        {
-          "title": "How the browser hears your pitch",
-          "body": "When you press start, the page asks your browser for microphone access. The sound is analysed by a [pitch detection algorithm](https://en.wikipedia.org/wiki/Pitch_detection_algorithm) right on your device. Recordings stay in the visitor's browser until they clear them; nothing is stored on a server unless the member explicitly saves to history. Because there is nothing to install, you can run a check at the start of every practice session rather than treating it as a special occasion."
-        },
-        {
-          "title": "Where a tuner stops",
-          "body": "A tuner tells you what happened; it cannot tell you why or prescribe the fix. It pairs best with a teacher, or with your own honest diagnosis from the causes above."
-        }
-      ],
-      "table": {
-        "caption": "What the readout — and the pattern — tell you",
-        "columns": [
-          "What you see",
-          "What it points at"
-        ],
-        "rows": [
-          [
-            "Within about 10 cents of the target",
-            "In tune for most listeners"
-          ],
-          [
-            "20 to 30 cents off",
-            "Noticeably flat or sharp"
-          ],
-          [
-            "Drift that grows toward the ends of phrases",
-            "Breath"
-          ],
-          [
-            "Deviation that arrives with the high notes",
-            "Tension"
-          ],
-          [
-            "Scatter with no pattern",
-            "The ear"
-          ]
-        ]
-      }
+      "id": "range",
+      "title": "2. Know your range",
+      "body": "You can only sing in tune inside the range your voice actually covers. Take the [vocal range test](/vocal-range-test/) to find your lowest and highest reliable notes, and practise inside them until they grow on their own."
     },
     {
-      "id": "daily-habits",
-      "title": "Daily habits that build pitch accuracy",
-      "body": "Accuracy comes from frequency of feedback, not length of sessions: a short routine every day beats a long session once a week. The habits below slot into a practice session you already run — the only equipment they need is the free tuner.",
+      "id": "match",
+      "title": "3. Match a target note",
+      "body": "This is the core skill. Pick a target note, play or imagine it, sing it, and hold it steady for five seconds. The [vocal pitch monitor](/vocal-pitch-monitor/) shows the note name and your cents deviation from it: how many hundredths of a tone you sit above (sharp) or below (flat) the note. Inside about 10 cents most listeners hear a note as in tune; 20 or more reads as clearly off. Watch which direction you drift and correct gently while you are still singing the note, not after."
+    },
+    {
+      "id": "record",
+      "title": "4. Record a phrase and compare two takes",
+      "body": "Choose one short phrase from a song you know. Record it once, look at the pitch trace, and note where the line sagged flat or overshot sharp. Sing it again with those spots in mind, then compare two takes side by side: the second trace should sit closer to each note's centre than the first. This before-and-after is the fastest feedback singing practice can give you, because your ear while singing is far less reliable than the recording afterwards."
+    },
+    {
+      "id": "habits",
+      "title": "5. Fix the usual causes",
+      "body": "Most singers who miss notes are not doing anything mysterious. These four causes cover almost every flat or sharp note a beginner sings.",
       "items": [
         {
-          "title": "Warm up before you judge yourself",
-          "body": "A cold voice goes flat on its own. Hum or lip-trill for a few minutes before any pitch work, or you will practise diagnosing tiredness instead of intonation."
+          "title": "Too little breath",
+          "body": "Notes near the end of a phrase sag flat because support has run out. Take a breath earlier in the phrase."
         },
         {
-          "title": "Open the session with a check, close it with a check",
-          "body": "Sing one sustained note into the tuner at the start and again at the end. Two readings, a few minutes apart, tell you whether today's practice left your pitch steadier than it found it."
+          "title": "Wide vowels",
+          "body": "A spread vowel makes the pitch slide. Keep vowels narrow and forward."
         },
         {
-          "title": "Practise inside your comfortable range",
-          "body": "Retest your range now and then so your practice material sits where intonation can succeed — the [range test](/vocal-range-test/) takes only a few minutes."
+          "title": "Copying badly tuned audio",
+          "body": "Practising against a heavily produced track can train your ear wrong. Sing against a plain piano note now and then."
         },
         {
-          "title": "Keep the feedback honest",
-          "body": "Sing quietly enough to hear yourself over any backing track, and record yourself occasionally with your eyes off the tuner — the free tuner alone covers everything in this guide."
+          "title": "Tension at the edges",
+          "body": "Notes right at the top or bottom of your range go sharp from strain. Work them in a step at a time."
         }
       ]
+    },
+    {
+      "id": "routine",
+      "title": "6. A ten-minute daily loop",
+      "body": "Run the same loop every day: two minutes of warm-up, three minutes matching single target notes at the bottom, middle and top of your range, three minutes recording one phrase twice and comparing the takes, and two minutes singing the whole song section. Track your cents deviation over a week and you will see it shrink before you feel it."
+    },
+    {
+      "id": "start",
+      "title": "Start now",
+      "body": "Open the [tuner](/) and sing your first five-second note."
     }
   ],
   "faq": [
     {
-      "question": "Can anyone learn to sing in tune?",
-      "answer": "Almost everyone. Pitch matching is a learned connection between ear and voice, and the small minority who struggle at first usually improve with the sustained-note and interval work in this guide. Truly tone-deaf hearing — amusia — is rare; being unable to sing in tune today is not evidence of it."
+      "question": "What does a cents deviation reading mean?",
+      "answer": "A cent is one hundredth of a semitone. If the monitor shows you singing about 15 cents flat on an A, you are sitting just under the note. Readings within roughly 10 cents of zero sound in tune to most listeners."
     },
     {
-      "question": "How long does it take to sing in tune?",
-      "answer": "It depends on which cause is yours and how often you practise, but pitch accuracy responds quickly to feedback: most singers notice clearer, steadier notes within weeks of short daily sessions. The trend across sessions matters more than any single day's reading."
+      "question": "Why do I sing flat more than sharp?",
+      "answer": "Most often the breath support fades near the end of a phrase, or the note sits low in your range where a cold voice settles under it. Warm up and breathe earlier in the phrase, then retest."
     },
     {
-      "question": "Do I need a good ear before I can sing in tune?",
-      "answer": "No — the ear and the voice train together. Matching a sustained note against the tuner's readout is itself ear training: every time you see how far off a note was, your sense of the target sharpens for next time."
-    },
-    {
-      "question": "Can a tuner replace a teacher's feedback?",
-      "answer": "Not entirely. A tuner gives you objective, instant answers about what your pitch did — which is exactly what you are missing between lessons — but it cannot diagnose why or watch your breath, posture and tension. Use it for the daily feedback loop; bring the patterns you notice to your teacher."
-    },
-    {
-      "question": "How is this different from a guitar tuner app?",
-      "answer": "Guitar tuners read a plucked string; they keep no history and are built around instruments. Vocal Tuner is built around the voice: it reads a sustained or sung note continuously, marks flat and sharp notes in a phrase trace, and can track your practice over time."
-    },
-    {
-      "question": "What does 'singing in tune' actually mean?",
-      "answer": "It means your note sits on the pitch you intended. The tuner measures that distance in cents: within about 10 cents of the target is in tune for most listeners, 20 to 30 cents off is noticeably flat or sharp."
+      "question": "How long before I sing in tune reliably?",
+      "answer": "It varies by singer, and this page makes no promise of a date. The measurable sign of progress is a shrinking cents deviation on the same target notes and phrases, checked the same way each day."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to sing in tune",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vocal Tuner"
+    },
+    "url": "https://vocaltuner.website/how-to-sing-in-tune/"
+  }
 }
