@@ -773,6 +773,9 @@ a:focus-visible {
   color: var(--text-muted);
   line-height: 1.55;
 }
+.buy-items p {
+  max-width: 80ch;
+}
 .plan-card .plan-action {
   margin-top: auto;
 }
