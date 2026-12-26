@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 
 import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
+import { FooterSitemapRow } from "@/lib/footer-sitemap";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 function currentPathOf(currentPath: string | undefined, pathname: string | null): string {
@@ -51,8 +52,15 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const groups = Array.isArray(config.footerGroups) ? config.footerGroups : [];
+  // The site-map row rides in the footer's small area, under the legal text.
+  const smallprint = (
+    <>
+      {config.footerNote ?? null}
+      <FooterSitemapRow />
+    </>
+  );
   return (
-    <Footer smallprint={config.footerNote ?? null}>
+    <Footer smallprint={smallprint}>
       {groups.map((group) => (
         <div key={group.title}>
           <h2>{group.title}</h2>

@@ -156,6 +156,22 @@ a {
   padding: 4px 0;
 }
 
+/* Footer site-map row: one line of small links under the legal text. */
+.ss-footer-small .ss-footer-sitemap,
+.ss-footer-sitemap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  width: 100%;
+  font-size: var(--step--1, 0.8125rem);
+  color: inherit;
+}
+
+.ss-footer-sitemap a {
+  color: inherit;
+  opacity: 0.85;
+}
+
 /* ---------- buttons ---------- */
 
 .btn {

@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/site-config";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
 import { Brand, Footer, Header, Section } from "@/components/Layout";
+import { FooterSitemapRow } from "@/lib/footer-sitemap";
 import "./frame.css";
 import "./globals.css";
 
@@ -99,7 +100,9 @@ export default function NotFound() {
             <p><a className="ss-primary" href="/">{copy.home}</a></p>
           </Section>
         </main>
-        <Footer>
+        <Footer
+          smallprint={<FooterSitemapRow />}
+        >
           {groups.map((group) => (
             <div key={group.title}>
               <h2>{group.title}</h2>
