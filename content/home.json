@@ -24,7 +24,7 @@
       "steps": [
         {
           "title": "Add your vocal",
-          "body": "Upload an audio file or record a take through your mic. Nothing is uploaded to a server."
+          "body": "WAV, MP3, M4A, FLAC, OGG and WebM files all load. Nothing is uploaded to a server."
         },
         {
           "title": "See the pitch",

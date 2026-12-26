@@ -1,6 +1,6 @@
 {
   "title": "Vocal Tuner Pricing – Free Tool, Pro Plan & 30-Day Pass",
-  "description": "Vocal Tuner is free on your device with no sign-up. Pro adds 200 cloud tuned minutes a month from $6, or a 30-Day Pass with 300 minutes for $12.",
+  "description": "Vocal Tuner is free in your browser with no sign-up. Paid plans add cloud tuned minutes for long files — monthly, yearly or a one-time 30-day pass.",
   "h1": "Vocal Tuner pricing",
   "heroText": "Vocal Tuner is for singers and producers who want vocals in tune without installing anything. Tuning a recording on your own device is free, with no sign-up. The paid plans add cloud tuned minutes: the same pitch correction run on the site's server with more computing power, for long files that should not wait on your machine.",
   "ctas": [
@@ -112,15 +112,15 @@
       "items": [
         {
           "title": "Pro monthly",
-          "body": "Your first month for $3 (new customers, one time), then $6/month for 200 cloud tuned minutes a month."
+          "body": "Suits a rolling project: pay for one month at a time and stop whenever the project ends."
         },
         {
           "title": "Pro yearly",
-          "body": "$5/month, billed $60 yearly. Save 17% against the monthly price."
+          "body": "The lowest per-month price on this page — billed once a year, with no monthly invoices to track."
         },
         {
           "title": "30-Day Pass",
-          "body": "$12 once for 300 cloud tuned minutes over 30 days."
+          "body": "One fixed 30-day window, made for a single project, with nothing to cancel afterwards."
         }
       ]
     }

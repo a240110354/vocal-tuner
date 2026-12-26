@@ -1292,7 +1292,7 @@ a:focus-visible {
 /* ---------- pricing plan cards ---------- */
 .plan-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(28rem, 100%), 1fr));
   gap: var(--space-related);
 }
 .plan-card {
