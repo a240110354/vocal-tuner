@@ -48,7 +48,7 @@
       "path": "/vocal-range-test/",
       "contentKey": "vocal-range-test",
       "title": "Vocal Range Test – Find Your Lowest and Highest Notes",
-      "description": "Take a free vocal range test in your browser. Sing a note and see its name and cents deviation live from your mic. Nothing is recorded or uploaded.",
+      "description": "Take a free vocal range test with your microphone. Sing from low to high to see your lowest and highest comfortable notes and your range in the browser.",
       "index": true,
       "canonical": "/vocal-range-test/",
       "navLabel": "Vocal Range Test",
@@ -70,7 +70,7 @@
       ],
       "copyContractRef": "copy:63733b4fb2154c6c2c053db9fbe9a61c0bad6935d88de9ccc8cdaa21d399e46a",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2026-12-27"
     },
     {
       "path": "/contact/",
@@ -183,7 +183,7 @@
       ],
       "copyContractRef": "copy:3bf8ff617e167d13e9aeabd98b8b93e009347920bd8ed18a1d606a624b9c1c7a",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-25"
+      "lastModified": "2026-12-26"
     },
     {
       "path": "/cookies/",
@@ -1355,6 +1355,7 @@
     }
   ],
   "footerNote": "Vocal Tuner is an independent site run by its owner and is not affiliated with Antares Auto-Tune, Melodyne or any plugin maker. Tuned results are previews of your own audio — check important exports before you publish them.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [

@@ -12,32 +12,31 @@
   ],
   "sections": [
     {
+      "body": "Works entirely on your device. Detects each note's pitch, corrects off-pitch notes with adjustable strength and retune speed, exports WAV, and gives live mic pitch feedback. Recordings are capped at 3 minutes. No sign-up, nothing uploaded.",
       "id": "plans",
-      "title": "Plans",
-      "body": "",
       "items": [
         {
-          "title": "Free – $0",
-          "body": "Works entirely on your device. Detects each note's pitch, corrects off-pitch notes with adjustable strength and retune speed, exports WAV, and gives live mic pitch feedback. No sign-up, no count, nothing uploaded."
+          "body": "Works entirely on your device. Detects each note's pitch, corrects off-pitch notes with adjustable strength and retune speed, exports WAV, and gives live mic pitch feedback. Recordings are capped at 3 minutes. No sign-up, nothing uploaded.",
+          "title": "Free – $0"
         },
         {
-          "title": "Pro – $3 your first month, then $6/month",
-          "body": "Everything the free tool does on your device, plus 200 cloud tuned minutes a month for long files. Regular price $6/month; new customers pay $3 for the first month, one time. Cancel anytime."
+          "body": "Everything the free tool does on your device, plus recordings up to 10 minutes and 200 cloud tuned minutes a month for long files. Regular price $6/month; new customers pay $3 for the first month, one time. Cancel anytime.",
+          "title": "Pro – $3 your first month, then $6/month"
         },
         {
-          "title": "Pro yearly – $5/month, billed $60 yearly",
-          "body": "Save 17% against paying monthly. Same 200 cloud tuned minutes a month, billed once a year."
+          "body": "Save 17% against paying monthly. Same 10-minute recordings and 200 cloud tuned minutes a month, billed once a year.",
+          "title": "Pro yearly – $5/month, billed $60 yearly"
         },
         {
-          "title": "30-Day Pass – $12 once",
-          "body": "300 cloud tuned minutes over 30 days, then it ends. No renewal, made for one project."
+          "body": "300 cloud tuned minutes over 30 days, then it ends. No renewal, made for one project.",
+          "title": "30-Day Pass – $12 once"
         }
-      ]
+      ],
+      "title": "Plans"
     },
     {
-      "id": "compare",
-      "title": "What separates the plans",
       "body": "",
+      "id": "compare",
       "table": {
         "caption": "Plan comparison",
         "columns": [
@@ -49,14 +48,25 @@
         "rows": [
           {
             "cells": [
+              "Recording length on device",
+              "Up to 3 minutes",
+              "Up to 10 minutes",
+              "Up to 10 minutes",
+              "Up to 10 minutes"
+            ],
+            "recordKey": "plan-recording-length",
+            "status": "working"
+          },
+          {
+            "cells": [
               "Cloud tuned minutes",
               "None",
               "200 a month",
               "200 a month",
               "300 over 30 days"
             ],
-            "status": "working",
-            "recordKey": "plan-cloud-minutes"
+            "recordKey": "plan-cloud-minutes",
+            "status": "working"
           },
           {
             "cells": [
@@ -66,8 +76,8 @@
               "Yearly renewal",
               "30 days, then ends"
             ],
-            "status": "working",
-            "recordKey": "plan-duration"
+            "recordKey": "plan-duration",
+            "status": "working"
           },
           {
             "cells": [
@@ -77,8 +87,8 @@
               "Cloud + your device",
               "Cloud + your device"
             ],
-            "status": "working",
-            "recordKey": "plan-processing"
+            "recordKey": "plan-processing",
+            "status": "working"
           },
           {
             "cells": [
@@ -88,8 +98,8 @@
               "Comes with purchase",
               "Comes with purchase"
             ],
-            "status": "working",
-            "recordKey": "plan-signup"
+            "recordKey": "plan-signup",
+            "status": "working"
           },
           {
             "cells": [
@@ -99,52 +109,65 @@
               "$60/year ($5/month)",
               "$12 once"
             ],
-            "status": "working",
-            "recordKey": "plan-price"
+            "recordKey": "plan-price",
+            "status": "working"
           }
+        ],
+        "rowOrder": [
+          "plan-recording-length",
+          "plan-cloud-minutes",
+          "plan-duration",
+          "plan-processing",
+          "plan-signup",
+          "plan-price"
         ]
-      }
+      },
+      "title": "What separates the plans"
     },
     {
+      "body": "The free tool needs no plan. Buy a plan only when recordings run longer than 3 minutes or long files should run in the cloud instead of on your machine.",
       "id": "buy",
-      "title": "Get started",
-      "body": "The free tool needs no plan. Buy a plan only when long files should run in the cloud instead of on your machine.",
       "items": [
         {
-          "title": "Pro monthly",
-          "body": "Suits a rolling project: pay for one month at a time and stop whenever the project ends."
+          "body": "Suits a rolling project: pay for one month at a time and stop whenever the project ends.",
+          "title": "Pro monthly"
         },
         {
-          "title": "Pro yearly",
-          "body": "The lowest per-month price on this page — billed once a year, with no monthly invoices to track."
+          "body": "The lowest per-month price on this page — billed once a year, with no monthly invoices to track.",
+          "title": "Pro yearly"
         },
         {
-          "title": "30-Day Pass",
-          "body": "One fixed 30-day window, made for a single project, with nothing to cancel afterwards."
+          "body": "One fixed 30-day window, made for a single project, with nothing to cancel afterwards.",
+          "title": "30-Day Pass"
         }
-      ]
+      ],
+      "title": "Get started"
     }
   ],
   "faq": [
     {
-      "question": "What is a cloud tuned minute?",
-      "answer": "A minute of your recording processed on Vocal Tuner's server instead of your device, for long files you would rather not wait for locally. The pitch-correction algorithm is the same; the cloud has more computing power."
+      "answer": "A minute of your recording processed on Vocal Tuner's server instead of your device, for long files you would rather not wait for locally. The pitch-correction algorithm is the same; the cloud has more computing power.",
+      "question": "What is a cloud tuned minute?"
     },
     {
-      "question": "Is there a free trial of cloud tuning?",
-      "answer": "No cloud tuned minutes are free. The on-device tool, which handles most jobs, is free without limits and needs no account, so you can judge quality before paying."
+      "answer": "No. The on-device tool, which handles most jobs, is free and needs no account, so you can judge quality before paying. Recordings made on your device are capped at 3 minutes on the free tool and 10 minutes on paid plans; paid plans additionally add cloud tuned minutes for long files.",
+      "question": "Is there a free trial of cloud tuning?"
     },
     {
-      "question": "What happens when my minutes run out?",
-      "answer": "The tool tells you plainly that this month's tuned minutes are used and points you to the free device path or a larger plan. Nothing fails silently."
+      "answer": "Yes. You can set correction strength from 0 to 100 and choose the retune speed. A slower retune and moderate strength keep natural slides and vibrato, which means a strongly expressive take may move only part of the way toward the target key on purpose. For a firmer snap, raise the strength and pick a faster retune speed.",
+      "question": "Is the correction strength adjustable?"
     },
     {
-      "question": "How do refunds and cancelling work?",
-      "answer": "Cancelling stops the next renewal and keeps your access to the end of the paid period. Refund terms and how to request one are on the [Refunds & Cancellation](/refund/) page."
+      "answer": "The tool tells you plainly that this month's tuned minutes are used and points you to the free device path or a larger plan. Nothing fails silently.",
+      "question": "What happens when my minutes run out?"
     },
     {
-      "question": "Where does my audio go on a cloud tuned minute?",
-      "answer": "Each cloud tuned minute sends your recording to Vocal Tuner's server to be processed. The free path never uploads anything; details are on the [Privacy Policy](/privacy/) page."
+      "answer": "Cancelling stops the next renewal and keeps your access to the end of the paid period. Refund terms and how to request one are on the [Refunds & Cancellation](/refund/) page.",
+      "question": "How do refunds and cancelling work?"
+    },
+    {
+      "answer": "Each cloud tuned minute sends your recording to Vocal Tuner's server to be processed. The free path never uploads anything; details are on the [Privacy Policy](/privacy/) page.",
+      "question": "Where does my audio go on a cloud tuned minute?"
     }
   ],
   "schema": {
