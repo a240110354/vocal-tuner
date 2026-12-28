@@ -1,6 +1,6 @@
 {
-  "title": "Vocal Tuner: How to Sing in Tune – Practice Guide with Free Tools",
-  "description": "Learn to sing in tune with a clear practice routine: find your range, match pitch against a reference, record yourself, and use free pitch feedback in your browser.",
+  "title": "How to Sing in Tune: Match a Note and Check Your Pitch",
+  "description": "Sing a steady note, check whether you’re sharp or flat, then try again. Follow a simple practice routine with a free vocal tuner in your browser.",
   "h1": "How to sing in tune: a practice guide",
   "heroText": "Singing in tune is a trainable skill, not a talent you either have or lack. Most off-pitch singing comes from not hearing your own voice clearly while you sing. This guide gives you a practice loop that fixes exactly that: find your range, match pitch against a steady reference, record and listen back, then sing with live pitch feedback until the notes land.",
   "ctas": [
@@ -58,7 +58,7 @@
     {
       "id": "train-with-live-feedback",
       "title": "Train with live pitch feedback",
-      "body": "A live tuner shortens the loop between singing a note and knowing whether it landed. Vocal Tuner listens through your microphone and shows the note name, the cents deviation from it and your mic level, all in real time and entirely on your device. Sing a scale, watch the readout, and aim to keep every note inside a small band around zero. Five minutes of this a day beats an hour of unsupervised singing."
+      "body": "A live tuner shortens the loop between singing a note and knowing whether it landed. Before you turn on your mic, see [how the free tuner handles your audio](/privacy/). [Vocal Tuner](/) listens through your microphone and shows the note name, the cents deviation from it and your mic level, all in real time and entirely on your device. Sing a scale, watch the readout, and aim to keep every note inside a small band around zero. Five minutes of this a day beats an hour of unsupervised singing."
     },
     {
       "id": "fixing-takes",
