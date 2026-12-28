@@ -108,11 +108,11 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
               <Section key={s.id ?? si} id={s.id} title={s.title} lead={s.body ? <RichText text={s.body} /> : undefined}>
                 {s.table ? (
                   <figure className="plan-table">
-                    <div className="table-wrap">
+                    <div className="table-wrap ss-scroll">
                       <table>
                         {s.table.caption ? <caption>{s.table.caption}</caption> : null}
                         <thead>
-                          <tr>{s.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+                          <tr><th scope="col">Feature</th>{s.table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
                         </thead>
                         <tbody>
                           {s.table.rows.map((row, i) => {

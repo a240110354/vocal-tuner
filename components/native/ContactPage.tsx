@@ -39,11 +39,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             </Section>
           ))}
           {c.lastUpdated ? (
-            <Container>
-              <p className="page-updated">
-                Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
-              </p>
-            </Container>
+            <p className="page-updated">
+              Last updated <time dateTime={c.lastUpdated}>{c.lastUpdated}</time>
+            </p>
           ) : null}
           <Section id="tune-now" title={t.tuneNow}>
             <a className="btn btn-primary" href="/#tool">{t.openFreeTuner}</a>

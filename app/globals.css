@@ -852,7 +852,7 @@ a:focus-visible {
 }
 .legal-list li {
   display: grid;
-  grid-template-columns: minmax(11rem, max-content) minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   column-gap: 1.5rem;
   align-items: baseline;
   padding: 0.3rem 0;
@@ -1450,7 +1450,7 @@ a:focus-visible {
   inline-size: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: var(--radius-control, 8px);
   background-color: var(--surface);
   color: var(--text);
@@ -1838,6 +1838,7 @@ a:focus-visible {
 
 .lane-table th,
 .lane-table td {
+  overflow-wrap: normal;
   padding: 11px 16px;
   border-top: 1px solid var(--line);
   text-align: start;
@@ -1845,6 +1846,7 @@ a:focus-visible {
 }
 
 .lane-table thead th {
+  white-space: nowrap;
   border-top: 0;
   font-family: var(--font-display);
   font-size: 0.95rem;

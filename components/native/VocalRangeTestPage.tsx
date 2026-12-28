@@ -45,9 +45,9 @@ function RangeFigure() {
           <rect className="rf-track" x="150" y="62" width="162" height="12" rx="6" />
           <line className="rf-centre" x1="231" y1="58" x2="231" y2="78" />
           <rect className="rf-marker" x="221" y="58" width="4" height="20" rx="2" />
-          <rect className="rf-track" x="150" y="94" width="162" height="8" rx="4" />
-          <rect className="rf-level" x="150" y="94" width="97" height="8" rx="4" />
-          <text className="rf-label" x="20" y="104">
+          <rect className="rf-track" x="184" y="104" width="128" height="8" rx="4" />
+          <rect className="rf-level" x="184" y="104" width="77" height="8" rx="4" />
+          <text className="rf-label" x="184" y="97">
             Mic level
           </text>
           <rect className="rf-panel" x="8" y="136" width="324" height="92" rx="12" />
@@ -173,11 +173,9 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
           </Section>
         ) : null}
         {c.dateModified ? (
-          <div className="ss-container">
-            <p className="page-updated">
-              Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
-            </p>
-          </div>
+          <p className="page-updated">
+            Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
+          </p>
         ) : null}
         <Closing
           id="closing"
