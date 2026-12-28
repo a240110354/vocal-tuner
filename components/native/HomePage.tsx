@@ -85,7 +85,7 @@ function TraceFigure() {
           className="ba-svg"
           viewBox="0 0 340 216"
           role="img"
-          aria-label="Two pitch lanes. Before correction the note blocks sit above or below the target line; after correction every block sits on it."
+          aria-label="Two pitch lanes. Before correction the note blocks sit above or below the target line; after correction the blocks sit closer to it."
         >
           <text className="ba-lane-label" x="12" y="66">
             Before
@@ -108,17 +108,17 @@ function TraceFigure() {
             After
           </text>
           <line className="ba-centre" x1="66" y1="168" x2="328" y2="168" />
-          <rect className="ba-note ok" x="72" y="163" width="50" height="10" rx="5" />
-          <rect className="ba-note ok" x="130" y="163" width="42" height="10" rx="5" />
-          <rect className="ba-note ok" x="180" y="163" width="38" height="10" rx="5" />
+          <rect className="ba-note ok" x="72" y="155" width="50" height="10" rx="5" />
+          <rect className="ba-note ok" x="130" y="169" width="42" height="10" rx="5" />
+          <rect className="ba-note ok" x="180" y="152" width="38" height="10" rx="5" />
           <rect className="ba-note ok" x="226" y="163" width="50" height="10" rx="5" />
-          <rect className="ba-note ok" x="284" y="163" width="40" height="10" rx="5" />
+          <rect className="ba-note ok" x="284" y="166" width="40" height="10" rx="5" />
           <text className="ba-cents ok" x="184" y="196">
-            on target
+            closer to target
           </text>
         </svg>
       </div>
-      <figcaption>Each block is a note. Correction moves every block onto its target line.</figcaption>
+      <figcaption>Raise Strength to pull notes closer to the target line. Lower it for a lighter touch. Vibrato can remain even at full strength.</figcaption>
     </figure>
   );
 }

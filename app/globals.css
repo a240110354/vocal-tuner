@@ -211,11 +211,12 @@ a:focus-visible {
   background: var(--accent-pressed, #70093a);
 }
 
+.ss-action > button.ss-primary:is([aria-disabled="true"], :disabled),
 .btn-primary[aria-disabled="true"],
 .btn-primary:disabled {
-  /* Not-ready: identical shape and hue at 0.55 opacity; the hint next to the
-     button names what is missing. */
-  opacity: 0.55;
+  background: #c8dfd7;
+  color: #14283a;
+  opacity: 1;
   cursor: not-allowed;
 }
 

@@ -81,7 +81,7 @@ export default function HowToSingInTunePage({ content, config }: NativeRouteProp
           </Section>
         ) : null}
         <Closing
-          id="closing"
+          id="guide-tuner-cta"
           title={c.ctas[0]?.label}
           line={c.description}
           action={<a className="btn btn-primary" href={c.ctas[0]?.href ?? "/"}>{t.openFreeTuner}</a>}

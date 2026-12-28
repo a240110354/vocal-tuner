@@ -135,8 +135,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
 
   // Range variant: the live readout is this page's finished result, so a live
   // session reports success; the home tuner keeps "listening" (its spec).
+  const [openingMic, setOpeningMic] = useState(false);
   const liveState = variant === "range" ? "success" : "listening";
-  const state = srcError ? "error" : job ? "processing" : phase === "error" ? "error" : phase === "listening" ? liveState : takes.A || takes.B || tuned ? "success" : "idle";
+  const state = openingMic ? "processing" : srcError ? "error" : job ? "processing" : phase === "error" ? "error" : phase === "listening" ? liveState : takes.A || takes.B || tuned ? "success" : "idle";
 
   const offer: PaywallOffer = useMemo(() => ({
     id: "pro-intro",
@@ -484,7 +485,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
     if (phaseRef.current === "listening") return true;
     setErrorReason(null);
     track("task_start");
-    setPhase("listening");
+    if (variant === "range") setOpeningMic(true);
+    else setPhase("listening");
     setSourceMode("mic");
     liveWinRef.current = [];
     liveStartRef.current = performance.now();
@@ -508,6 +510,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
       });
       streamRef.current = stream;
       ctx.createMediaStreamSource(stream).connect(analyserRef.current);
+      if (variant === "range") setPhase("listening");
       startLoop();
       return true;
     } catch (err) {
@@ -521,6 +524,8 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
         return false;
       }
       return startExample(true, denied);
+    } finally {
+      if (variant === "range") setOpeningMic(false);
     }
   }, [startExample, startLoop, variant]);
 
@@ -1054,8 +1059,9 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
             <p className="tool-hint lane-live">{t.orSingLive}</p>
           </section>
           ) : null}
-          <div className="tuner-readout" data-tool-output aria-live="polite">
+          <div className="tuner-readout" data-tool-output={phase !== "error" ? true : undefined} aria-live="polite">
             <div className="note-block">
+              {variant === "range" && phase === "listening" && !note && <span className="note-sub">Sing a steady note to see pitch in cents.</span>}
               {note !== null && <span className="note-name">{note.name}</span>}
               {note !== null && (
                 <span className={inTune ? "note-sub in-tune" : "note-sub"}>
@@ -1134,13 +1140,19 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
           {variant === "range" && phase === "off" ? <p className="tool-hint">{t.rangeIdleHint}</p> : null}
 
           <div className="capability-actions">
+            {variant === "range" ? (
+              <select aria-label="Microphone" data-tool-input="mic" defaultValue="default">
+                <option value="default">Default microphone</option>
+              </select>
+            ) : null}
             <button
               type="button"
               className="btn btn-primary primary"
+              disabled={openingMic}
               aria-pressed={micPressed || undefined}
               onClick={() => (micPressed ? stopSources() : void start())}
             >
-              {micPressed ? t.stopMic : t.startMic}
+              {openingMic ? "Opening microphone…" : micPressed ? t.stopMic : t.startMic}
             </button>
           </div>
           {recording ? (
@@ -1149,7 +1161,7 @@ export default function PitchTunerDeck({ strings: t, variant = "tuner" }: { stri
             </p>
           ) : null}
           {phase === "error" ? (
-            <p role="alert" className="tool-error">
+            <p role="alert" className="tool-error" data-tool-output>
               {errorReason === "denied" ? t.micDenied : t.micFailed}
             </p>
           ) : null}
