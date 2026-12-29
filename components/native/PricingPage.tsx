@@ -180,7 +180,6 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
         <Closing
           id="closing"
           title={cta?.label ?? t.openFreeTuner}
-          line={c.description}
           action={<a className="btn btn-primary" href={cta?.href ?? "/"}>{cta?.label ?? t.openFreeTuner}</a>}
         />
       </main>

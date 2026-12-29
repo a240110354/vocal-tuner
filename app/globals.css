@@ -1722,7 +1722,7 @@ a:focus-visible {
   gap: var(--space-group);
 }
 
-.step-walk li {
+.step-walk > li {
   display: grid;
   grid-template-columns: 1.6rem minmax(0, 1fr);
   gap: 12px;
@@ -1926,6 +1926,7 @@ a:focus-visible {
 /* ---------- vocal range test: page lede, readout figure ---------- */
 
 .page-lede {
+  text-wrap: balance;
   margin: var(--space-group) auto 0;
   max-width: 72ch;
   color: var(--text-muted);

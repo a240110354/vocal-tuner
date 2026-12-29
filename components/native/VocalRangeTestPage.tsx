@@ -103,12 +103,11 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <HeroTool id="tool" title={c.h1}>
+        <HeroTool id="tool" title={c.h1} intro={
+          <div className="ss-detail"><p className="page-lede">{c.heroText}</p></div>
+        }>
           <PitchTunerDeck strings={t} variant="range" />
         </HeroTool>
-        <div className="ss-container">
-          <p className="page-lede">{c.heroText}</p>
-        </div>
         {(c.sections ?? []).map((s) => {
           if (!s?.id) return null;
           if (s.id === "how-it-works") {
@@ -123,7 +122,11 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
                         </span>
                         <div>
                           <h3>{st.title}</h3>
-                          <p>{st.body}</p>
+                          <ul className="ss-flow">
+                            {st.body?.split(/(?<=\.)\s+/).map((point) => (
+                              <li key={point}>{point}</li>
+                            ))}
+                          </ul>
                         </div>
                       </li>
                     ))}
@@ -180,7 +183,6 @@ export default function VocalRangeTestPage({ content, config }: NativeRouteProps
         <Closing
           id="closing"
           title={c.ctas?.[0]?.label ?? t.rangeTestNow}
-          line={c.description}
           action={
             <a className="btn btn-primary" href="#tool">
               {t.rangeTestNow}

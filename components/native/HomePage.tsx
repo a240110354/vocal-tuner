@@ -217,6 +217,11 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </Section>
           );
         })}
+        {c.dateModified ? (
+          <p className="page-updated">
+            Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
+          </p>
+        ) : null}
         {c.faq?.length ? (
           <Section id="faq" title={t.faqTitle}>
             <dl className="faq-list">
@@ -230,11 +235,6 @@ export default function HomePage({ content, config }: NativeRouteProps) {
               ))}
             </dl>
           </Section>
-        ) : null}
-        {c.dateModified ? (
-          <p className="page-updated">
-            Last updated <time dateTime={c.dateModified}>{c.dateModified}</time>
-          </p>
         ) : null}
         {c.sections.filter((s) => s.id === "closing").map((s) => (
           <Closing
