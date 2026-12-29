@@ -95,6 +95,36 @@ export async function analyzeBuffer(
   }
 
   const frameDur = HOP / sr;
+  // Estimate a note's center over roughly one vibrato cycle. Do not smooth
+  // across quiet consonants/pauses or across large pitch jumps.
+  const radius = Math.max(1, Math.round(0.09 / frameDur));
+  const centerFrames = perFrame.map((frame, i) => {
+    if (!frame) return null;
+    let sum = frame.mf, count = 1;
+    for (const direction of [-1, 1]) {
+      for (let j = 1; j <= radius; j++) {
+        const neighbor = perFrame[i + j * direction];
+        if (!neighbor || Math.abs(neighbor.mf - frame.mf) > 1.2) break;
+        sum += neighbor.mf;
+        count++;
+      }
+    }
+    return Math.round(sum / count);
+  });
+  // A brief crossing caused by vibrato is not a new note. Preserve actual
+  // short notes and never bridge an unvoiced gap.
+  for (let i = 0; i < frames;) {
+    const current = centerFrames[i];
+    let end = i + 1;
+    while (end < frames && centerFrames[end] === current) end++;
+    if (current !== null && end - i < Math.ceil(0.055 / frameDur)
+        && i > 0 && end < frames && centerFrames[i-1] !== null
+        && centerFrames[i-1] === centerFrames[end]) {
+      centerFrames.fill(centerFrames[i-1], i, end);
+    }
+    i = end;
+  }
+  const frameCenter = FRAME / (2 * sr);
   const notes: TuneNote[] = [];
   let runMidi: number | null = null;
   let runStart = 0;
@@ -102,12 +132,12 @@ export async function analyzeBuffer(
   const flush = (endFrame: number) => {
     if (runMidi === null) return;
     const dur = (endFrame - runStart) * frameDur;
-    if (dur >= 0.11 && runMfs.length >= 3) {
+    if (dur >= 0.085 && runMfs.length >= 3) {
       const sorted = [...runMfs].sort((a, b) => a - b);
       const mf = sorted[Math.floor(sorted.length / 2)];
       const hz = 440 * Math.pow(2, (mf - 69) / 12);
       notes.push({
-        t: runStart * frameDur,
+        t: runStart * frameDur + frameCenter - frameDur / 2,
         dur,
         midi: runMidi,
         name: midiName(runMidi),
@@ -121,7 +151,7 @@ export async function analyzeBuffer(
   };
   for (let i = 0; i < frames; i++) {
     const f = perFrame[i];
-    const midi = f ? f.midi : null;
+    const midi = centerFrames[i];
     if (runMidi !== null && (midi === null || midi !== runMidi)) flush(i);
     if (midi !== null) {
       if (runMidi === null) {
@@ -177,7 +207,62 @@ export type TuneResult = {
   notes: TuneNote[]; // the same notes with the shift that was applied
 };
 
-/** Correct the decoded audio toward the chosen key and scale. */
+/** Read between samples without quantizing a pitch mark to a whole sample. */
+function linearSample(data: Float32Array, position: number): number {
+  const left = Math.floor(position);
+  const f = position - left;
+  return (data[left] ?? 0) * (1 - f) + (data[left + 1] ?? 0) * f;
+}
+
+/** Follow the same part of each cycle, even when the source has vibrato. */
+function pitchMarks(source: Float32Array, start: number, end: number, period: number): number[] {
+  const marks: number[] = [start];
+  const radius = Math.max(2, Math.round(period * 0.24));
+  const half = Math.max(4, Math.round(period * 0.4));
+  const stride = Math.max(1, Math.floor(period / 50));
+  let last = start;
+  while (last + period < end + period) {
+    const predicted = last + period;
+    const ref = Math.round(last);
+    if (ref - half < 0 || predicted + radius + half >= source.length) {
+      marks.push(predicted);
+      last = predicted;
+      continue;
+    }
+    const score = (position: number) => {
+      let dot = 0, aa = 0, bb = 0;
+      for (let d = -half; d <= half; d += stride) {
+        const a = source[ref + d];
+        const b = source[position + d];
+        dot += a * b; aa += a * a; bb += b * b;
+      }
+      return aa * bb > 1e-15 ? dot / Math.sqrt(aa * bb) : -2;
+    };
+    const p = Math.round(predicted);
+    let best = p;
+    let value = score(p);
+    for (let delta = -radius; delta <= radius; delta += 2) {
+      const v = score(p + delta);
+      if (v > value) { best = p + delta; value = v; }
+    }
+    for (const candidate of [best - 1, best + 1]) {
+      const v = score(candidate);
+      if (v > value) { best = candidate; value = v; }
+    }
+    const left = score(best - 1), right = score(best + 1);
+    const curvature = left - 2 * value + right;
+    const fraction = curvature < -1e-8
+      ? Math.max(-0.5, Math.min(0.5, 0.5 * (left - right) / curvature)) : 0;
+    last = value >= 0.5 ? best + fraction : predicted;
+    marks.push(last);
+  }
+  return marks;
+}
+
+/** Pitch-synchronous overlap/add: use the original waveform around each
+ * pitch mark, but place those grains at the corrected pitch's period.
+ * Fixed-hop resampling instead resets phase at every hop and can leave
+ * a steady note at its original fundamental despite changing its waveform. */
 export async function tuneBuffer(
   buffer: AudioBuffer,
   settings: TuneSettings,
@@ -185,71 +270,74 @@ export async function tuneBuffer(
   onProgress?: (p: number) => void,
 ): Promise<TuneResult> {
   const sr = buffer.sampleRate;
-  const frameDur = HOP / sr;
-  const frames = Math.max(0, Math.floor((buffer.length - FRAME) / HOP));
-  // Which note each frame belongs to, and the cents shift to apply there.
-  const frameShift = new Float32Array(Math.max(frames, 1));
-  const attackFrames = Math.max(
-    1,
-    Math.round((sr * (0.42 * (1 - Math.min(100, Math.max(1, settings.speed)) / 100) + 0.02)) / HOP),
-  );
-  for (const note of analysis.notes) {
-    const startF = Math.round(note.t / frameDur);
-    const endF = Math.min(frames, startF + Math.round(note.dur / frameDur));
-    const shift = note.targetCents * (Math.min(100, Math.max(0, settings.strength)) / 100);
-    for (let i = startF; i < endF; i++) {
-      const ramp = Math.min(1, (i - startF + 1) / attackFrames);
-      frameShift[i] = shift * ramp;
+  const sources = Array.from({ length: Math.min(2, buffer.numberOfChannels) }, (_, channel) =>
+    buffer.getChannelData(channel));
+  const out = sources.map((source) => new Float32Array(source));
+  const strength = Math.min(100, Math.max(0, settings.strength)) / 100;
+  const speed = Math.min(100, Math.max(1, settings.speed));
+  const attackSamples = Math.max(1, sr * (0.42 * (1 - speed / 100) + 0.02));
+  const notes = analysis.notes.map((n) => ({
+    ...n,
+    targetCents: nearestScaleCents(n.midi + n.cents / 100, settings.key, settings.scale) * strength,
+  }));
+  // Stronger correction reduces pitch variation somewhat, without
+  // ironing out all vibrato. Speed also controls the onset ramp.
+  const expression = 1 - 0.38 * strength * (0.45 + 0.55 * speed / 100);
+  let nextYield = 0;
+  for (let i = 0; i < notes.length; i++) {
+    const note = notes[i];
+    const start = Math.max(0, Math.round(note.t * sr));
+    const end = Math.min(buffer.length, Math.round((note.t + note.dur) * sr));
+    const period = sr / note.hz;
+    if (end - start < period * 4 || !Number.isFinite(period) || period < 2 || strength === 0) continue;
+
+    const marks = pitchMarks(sources[0], start, end, period);
+    const len = end - start;
+    const grain = sources.map(() => new Float32Array(len));
+    const weights = new Float32Array(len);
+    let mark = 0;
+    for (let center = start; center < end + period;) {
+      while (mark + 1 < marks.length && Math.abs(marks[mark + 1] - center) < Math.abs(marks[mark] - center)) mark++;
+      const localPeriod = mark + 1 < marks.length ? marks[mark + 1] - marks[mark] : period;
+      const width = Math.max(period, localPeriod);
+      const first = Math.max(start, Math.ceil(center - width));
+      const last = Math.min(end, Math.ceil(center + width));
+      for (let k = first; k < last; k++) {
+        const delta = k - center;
+        const w = 0.5 + 0.5 * Math.cos(Math.PI * delta / width);
+        for (let c = 0; c < sources.length; c++) grain[c][k - start] += w * linearSample(sources[c], marks[mark] + delta);
+        weights[k - start] += w;
+      }
+      const phase = Math.max(0, Math.min(1, (center - start) / attackSamples));
+      const ramp = phase * phase * (3 - 2 * phase);
+      const localCents = 1200 * Math.log2(period / localPeriod);
+      const variation = Math.abs(localCents) < 125 ? localCents * (1 - expression) : 0;
+      center += localPeriod / Math.pow(2, (note.targetCents - variation) * ramp / 1200);
+      if (performance.now() >= nextYield) {
+        onProgress?.(0.5 + 0.42 * Math.min(1, center / buffer.length));
+        await yieldToUi();
+        nextYield = performance.now() + 25;
+      }
+    }
+    const fade = Math.max(period * 2, sr * 0.012);
+    for (let k = 0; k < len; k++) {
+      if (weights[k] < 0.15) continue;
+      const gain = Math.min(1, k / fade, (len - 1 - k) / fade);
+      for (let c = 0; c < sources.length; c++) {
+        out[c][start + k] = sources[c][start + k] * (1 - gain) + grain[c][k] / weights[k] * gain;
+      }
     }
   }
 
-  const w = new Float32Array(FRAME);
-  for (let j = 0; j < FRAME; j++) w[j] = 0.5 - 0.5 * Math.cos((2 * Math.PI * j) / (FRAME - 1));
-  const out = buffer.numberOfChannels > 1 ? [new Float32Array(buffer.length), new Float32Array(buffer.length)] : [new Float32Array(buffer.length)];
-  const norm = new Float32Array(buffer.length);
-  const src0 = buffer.getChannelData(0);
-  const src1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
-  for (let i = 0; i < frames; i++) {
-    const off = i * HOP;
-    const ratio = Math.pow(2, frameShift[i] / 1200);
-    for (let j = 0; j < FRAME; j++) {
-      const idx = off + j;
-      const read = Math.min(buffer.length - 1, Math.max(0, off + Math.round(j * ratio)));
-      const g = w[j];
-      out[0][idx] += src0[read] * g;
-      if (src1) out[1][idx] += src1[read] * g;
-      norm[idx] += g;
-    }
-    if (i % 400 === 399) {
-      onProgress?.(0.5 + 0.42 * ((i + 1) / frames));
-      await yieldToUi();
-    }
-  }
-  // Tail the frame windows could not reach.
-  for (let k = frames * HOP; k < buffer.length; k++) {
-    out[0][k] = src0[k];
-    if (src1) out[1][k] = src1[k];
-    norm[k] = Math.max(norm[k], 0.5);
-  }
   let peak = 0;
-  for (let k = 0; k < buffer.length; k++) {
-    const g = Math.max(0.25, norm[k]);
-    out[0][k] /= g;
-    if (src1) out[1][k] /= g;
-    const a = Math.max(Math.abs(out[0][k]), src1 ? Math.abs(out[1][k]) : 0);
-    if (a > peak) peak = a;
-  }
-  if (peak > 0.98) {
+  for (const channel of out) for (let i = 0; i < channel.length; i++) peak = Math.max(peak, Math.abs(channel[i]));
+  // Zero correction should be an exact bypass.
+  if (strength > 0 && peak > 0.98) {
     const g = 0.98 / peak;
-    for (const ch of out) for (let k = 0; k < ch.length; k++) ch[k] *= g;
+    for (const channel of out) for (let i = 0; i < channel.length; i++) channel[i] *= g;
   }
   onProgress?.(0.98);
-  const applied = analysis.notes.map((n) => ({
-    ...n,
-    cents: n.cents,
-    targetCents: n.targetCents * (Math.min(100, Math.max(0, settings.strength)) / 100),
-  }));
-  return { channels: out, sampleRate: sr, notes: applied };
+  return { channels: out, sampleRate: sr, notes };
 }
 
 /** 16-bit PCM WAV, interleaved. */
